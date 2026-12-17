@@ -127,7 +127,7 @@ function Rig({ control, children }: { control: RingControl; children: React.Reac
     // camera leans gently toward the pointer
     state.camera.position.x = THREE.MathUtils.damp(state.camera.position.x, pointer.x * 0.6, 2, dt)
     state.camera.position.y = THREE.MathUtils.damp(state.camera.position.y, (narrow ? 3 : 2.4) + pointer.y * 0.4, 2, dt)
-    state.camera.lookAt(0, narrow ? 1.6 : -0.35, 0)
+    state.camera.lookAt(0, narrow ? 0.9 : -0.35, 0)
   })
   return (
     <group ref={group} rotation={[0, 0, 0]}>
@@ -176,13 +176,13 @@ export default function RingScene({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [projects])
 
-  const radius = narrow ? 3.1 : 4.7
+  const radius = narrow ? 2.9 : 4.7
   const back = useMemo(backTexture, [])
 
   return (
     <Canvas
       dpr={[1, 1.75]}
-      camera={{ position: [0, 2.4, narrow ? 16 : 11.5], fov: 40 }}
+      camera={{ position: [0, 2.4, narrow ? 13.5 : 11.5], fov: 40 }}
       gl={{ antialias: true, alpha: true }}
       onPointerMissed={() => (control.hovered = null)}
     >

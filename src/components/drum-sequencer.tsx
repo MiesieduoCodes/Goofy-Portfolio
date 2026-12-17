@@ -158,7 +158,7 @@ export function DrumSequencer() {
           >
             <Minus className="h-4 w-4" />
           </button>
-          <span className="w-20 text-center font-mono text-sm tabular-nums">{bpm} BPM</span>
+          <span className="w-16 text-center font-mono text-sm tabular-nums md:w-20">{bpm} BPM</span>
           <button
             type="button"
             aria-label="Faster"
@@ -179,12 +179,12 @@ export function DrumSequencer() {
       </div>
 
       {/* Grid */}
-      <div className="overflow-x-auto">
-        <div className="min-w-[640px] space-y-2">
+      <div>
+        <div className="space-y-3 md:space-y-2">
           {VOICES.map((voice, v) => (
             <div key={voice} className="flex items-center gap-2">
-              <span className="w-16 shrink-0 text-[10px] uppercase tracking-[0.2em] text-paper/50">{voice}</span>
-              <div className="grid flex-1 gap-1.5" style={{ gridTemplateColumns: `repeat(${STEPS}, minmax(0, 1fr))` }}>
+              <span className="w-12 shrink-0 text-[10px] uppercase tracking-[0.2em] text-paper/50 md:w-16">{voice}</span>
+              <div className="grid flex-1 grid-cols-8 gap-1.5 md:[grid-template-columns:repeat(16,minmax(0,1fr))]">
                 {pattern[v].map((on, s) => {
                   const isPlayhead = s === step;
                   return (
@@ -212,9 +212,9 @@ export function DrumSequencer() {
             </div>
           ))}
           {/* Beat markers */}
-          <div className="flex items-center gap-2 pt-1">
+          <div className="hidden items-center gap-2 pt-1 md:flex">
             <span className="w-16 shrink-0" />
-            <div className="grid flex-1 gap-1.5" style={{ gridTemplateColumns: `repeat(${STEPS}, minmax(0, 1fr))` }}>
+            <div className="grid flex-1 gap-1.5 [grid-template-columns:repeat(16,minmax(0,1fr))]">
               {Array.from({ length: STEPS }).map((_, s) => (
                 <span key={s} className={`text-center font-mono text-[9px] ${s % 4 === 0 ? "text-paper/50" : "text-paper/15"}`}>
                   {s % 4 === 0 ? s / 4 + 1 : "·"}

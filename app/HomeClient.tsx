@@ -141,7 +141,25 @@ export function HomeClient({ projects }: { projects: Project[] }) {
         ))}
       </motion.ol>
 
-      <p className="label absolute bottom-28 left-5 hidden normal-case tracking-normal md:left-8 md:block">
+      {/* Phones and tablets: which card is at the front, and a way in */}
+      <div className="absolute inset-x-0 bottom-[104px] flex items-end justify-between gap-4 px-5 lg:hidden">
+        <div className="min-w-0">
+          <p className="label">
+            {String(active + 1).padStart(2, "0")} / {String(projects.length).padStart(2, "0")} · swipe to spin
+          </p>
+          <p className="mt-1 truncate text-2xl font-medium tracking-tight">{projects[active].title}</p>
+        </div>
+        <button
+          type="button"
+          onPointerDown={(e) => e.stopPropagation()}
+          onClick={() => router.push(`/work/${projects[active].slug}`)}
+          className="shrink-0 rounded-full border border-paper/40 px-4 py-2 text-sm active:bg-paper active:text-ink"
+        >
+          Open <span className="ital">→</span>
+        </button>
+      </div>
+
+      <p className="label absolute bottom-28 left-8 hidden normal-case tracking-normal lg:block">
         Scroll or drag to spin · click a card to open
       </p>
     </div>
