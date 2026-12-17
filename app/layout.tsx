@@ -1,94 +1,40 @@
-import { Navbar } from '@/components/layout/Navbar'
-import type { Metadata } from 'next'
-import './globals.css'
-import CursorInit from '@/components/cursor-init'
-import { LayoutProvider } from '@/components/providers/LayoutProvider'
-import { SmoothScroll } from '@/components/effects/SmoothScroll'
-import { FilmGrain } from '@/components/effects/FilmGrain'
-import { ScrollProgress } from '@/components/effects/ScrollProgress'
-import { PageTransition } from '@/components/effects/PageTransition'
+import type { Metadata, Viewport } from "next"
+import "./globals.css"
+import { Nav } from "@/components/Nav"
+import { Footer } from "@/components/Footer"
+import { profile } from "@/content/site"
+
+const description =
+  "Miesieduo Veria (Goofy) — developer of apps, games and websites, drummer, and aviation student in Almaty. Lyrelo, the Mies app suite, Orblume and more."
 
 export const metadata: Metadata = {
-  title: {
-    default: 'Miesieduo Veria | Web Developer · Game Developer · Nature Photographer · Drummer',
-    // Inner pages set their own title, e.g. "About — Miesieduo Veria"
-    template: '%s — Miesieduo Veria',
-  },
-  description: 'Multi-disciplinary creative professional based in Nigeria. Building scalable web apps, immersive games, and professional creative media. At the intersection of code, lens, and rhythm.',
-  keywords: 'web developer, game developer, photographer, drummer, Nigeria, creative, portfolio, Unity, React, TypeScript',
-  authors: [{ name: 'Miesieduo Veria' }],
-  creator: 'Miesieduo Veria',
-  publisher: 'Miesieduo Veria',
-  formatDetection: {
-    email: false,
-    address: false,
-    telephone: false,
-  },
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'),
-  alternates: {
-    canonical: '/',
-  },
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"),
+  title: { default: `${profile.name} — Developer, drummer, future pilot`, template: `%s — ${profile.name}` },
+  description,
+  authors: [{ name: profile.name }],
   openGraph: {
-    type: 'website',
-    locale: 'en_US',
-    url: '/',
-    title: 'Miesieduo Veria | Creative Developer',
-    description: 'Building scalable web apps, immersive games, and professional creative media. At the intersection of code, lens, and rhythm.',
-    siteName: 'Miesieduo Veria Portfolio',
-    images: [
-      {
-        url: '/hero-landscape.jpg',
-        width: 1200,
-        height: 630,
-        alt: 'Miesieduo Veria - Creative Developer',
-      },
-    ],
+    type: "website",
+    title: `${profile.name} — Developer, drummer, future pilot`,
+    description,
+    siteName: profile.name,
+    images: [{ url: "/Miesieduoveria.png", width: 2080, height: 2048, alt: profile.name }],
   },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Miesieduo Veria | Creative Developer',
-    description: 'Building scalable web apps, immersive games, and professional creative media.',
-    images: ['/hero-landscape.jpg'],
-  },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      'max-video-preview': -1,
-      'max-image-preview': 'large',
-      'max-snippet': -1,
-    },
-  },
-  icons: {
-    icon: [
-      { url: '/favicon.svg', type: 'image/svg+xml' },
-    ],
-    apple: [
-      { url: '/favicon.svg', type: 'image/svg+xml' },
-    ],
-  },
+  twitter: { card: "summary_large_image", title: profile.name, description },
+  icons: { icon: "/favicon.svg" },
 }
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode
-}) {
+export const viewport: Viewport = { themeColor: "#0E0D0B" }
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body className="bg-background text-foreground antialiased">
-        <div id="top" />
-        <LayoutProvider>
-          <SmoothScroll />
-          <ScrollProgress />
-          <Navbar />
-          {children}
-          <CursorInit />
-          <FilmGrain />
-          <PageTransition />
-        </LayoutProvider>
+      <body className="min-h-screen bg-ink text-paper">
+        <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-paper focus:px-3 focus:py-2 focus:text-ink">
+          Skip to content
+        </a>
+        <Nav />
+        <main id="main">{children}</main>
+        <Footer />
       </body>
     </html>
   )

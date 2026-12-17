@@ -132,7 +132,7 @@ export function DrumSequencer() {
   };
 
   return (
-    <div className="rounded-sm border border-white/10 bg-white/[0.02] p-4 md:p-8">
+    <div className="rounded-xl border border-line bg-panel p-4 md:p-8">
       {/* Controls */}
       <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-3">
@@ -140,12 +140,12 @@ export function DrumSequencer() {
             type="button"
             onClick={() => setPlaying((p) => !p)}
             aria-label={playing ? "Stop" : "Play"}
-            className="flex h-14 w-14 items-center justify-center rounded-full bg-white p-0 text-black transition-transform hover:scale-105"
+            className="flex h-14 w-14 items-center justify-center rounded-full bg-signal p-0 text-ink transition-transform hover:scale-105"
           >
             {playing ? <Pause className="h-5 w-5" /> : <Play className="ml-0.5 h-5 w-5" />}
           </button>
           <div>
-            <p className="text-[10px] uppercase tracking-[0.3em] text-white/40">Groove box</p>
+            <p className="text-[10px] uppercase tracking-[0.3em] text-paper/40">Groove box</p>
             <p className="text-sm font-semibold">{playing ? "Playing" : "Press play, then tap the pads"}</p>
           </div>
         </div>
@@ -154,7 +154,7 @@ export function DrumSequencer() {
             type="button"
             aria-label="Slower"
             onClick={() => setBpm((b) => Math.max(60, b - 4))}
-            className="flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-transparent p-0 text-white hover:border-white"
+            className="flex h-9 w-9 items-center justify-center rounded-full border border-paper/20 bg-transparent p-0 text-paper hover:border-paper"
           >
             <Minus className="h-4 w-4" />
           </button>
@@ -163,7 +163,7 @@ export function DrumSequencer() {
             type="button"
             aria-label="Faster"
             onClick={() => setBpm((b) => Math.min(180, b + 4))}
-            className="flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-transparent p-0 text-white hover:border-white"
+            className="flex h-9 w-9 items-center justify-center rounded-full border border-paper/20 bg-transparent p-0 text-paper hover:border-paper"
           >
             <Plus className="h-4 w-4" />
           </button>
@@ -171,7 +171,7 @@ export function DrumSequencer() {
             type="button"
             aria-label="Reset pattern"
             onClick={() => setPattern(DEFAULT_PATTERN)}
-            className="ml-2 flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-transparent p-0 text-white hover:border-white"
+            className="ml-2 flex h-9 w-9 items-center justify-center rounded-full border border-paper/20 bg-transparent p-0 text-paper hover:border-paper"
           >
             <RotateCcw className="h-4 w-4" />
           </button>
@@ -179,11 +179,11 @@ export function DrumSequencer() {
       </div>
 
       {/* Grid */}
-      <div className="overflow-x-auto" data-lenis-prevent>
+      <div className="overflow-x-auto">
         <div className="min-w-[640px] space-y-2">
           {VOICES.map((voice, v) => (
             <div key={voice} className="flex items-center gap-2">
-              <span className="w-16 shrink-0 text-[10px] uppercase tracking-[0.2em] text-white/50">{voice}</span>
+              <span className="w-16 shrink-0 text-[10px] uppercase tracking-[0.2em] text-paper/50">{voice}</span>
               <div className="grid flex-1 gap-1.5" style={{ gridTemplateColumns: `repeat(${STEPS}, minmax(0, 1fr))` }}>
                 {pattern[v].map((on, s) => {
                   const isPlayhead = s === step;
@@ -197,13 +197,13 @@ export function DrumSequencer() {
                       className={`aspect-square rounded-[3px] p-0 transition-all duration-100 ${
                         on
                           ? isPlayhead
-                            ? "scale-110 bg-white shadow-[0_0_18px_rgba(255,255,255,0.7)]"
-                            : "bg-white/85 hover:bg-white"
+                            ? "scale-110 bg-signal shadow-[0_0_18px_rgba(242,179,61,0.7)]"
+                            : "bg-signal/85 hover:bg-signal"
                           : isPlayhead
-                            ? "bg-white/25"
+                            ? "bg-paper/25"
                             : s % 4 === 0
-                              ? "bg-white/[0.09] hover:bg-white/25"
-                              : "bg-white/[0.04] hover:bg-white/20"
+                              ? "bg-paper/[0.09] hover:bg-paper/25"
+                              : "bg-paper/[0.04] hover:bg-paper/20"
                       }`}
                     />
                   );
@@ -216,7 +216,7 @@ export function DrumSequencer() {
             <span className="w-16 shrink-0" />
             <div className="grid flex-1 gap-1.5" style={{ gridTemplateColumns: `repeat(${STEPS}, minmax(0, 1fr))` }}>
               {Array.from({ length: STEPS }).map((_, s) => (
-                <span key={s} className={`text-center font-mono text-[9px] ${s % 4 === 0 ? "text-white/50" : "text-white/15"}`}>
+                <span key={s} className={`text-center font-mono text-[9px] ${s % 4 === 0 ? "text-paper/50" : "text-paper/15"}`}>
                   {s % 4 === 0 ? s / 4 + 1 : "·"}
                 </span>
               ))}
