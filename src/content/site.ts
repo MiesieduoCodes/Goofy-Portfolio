@@ -5,10 +5,10 @@ export const profile = {
   fullName: "Weinimiesieduo Jethro Veria",
   handle: "Goofy",
   location: "Almaty, Kazakhstan",
-  roles: ["Developer", "Drummer", "Future pilot"],
+  roles: ["Developer", "Drummer"],
   intro:
-    "I build apps, games and websites — mostly the ones I wish existed. Right now I'm trading the keyboard for a cockpit: I'm heading into aviation.",
-  status: "Studying aviation · building in the evenings",
+    "I build apps, games and websites — mostly the ones I wish existed. Currently studying aviation in Almaty.",
+  status: "Studying aviation",
   email: "miesieduoveria@gmail.com",
   socials: [
     { label: "GitHub", href: "https://github.com/MiesieduoCodes" },
@@ -22,7 +22,7 @@ export const about = {
   lead:
     "I'm Goofy — a developer from the build-it-yourself school. Since my Computer Science diploma in 2022 I've shipped websites for clients, games with Kanqi Studios, and a whole suite of Android apps that now run my own phone.",
   paragraphs: [
-    "In 2026 I made a turn I'd been thinking about for a long time: I'm studying at an aviation university. Code isn't going anywhere — it's just moving to the passenger seat for a while. Before I switched, I wanted one big thing that was mine, so I built Mies: my own launcher, notes, clock, gallery, chat, files and more, plus Lyrelo, a music app that teaches languages.",
+    "In 2026 I started studying aviation. Code isn't going anywhere — it just moves to evenings and weekends for a while. Before I switched, I wanted one big thing that was mine, so I built Mies: my own launcher, notes, clock, gallery, chat, files and more, plus Lyrelo, a music app that teaches languages.",
     "Off the screen I teach English to young kids in Almaty, play the drums, and walk around with a camera.",
   ],
 }
@@ -203,7 +203,7 @@ export const kindLabel: Record<ProjectKind, string> = {
 
 /** The logbook: newest first. */
 export const logbook = [
-  { when: "2026", title: "Aviation university", detail: "The big turn. Studying to fly; code moves to evenings and weekends." },
+  { when: "2026", title: "Aviation university", detail: "Studying aviation. Code moves to evenings and weekends." },
   { when: "2026", title: "Mies & Lyrelo", detail: "Fifteen Android apps and a music app for phone and PC — my own phone, built by me." },
   { when: "2026", title: "TESOL certificate", detail: "Certified to teach English as a foreign language." },
   { when: "2023 —", title: "Teaching English in Almaty", detail: "Three years in six kindergartens, now a kids' speaking club." },
@@ -218,18 +218,18 @@ export const tools = {
   Games: ["Unity", "C#", "Unreal Engine"],
 }
 
-export const photos = [
-  "/images/IMG_20240128_165727_416.jpg",
-  "/images/IMG_20240211_182833_410.jpg",
-  "/images/IMG_20240216_181228_709.jpg",
-  "/images/IMG_20240227_100109_24.jpg",
-  "/images/IMG_20240322_160418_515.jpg",
-  "/images/IMG_20241031_114853_846.jpg",
-  "/images/IMG_20241211_170728_155.jpg",
-  "/images/IMG_20250306_123531_611.jpg",
-  "/images/IMG-20250310-WA0063.jpg",
-  "/images/IMG-20250325-WA0019(1).jpg",
-  "/images/IMG-20250325-WA0026.jpg",
+export const photos: { src: string; w: number; h: number }[] = [
+  { src: "/images/IMG_20240128_165727_416.jpg", w: 1872, h: 4160 },
+  { src: "/images/IMG_20240211_182833_410.jpg", w: 1872, h: 4160 },
+  { src: "/images/IMG_20240216_181228_709.jpg", w: 1872, h: 4160 },
+  { src: "/images/IMG_20240227_100109_24.jpg", w: 751, h: 1669 },
+  { src: "/images/IMG_20240322_160418_515.jpg", w: 1872, h: 4160 },
+  { src: "/images/IMG_20241031_114853_846.jpg", w: 751, h: 1669 },
+  { src: "/images/IMG_20241211_170728_155.jpg", w: 780, h: 1040 },
+  { src: "/images/IMG_20250306_123531_611.jpg", w: 3120, h: 4160 },
+  { src: "/images/IMG-20250310-WA0063.jpg", w: 1920, h: 2560 },
+  { src: "/images/IMG-20250325-WA0019(1).jpg", w: 2316, h: 3088 },
+  { src: "/images/IMG-20250325-WA0026.jpg", w: 2316, h: 3088 },
 ]
 
 export const drums = {

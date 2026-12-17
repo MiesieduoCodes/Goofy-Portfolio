@@ -17,8 +17,8 @@ function Input({
   id: Field; label: string; value: string; error?: string; onChange: (value: string) => void
   type?: string; multiline?: boolean; autoComplete?: string
 }) {
-  const cls = `w-full rounded-lg border bg-panel px-4 py-3 text-lg text-paper outline-none transition-colors placeholder:text-dim/50 focus:border-signal ${
-    error ? "border-red-400/70" : "border-line"
+  const cls = `w-full border-0 border-b bg-transparent px-0 py-3 text-2xl tracking-tight text-paper outline-none transition-colors focus:border-paper md:text-3xl ${
+    error ? "border-red-400/70" : "border-paper/20"
   }`
   const shared = {
     id, name: id, value, autoComplete,
@@ -30,7 +30,7 @@ function Input({
     <div>
       <label htmlFor={id} className="label mb-2 block">{label}</label>
       {multiline ? (
-        <textarea {...shared} rows={5} onChange={(e) => onChange(e.target.value)} className={cls + " resize-y"} />
+        <textarea {...shared} rows={3} onChange={(e) => onChange(e.target.value)} className={cls + " resize-none"} />
       ) : (
         <input {...shared} type={type} onChange={(e) => onChange(e.target.value)} />
       )}
@@ -97,17 +97,18 @@ export default function Contact() {
   }
 
   return (
-    <div className="page pt-14 md:pt-20">
-      <p className="label">Contact</p>
-      <h1 className="mt-4 max-w-4xl text-5xl font-bold leading-[0.95] tracking-[-0.035em] md:text-7xl">
-        Got a project? <span className="text-dim">Let&apos;s talk.</span>
+    <div className="page pb-40 pt-28 md:pt-36">
+      <h1 className="text-[16vw] font-semibold leading-[0.82] tracking-[-0.06em] md:text-[10vw]">
+        Let&apos;s make
+        <br />
+        <span className="ital">something.</span>
       </h1>
 
-      <div className="mt-14 grid gap-14 md:grid-cols-12">
+      <div className="mt-16 grid gap-14 md:mt-24 md:grid-cols-12">
         <aside className="md:col-span-4">
           <p className="label mb-3">Email</p>
           <div className="flex items-center gap-3">
-            <a href={`mailto:${EMAIL}`} className="break-all text-lg font-medium hover:text-signal">{EMAIL}</a>
+            <a href={`mailto:${EMAIL}`} className="break-all text-xl font-medium hover:text-signal">{EMAIL}</a>
             <button type="button" onClick={copyEmail} aria-label="Copy email address" className="rounded-full border border-line p-2 text-dim hover:text-paper">
               {copied ? <Check size={14} /> : <Copy size={14} />}
             </button>
@@ -126,9 +127,9 @@ export default function Contact() {
 
         <div className="md:col-span-8">
           {status === "sent" ? (
-            <div className="rounded-xl border border-line bg-panel p-10">
+            <div className="border-t border-line pt-10">
               <p className="label text-signal">Received</p>
-              <h2 className="mt-3 text-3xl font-semibold tracking-tight">Message sent</h2>
+              <h2 className="mt-3 text-6xl font-semibold tracking-[-0.04em]">Message <span className="ital">sent</span></h2>
               <p className="mt-3 text-dim">Thanks — I&apos;ll get back to you soon.</p>
             </div>
           ) : (
@@ -143,7 +144,7 @@ export default function Contact() {
                       aria-pressed={topic === t}
                       onClick={() => setTopic(topic === t ? null : t)}
                       className={`rounded-full border px-4 py-2 text-sm transition-colors ${
-                        topic === t ? "border-signal bg-signal text-ink" : "border-line text-dim hover:border-paper hover:text-paper"
+                        topic === t ? "border-paper bg-paper text-ink" : "border-line text-dim hover:border-paper hover:text-paper"
                       }`}
                     >
                       {t}
@@ -163,7 +164,7 @@ export default function Contact() {
               <button
                 type="submit"
                 disabled={status === "sending"}
-                className="inline-flex items-center gap-2 rounded-full bg-paper px-7 py-3.5 font-medium text-ink transition-colors hover:bg-signal disabled:opacity-60"
+                className="group inline-flex items-center gap-3 rounded-full bg-paper px-8 py-4 text-lg font-medium text-ink transition-colors hover:bg-signal disabled:opacity-60"
               >
                 {status === "sending" && <Loader2 size={16} className="animate-spin" />}
                 {status === "sending" ? "Sending…" : "Send message"}

@@ -197,8 +197,8 @@ export function DrumSequencer() {
                       className={`aspect-square rounded-[3px] p-0 transition-all duration-100 ${
                         on
                           ? isPlayhead
-                            ? "scale-110 bg-signal shadow-[0_0_18px_rgba(242,179,61,0.7)]"
-                            : "bg-signal/85 hover:bg-signal"
+                            ? "scale-110 bg-signal shadow-[0_0_18px_rgba(164,113,72,0.8)]"
+                            : "bg-paper/90 hover:bg-paper"
                           : isPlayhead
                             ? "bg-paper/25"
                             : s % 4 === 0
