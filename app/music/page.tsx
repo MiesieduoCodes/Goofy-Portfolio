@@ -84,7 +84,7 @@ export default function Music() {
       <main className="px-6 md:px-10 pt-36 md:pt-44">
         {/* ── Header ── */}
         <section className="pb-20 md:pb-28">
-          <SectionLabel index="01">Music</SectionLabel>
+          <SectionLabel>Music</SectionLabel>
           <div className="flex items-end justify-between gap-6">
             <h1 className="text-[16vw] md:text-[11vw] font-black uppercase leading-[0.82] tracking-tighter">
               {["Rhythm", "& Sound"].map((line, i) => (
@@ -108,15 +108,15 @@ export default function Music() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: EASE_OUT, delay: 0.6 }}
-            className="mt-10 max-w-xl text-lg md:text-xl leading-relaxed text-white/50"
+            className="mt-10 max-w-xl text-lg md:text-xl leading-relaxed text-white/70"
           >
             {t("I'm a drummer. Rhythm is where every song starts, so have a go on the groove box below.")}
           </motion.p>
         </section>
 
         {/* ── Groove box ── */}
-        <section className="pb-28 md:pb-40">
-          <SectionLabel index="02">Make a beat</SectionLabel>
+        <section className="pb-20 md:pb-28">
+          <SectionLabel>Make a beat</SectionLabel>
           <motion.div
             initial={{ opacity: 0, y: 40 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -128,8 +128,8 @@ export default function Music() {
         </section>
 
         {/* ── Featured projects ── */}
-        <section className="pb-28 md:pb-40">
-          <SectionLabel index="03">Featured projects</SectionLabel>
+        <section className="pb-20 md:pb-28">
+          <SectionLabel>Featured projects</SectionLabel>
           <ul>
             {musicProjects.map((project, i) => (
               <motion.li
@@ -140,14 +140,14 @@ export default function Music() {
                 transition={{ duration: 0.7, ease: EASE_OUT, delay: i * 0.06 }}
                 className="group grid grid-cols-12 items-center gap-4 border-t border-white/10 py-6 md:py-10 last:border-b"
               >
-                <span className="col-span-2 md:col-span-1 font-mono text-xs text-white/30">{String(i + 1).padStart(2, "0")}</span>
+                <span className="col-span-2 md:col-span-1 font-mono text-xs text-white/60">{String(i + 1).padStart(2, "0")}</span>
                 <div className="col-span-10 md:col-span-6">
                   <h3 className="text-2xl md:text-5xl font-black uppercase leading-none tracking-tighter transition-transform duration-500 group-hover:translate-x-3">
                     {project.title}
                   </h3>
-                  <p className="mt-3 max-w-lg text-sm text-white/50">{t(project.description)}</p>
+                  <p className="mt-3 max-w-lg text-sm text-white/70">{t(project.description)}</p>
                 </div>
-                <span className="col-span-6 col-start-3 md:col-start-auto md:col-span-3 text-xs uppercase tracking-[0.2em] text-white/40">
+                <span className="col-span-6 col-start-3 md:col-start-auto md:col-span-3 text-xs text-white/60">
                   {project.genre} · {project.year}
                 </span>
                 <span className="col-span-4 md:col-span-2 text-right font-mono text-sm text-white/60">{project.duration}</span>
@@ -157,8 +157,8 @@ export default function Music() {
         </section>
 
         {/* ── Services ── */}
-        <section className="pb-28 md:pb-40">
-          <SectionLabel index="04">Services</SectionLabel>
+        <section className="pb-20 md:pb-28">
+          <SectionLabel>Services</SectionLabel>
           <div className="grid gap-px overflow-hidden rounded-sm border border-white/10 bg-white/10 md:grid-cols-2">
             {services.map((service, i) => (
               <motion.div
@@ -171,10 +171,10 @@ export default function Music() {
               >
                 <service.icon className="h-7 w-7 text-white/80" strokeWidth={1.5} />
                 <h3 className="mt-10 text-3xl font-black uppercase tracking-tighter">{t(service.title)}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-white/50">{t(service.description)}</p>
+                <p className="mt-3 text-sm leading-relaxed text-white/70">{t(service.description)}</p>
                 <ul className="mt-6 space-y-2">
                   {service.features.map((feature) => (
-                    <li key={feature} className="flex items-center gap-3 text-xs uppercase tracking-[0.2em] text-white/60">
+                    <li key={feature} className="flex items-center gap-3 text-xs text-white/60">
                       <span className="h-px w-4 bg-white/40" />
                       {t(feature)}
                     </li>
@@ -186,8 +186,8 @@ export default function Music() {
         </section>
 
         {/* ── Gear ── */}
-        <section className="pb-28 md:pb-40">
-          <SectionLabel index="05">Studio gear</SectionLabel>
+        <section className="pb-20 md:pb-28">
+          <SectionLabel>Studio gear</SectionLabel>
           <ul className="grid gap-x-16 md:grid-cols-2">
             {equipment.map((item, i) => (
               <motion.li
@@ -199,7 +199,7 @@ export default function Music() {
                 className="flex items-baseline justify-between border-b border-white/10 py-5"
               >
                 <span className="text-lg md:text-xl font-semibold">{item}</span>
-                <span className="font-mono text-xs text-white/30">{String(i + 1).padStart(2, "0")}</span>
+                <span className="font-mono text-xs text-white/60">{String(i + 1).padStart(2, "0")}</span>
               </motion.li>
             ))}
           </ul>

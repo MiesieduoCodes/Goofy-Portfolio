@@ -103,11 +103,11 @@ function ServiceRow({
         aria-expanded={open}
         className="group grid w-full grid-cols-12 items-center gap-4 rounded-none bg-transparent px-0 py-6 md:py-10 text-left text-white"
       >
-        <span className="col-span-2 md:col-span-1 font-mono text-xs text-white/30">{String(index + 1).padStart(2, "0")}</span>
+        <span className="col-span-2 md:col-span-1 font-mono text-xs text-white/60">{String(index + 1).padStart(2, "0")}</span>
         <span className="col-span-8 md:col-span-6 text-3xl md:text-6xl font-black uppercase leading-none tracking-tighter transition-transform duration-500 group-hover:translate-x-3">
           {t(service.title)}
         </span>
-        <span className="hidden md:block md:col-span-4 text-sm text-white/40">{t(service.description)}</span>
+        <span className="hidden md:block md:col-span-4 text-sm text-white/60">{t(service.description)}</span>
         <span className="col-span-2 md:col-span-1 flex justify-end">
           <span
             className={`flex h-10 w-10 md:h-12 md:w-12 items-center justify-center rounded-full border transition-all duration-500 ${
@@ -130,11 +130,11 @@ function ServiceRow({
           >
             <div className="grid grid-cols-12 gap-4 pb-10 md:pb-14">
               <div className="col-span-12 md:col-span-6 md:col-start-2">
-                <p className="text-[10px] uppercase tracking-[0.3em] text-white/40">{t(service.category)}</p>
+                <p className="text-sm text-white/60">{t(service.category)}</p>
                 <p className="mt-4 text-lg md:text-2xl leading-relaxed text-white/70">{t(service.longDescription)}</p>
                 <div className="mt-6 flex flex-wrap gap-2">
                   {service.tags.map((tag) => (
-                    <span key={tag} className="rounded-full border border-white/15 px-4 py-1.5 text-[11px] uppercase tracking-[0.2em] text-white/60">
+                    <span key={tag} className="rounded-full border border-white/15 px-4 py-1.5 text-sm text-white/60">
                       {t(tag)}
                     </span>
                   ))}
@@ -169,12 +169,12 @@ export default function Services() {
           {/* ── Header ── */}
           <section className="pb-20 md:pb-28">
             <div className="flex flex-wrap items-center justify-between gap-4">
-              <SectionLabel index="01">Services</SectionLabel>
+              <SectionLabel>Services</SectionLabel>
               <motion.span
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: 0.8 }}
-                className="mb-10 flex items-center gap-2 rounded-full border border-white/15 px-4 py-2 text-[10px] uppercase tracking-[0.3em] text-white/50"
+                className="mb-10 flex items-center gap-2 rounded-full border border-white/15 px-4 py-2 text-sm text-white/70"
               >
                 <span className="h-1.5 w-1.5 rounded-full bg-white" />
                 {t("Available for work")}
@@ -198,15 +198,15 @@ export default function Services() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, ease: EASE_OUT, delay: 0.6 }}
-              className="mt-10 ml-auto max-w-xl text-lg md:text-xl leading-relaxed text-white/50"
+              className="mt-10 ml-auto max-w-xl text-lg md:text-xl leading-relaxed text-white/70"
             >
               {t("I build websites and mobile apps for small businesses. Based in Almaty, working worldwide.")}
             </motion.p>
           </section>
 
           {/* ── Services ── */}
-          <section className="pb-28 md:pb-40">
-            <SectionLabel index="02">What I offer</SectionLabel>
+          <section className="pb-20 md:pb-28">
+            <SectionLabel>What I offer</SectionLabel>
             <ul>
               {services.map((service, i) => (
                 <ServiceRow
@@ -221,8 +221,8 @@ export default function Services() {
           </section>
 
           {/* ── Process ── */}
-          <section className="pb-28 md:pb-40">
-            <SectionLabel index="03">Process</SectionLabel>
+          <section className="pb-20 md:pb-28">
+            <SectionLabel>Process</SectionLabel>
             <div className="grid gap-px overflow-hidden rounded-sm border border-white/10 bg-white/10 md:grid-cols-4">
               {process.map((step, i) => (
                 <motion.div
@@ -234,12 +234,12 @@ export default function Services() {
                   className="group relative bg-black p-6 md:p-8 min-h-[260px] flex flex-col justify-between overflow-hidden"
                 >
                   <span aria-hidden className="absolute inset-0 origin-bottom scale-y-0 bg-white transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] group-hover:scale-y-100" />
-                  <span className="relative font-mono text-xs text-white/40 transition-colors duration-500 group-hover:text-black/50">
+                  <span className="relative font-mono text-xs text-white/60 transition-colors duration-500 group-hover:text-black/50">
                     {t("Step")} {String(i + 1).padStart(2, "0")}
                   </span>
                   <div className="relative transition-colors duration-500 group-hover:text-black">
                     <h3 className="text-3xl md:text-4xl font-black uppercase tracking-tighter">{t(step.title)}</h3>
-                    <p className="mt-3 text-sm leading-relaxed text-white/50 transition-colors duration-500 group-hover:text-black/70">{t(step.text)}</p>
+                    <p className="mt-3 text-sm leading-relaxed text-white/70 transition-colors duration-500 group-hover:text-black/70">{t(step.text)}</p>
                   </div>
                 </motion.div>
               ))}

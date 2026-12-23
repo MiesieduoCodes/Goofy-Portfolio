@@ -9,7 +9,7 @@ import { SectionLabel } from "@/components/sections/BigCta"
 const ExploreWorld = dynamic(() => import("@/components/explore-world"), {
   ssr: false,
   loading: () => (
-    <div className="flex h-[450px] w-full items-center justify-center text-[10px] uppercase tracking-[0.3em] text-white/40">
+    <div className="flex h-[450px] w-full items-center justify-center text-sm text-white/60">
       Loading game…
     </div>
   ),
@@ -28,8 +28,8 @@ export default function GamesPage() {
       category="games"
       toolsCategory="games"
       extra={
-        <section id="showcase" className="pb-28 md:pb-40">
-          <SectionLabel index="—">Interactive showcase</SectionLabel>
+        <section id="showcase" className="pb-20 md:pb-28">
+          <SectionLabel>Interactive showcase</SectionLabel>
           <motion.div
             initial={{ opacity: 0, scale: 0.97 }}
             whileInView={{ opacity: 1, scale: 1 }}

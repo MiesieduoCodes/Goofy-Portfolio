@@ -22,7 +22,7 @@ const LangContext = createContext<LangValue>({ lang: "en", setLang: () => {}, t:
 
 export const useLang = () => useContext(LangContext);
 
-// ?lang=ru in the link wins, then the visitor's last choice, then their browser language
+// ?lang=ru in the link wins, then the visitor's last choice. Everyone else gets English.
 function initialLang(): Lang {
   const fromUrl = new URLSearchParams(window.location.search).get("lang");
   if (fromUrl === "ru" || fromUrl === "en") return fromUrl;
@@ -30,9 +30,9 @@ function initialLang(): Lang {
     const saved = localStorage.getItem(STORAGE_KEY);
     if (saved === "ru" || saved === "en") return saved;
   } catch {
-    // Storage can be blocked; fall through to the browser language
+    // Storage can be blocked; fall through to English
   }
-  return navigator.language?.toLowerCase().startsWith("ru") ? "ru" : "en";
+  return "en";
 }
 
 export function LangProvider({ children }: { children: React.ReactNode }) {
@@ -70,7 +70,7 @@ export function LangSwitch() {
           aria-label={code === "en" ? "English" : "Русский"}
           aria-pressed={lang === code}
           onClick={() => setLang(code)}
-          className={`rounded-full px-2.5 py-1.5 text-[11px] font-bold uppercase leading-none transition-colors ${
+          className={`rounded-full px-2.5 py-2 text-xs font-bold uppercase leading-none transition-colors ${
             lang === code ? "bg-white text-black" : "bg-transparent text-white/60 hover:text-white"
           }`}
         >

@@ -23,6 +23,9 @@ export default {
         display: ['"Satoshi"', '"Onest"', 'system-ui', 'sans-serif'],
       },
       colors: {
+        // Warm white, plus the browns taken from the phones on the home page
+        white: "#f4efe8",
+        umber: { 300: "#d3a67e", 500: "#8a5a3c", 700: "#4a2e1e", 900: "#24160d" },
         bg: "#000000",
         soft: "#111111",
         text: "#ffffff",

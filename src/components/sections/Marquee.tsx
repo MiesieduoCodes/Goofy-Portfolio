@@ -57,7 +57,7 @@ function MarqueeRow({ items, baseVelocity, outlined }: { items: string[]; baseVe
                 >
                   {item}
                 </span>
-                <span className="text-2xl md:text-4xl text-white/40">✦</span>
+                <span className="text-2xl md:text-4xl text-white/60">✦</span>
               </span>
             ))}
           </div>

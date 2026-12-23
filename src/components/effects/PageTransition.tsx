@@ -142,7 +142,7 @@ export function PageTransition() {
             animate={{ opacity: revealing ? 0 : 1, y: revealing ? 60 : 0 }}
             transition={{ duration: 0.4, ease: EASE }}
           >
-            <span className="mb-4 text-[10px] md:text-xs uppercase tracking-[0.3em] text-white/50">
+            <span className="mb-4 text-sm text-white/70">
               MiesieduoVeria.
             </span>
             <span className="flex overflow-hidden leading-[0.9]">

@@ -98,10 +98,10 @@ function ExperienceRow({ exp, index }: { exp: Experience; index: number }) {
           hasDetails ? "cursor-pointer hover:bg-white/[0.03]" : "cursor-default"
         }`}
       >
-        <span className="col-span-12 md:col-span-3 font-mono text-xs uppercase tracking-[0.2em] text-white/40">
+        <span className="col-span-12 md:col-span-3 font-mono text-xs text-white/60">
           {periodOf(exp, t)}
           {exp.isPresent && (
-            <span className="ml-3 inline-flex items-center gap-1.5 rounded-full border border-white/20 px-2 py-0.5 text-[9px] text-white/70">
+            <span className="ml-3 inline-flex items-center gap-1.5 rounded-full border border-white/20 px-2 py-0.5 text-sm text-white/70">
               <span className="h-1 w-1 rounded-full bg-white" /> {t("Now")}
             </span>
           )}
@@ -109,7 +109,7 @@ function ExperienceRow({ exp, index }: { exp: Experience; index: number }) {
         <span className="col-span-10 md:col-span-5 text-2xl md:text-4xl font-black uppercase tracking-tighter transition-transform duration-500 group-hover:translate-x-2">
           {t(exp.role)}
         </span>
-        <span className="col-span-12 md:col-span-3 order-last md:order-none text-sm text-white/50">
+        <span className="col-span-12 md:col-span-3 order-last md:order-none text-sm text-white/70">
           {[exp.company, exp.description && t(exp.description)].filter(Boolean).join(" · ")}
         </span>
         <span className="col-span-2 md:col-span-1 flex justify-end">
@@ -170,14 +170,14 @@ export default function About() {
     <div className="min-h-screen bg-black text-white">
       <main className="px-6 md:px-10 pt-36 md:pt-44">
         {/* ── Statement ── */}
-        <section className="pb-28 md:pb-40">
-          <SectionLabel index="01">About</SectionLabel>
+        <section className="pb-20 md:pb-28">
+          <SectionLabel>About</SectionLabel>
           <h1 className="sr-only">{t("About")} — Miesieduo Veria</h1>
           <ScrollRevealText text={t(STATEMENT)} />
         </section>
 
         {/* ── Portrait + bio ── */}
-        <section className="grid gap-12 pb-28 md:grid-cols-12 md:gap-16 md:pb-40">
+        <section className="grid gap-12 pb-28 md:grid-cols-12 md:gap-16 md:pb-28">
           <div className="md:col-span-5">
             <div className="md:sticky md:top-28">
               <motion.div
@@ -197,7 +197,7 @@ export default function About() {
                     className="object-cover object-[50%_25%] grayscale contrast-110 transition-all duration-700 group-hover:grayscale-0"
                   />
                 </motion.div>
-                <div className="absolute inset-x-0 bottom-0 flex items-end justify-between bg-gradient-to-t from-black/70 to-transparent p-5 text-[10px] uppercase tracking-[0.3em] text-white/70">
+                <div className="absolute inset-x-0 bottom-0 flex items-end justify-between bg-gradient-to-t from-black/70 to-transparent p-5 text-sm text-white/70">
                   <span>Miesieduo Veria</span>
                   <span>{t("Portrait")} — {new Date().getFullYear()}</span>
                 </div>
@@ -237,7 +237,7 @@ export default function About() {
                 { term: "Status", value: `${t("Available")} — ${new Date().getFullYear()}` },
               ].map((fact) => (
                 <div key={fact.term} className="bg-black p-5 md:p-6">
-                  <dt className="mb-2 text-[10px] uppercase tracking-[0.3em] text-white/40">{t(fact.term)}</dt>
+                  <dt className="mb-2 text-sm text-white/60">{t(fact.term)}</dt>
                   <dd className="text-sm md:text-base font-semibold">{fact.value}</dd>
                 </div>
               ))}
@@ -246,8 +246,8 @@ export default function About() {
         </section>
 
         {/* ── Disciplines ── */}
-        <section className="pb-28 md:pb-40">
-          <SectionLabel index="02">Disciplines</SectionLabel>
+        <section className="pb-20 md:pb-28">
+          <SectionLabel>Disciplines</SectionLabel>
           <ul>
             {disciplines.map((item, i) => (
               <motion.li
@@ -261,9 +261,9 @@ export default function About() {
                 {/* White fill that wipes up on hover */}
                 <span aria-hidden className="absolute inset-0 origin-bottom scale-y-0 bg-white transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] group-hover:scale-y-100" />
                 <div className="relative grid grid-cols-12 items-center gap-4 py-6 md:py-10 transition-colors duration-500 group-hover:text-black">
-                  <span className="col-span-2 md:col-span-1 font-mono text-xs text-white/40 group-hover:text-black/50">0{i + 1}</span>
+                  <span className="col-span-2 md:col-span-1 font-mono text-xs text-white/60 group-hover:text-black/50">0{i + 1}</span>
                   <span className="col-span-10 md:col-span-6 text-4xl md:text-7xl font-black uppercase tracking-tighter">{t(item.title)}</span>
-                  <span className="col-span-10 col-start-3 md:col-start-auto md:col-span-4 text-sm text-white/50 group-hover:text-black/70">{t(item.text)}</span>
+                  <span className="col-span-10 col-start-3 md:col-start-auto md:col-span-4 text-sm text-white/70 group-hover:text-black/70">{t(item.text)}</span>
                   <item.icon className="hidden md:block col-span-1 h-7 w-7 justify-self-end transition-transform duration-500 group-hover:rotate-12" />
                 </div>
               </motion.li>
@@ -272,8 +272,8 @@ export default function About() {
         </section>
 
         {/* ── Skills ── */}
-        <section className="pb-28 md:pb-40">
-          <SectionLabel index="03">Toolkit</SectionLabel>
+        <section className="pb-20 md:pb-28">
+          <SectionLabel>Toolkit</SectionLabel>
           <div className="grid grid-cols-2 gap-px overflow-hidden rounded-sm border border-white/10 bg-white/10 md:grid-cols-4">
             {Object.entries(skills).map(([category, items], i) => (
               <motion.div
@@ -284,7 +284,7 @@ export default function About() {
                 transition={{ duration: 0.8, delay: i * 0.1 }}
                 className="bg-black p-6 md:p-8"
               >
-                <p className="mb-6 text-[10px] uppercase tracking-[0.3em] text-white/40">{t(category)}</p>
+                <p className="mb-6 text-sm capitalize text-white/60">{t(category)}</p>
                 <ul className="space-y-3">
                   {items.map((item) => (
                     <li key={item} className="text-sm md:text-base font-semibold">
@@ -298,8 +298,8 @@ export default function About() {
         </section>
 
         {/* ── Experience ── */}
-        <section className="pb-28 md:pb-40">
-          <SectionLabel index="04">Experience</SectionLabel>
+        <section className="pb-20 md:pb-28">
+          <SectionLabel>Experience</SectionLabel>
           {loading ? (
             <div className="space-y-px">
               {[0, 1, 2].map((i) => (
@@ -316,8 +316,8 @@ export default function About() {
         </section>
 
         {/* ── Through my lens ── */}
-        <section className="pb-28 md:pb-40">
-          <SectionLabel index="05">Through my lens</SectionLabel>
+        <section className="pb-20 md:pb-28">
+          <SectionLabel>Through my lens</SectionLabel>
           <motion.div
             initial={{ opacity: 0, scale: 0.96 }}
             whileInView={{ opacity: 1, scale: 1 }}
@@ -330,7 +330,7 @@ export default function About() {
           <div className="mt-4 flex justify-end">
             <Link
               href="/photography"
-              className="group flex items-center gap-2 text-xs uppercase tracking-[0.3em] text-white/50 hover:text-white transition-colors"
+              className="group flex items-center gap-2 py-2 text-base text-white/70 hover:text-white transition-colors"
             >
               {t("Full gallery")}
               <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />

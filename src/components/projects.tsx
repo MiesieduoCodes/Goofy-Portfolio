@@ -26,7 +26,7 @@ export function ProjectImage({ src, alt, sizes, className }: { src?: string; alt
   const { t } = useLang();
   if (!src) {
     return (
-      <div className="absolute inset-0 flex items-center justify-center bg-white/[0.03] text-[10px] uppercase tracking-[0.3em] text-white/30">
+      <div className="absolute inset-0 flex items-center justify-center bg-white/[0.03] text-sm text-white/60">
         {t("No image")}
       </div>
     );
@@ -66,7 +66,7 @@ export function ProjectPanel({ project, onClose }: { project: Project; onClose: 
         className="absolute right-0 top-0 h-full w-full overflow-y-auto border-l border-white/10 bg-black md:w-[min(760px,70vw)]"
       >
         <div className="sticky top-0 z-10 flex items-center justify-between border-b border-white/10 bg-black/80 px-6 py-5 backdrop-blur-xl md:px-10">
-          <span className="text-[10px] uppercase tracking-[0.3em] text-white/50">
+          <span className="text-sm text-white/70">
             {t(CATEGORY_LABEL[project.category])}
             {yearOf(project) ? ` · ${yearOf(project)}` : ""}
           </span>
@@ -104,7 +104,7 @@ export function ProjectPanel({ project, onClose }: { project: Project; onClose: 
 
           <div className="mt-8 flex flex-wrap items-center gap-3">
             {project.tags.map((tag) => (
-              <span key={tag} className="rounded-full border border-white/15 px-4 py-1.5 text-[11px] uppercase tracking-[0.2em] text-white/60">
+              <span key={tag} className="rounded-full border border-white/15 px-4 py-1.5 text-sm text-white/60">
                 {tag}
               </span>
             ))}
@@ -117,7 +117,7 @@ export function ProjectPanel({ project, onClose }: { project: Project; onClose: 
               rel="noopener noreferrer"
               className="group mt-10 inline-flex items-center gap-3 rounded-full bg-white px-7 py-3.5 text-sm font-semibold text-black"
             >
-              {t(project.category === "games" ? "Play / view" : project.category === "mobile" ? "View the app" : "Visit live site")}
+              {t(project.category === "games" ? "Play / view" : project.link.includes("github.com") ? "View the code" : project.category === "mobile" ? "View the app" : "Visit live site")}
               <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
             </a>
           )}
@@ -187,7 +187,7 @@ export function ProjectList({
               onFocus={() => setHovered(null)}
               className="group grid w-full grid-cols-12 items-center gap-4 rounded-none bg-transparent px-0 py-6 md:py-10 text-left text-white"
             >
-              <span className="col-span-2 md:col-span-1 font-mono text-xs text-white/30">{String(i + 1).padStart(2, "0")}</span>
+              <span className="col-span-2 md:col-span-1 font-mono text-xs text-white/60">{String(i + 1).padStart(2, "0")}</span>
               {/* Thumbnail on touch screens, where there is no hover preview */}
               <span className="relative col-span-3 aspect-[4/3] overflow-hidden rounded-sm md:hidden">
                 <ProjectImage src={project.image} alt="" sizes="30vw" className="object-cover grayscale" />
@@ -195,10 +195,10 @@ export function ProjectList({
               <span className="col-span-7 md:col-span-6 text-2xl md:text-6xl font-black uppercase leading-none tracking-tighter text-white md:text-white/80 transition-all duration-500 group-hover:translate-x-3 md:group-hover:text-white">
                 {project.title}
               </span>
-              <span className="hidden md:block md:col-span-3 text-xs uppercase tracking-[0.2em] text-white/40">
+              <span className="hidden md:block md:col-span-3 text-xs text-white/60">
                 {project.tags.slice(0, 3).join(" · ") || t(CATEGORY_LABEL[project.category])}
               </span>
-              <span className="hidden md:flex md:col-span-2 items-center justify-end gap-4 text-xs uppercase tracking-[0.2em] text-white/40">
+              <span className="hidden md:flex md:col-span-2 items-center justify-end gap-4 text-xs text-white/60">
                 {t(CATEGORY_LABEL[project.category])}
                 <span className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 transition-all duration-500 group-hover:rotate-45 group-hover:border-white group-hover:bg-white group-hover:text-black">
                   <ArrowUpRight className="h-4 w-4" />
@@ -246,8 +246,8 @@ export function EmptyProjects({ title = "Nothing here yet", text = "New work in 
   const { t } = useLang();
   return (
     <div className="border-y border-white/10 py-24 text-center">
-      <p className="text-3xl md:text-5xl font-black uppercase tracking-tighter text-white/20">{t(title)}</p>
-      <p className="mt-4 text-sm text-white/40">{t(text)}</p>
+      <p className="text-3xl md:text-5xl font-black uppercase tracking-tighter text-white/60">{t(title)}</p>
+      <p className="mt-4 text-sm text-white/60">{t(text)}</p>
     </div>
   );
 }

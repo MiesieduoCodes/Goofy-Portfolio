@@ -59,7 +59,7 @@ function ClockCard({ place, now, visitorOffset, highlight }: { place: ClockPlace
     >
       <Dial h={h} m={m} s={s} />
       <div className="min-w-0">
-        <div className="flex items-center gap-2 text-[10px] uppercase tracking-[0.25em] text-white/40">
+        <div className="flex items-center gap-2 text-sm text-white/60">
           {highlight && (
             <span className="relative flex h-1.5 w-1.5">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-white/70" />
@@ -71,13 +71,13 @@ function ClockCard({ place, now, visitorOffset, highlight }: { place: ClockPlace
         <div className="truncate text-sm font-semibold text-white">
           {t(place.city)}, {t(place.label)}
         </div>
-        <div className="flex items-center gap-2 text-xs text-white/50">
+        <div className="flex items-center gap-2 text-xs text-white/70">
           <span className="font-mono tabular-nums text-white/80">
             {pad(h)}:{pad(m)}:{pad(s)}
           </span>
           {awake ? <Sun className="h-3 w-3" aria-label={t("Daytime")} /> : <Moon className="h-3 w-3" aria-label={t("Night-time")} />}
         </div>
-        {place.tag !== "You" && <div className="text-[11px] text-white/35">{describeDiff(diff, lang)}</div>}
+        {place.tag !== "You" && <div className="text-sm text-white/60">{describeDiff(diff, lang)}</div>}
       </div>
     </div>
   );
@@ -113,7 +113,7 @@ export function WorldClock() {
 
   return (
     <div>
-      <p className="mb-4 text-[10px] uppercase tracking-[0.3em] text-white/40">{t("World clock")}</p>
+      <p className="mb-4 text-sm text-white/60">{t("World clock")}</p>
       <div className={`grid gap-3 sm:grid-cols-2 ${places.length === 3 ? "lg:grid-cols-3" : ""}`}>
         {places.map(({ place, highlight }) => (
           <ClockCard key={place.timeZone + place.tag} place={place} now={now} visitorOffset={visitorOffset} highlight={highlight} />

@@ -73,7 +73,7 @@ function Lightbox({
     >
       {/* Top bar */}
       <div className="flex items-center justify-between px-6 py-5 md:px-10">
-        <span className="font-mono text-xs text-white/50">
+        <span className="font-mono text-xs text-white/70">
           {String(index + 1).padStart(2, "0")} / {String(photos.length).padStart(2, "0")}
         </span>
         <button
@@ -127,9 +127,9 @@ function Lightbox({
       <div className="flex flex-col gap-3 px-6 py-6 md:flex-row md:items-end md:justify-between md:px-10">
         <div>
           <h2 className="text-2xl md:text-4xl font-black uppercase tracking-tighter">{photo.title || t("Untitled")}</h2>
-          {photo.description && <p className="mt-2 max-w-2xl text-sm text-white/50">{photo.description}</p>}
+          {photo.description && <p className="mt-2 max-w-2xl text-sm text-white/70">{photo.description}</p>}
         </div>
-        <div className="flex flex-wrap items-center gap-4 text-[10px] uppercase tracking-[0.25em] text-white/50">
+        <div className="flex flex-wrap items-center gap-4 text-sm text-white/70">
           {photo.category && <span className="rounded-full border border-white/20 px-3 py-1">{t(titleCase(photo.category))}</span>}
           {photo.location && (
             <span className="flex items-center gap-1.5">
@@ -187,7 +187,7 @@ export default function Photography() {
       <main className="px-6 md:px-10 pt-36 md:pt-44">
         {/* ── Header ── */}
         <section className="pb-16 md:pb-24">
-          <SectionLabel index="01">Photography</SectionLabel>
+          <SectionLabel>Photography</SectionLabel>
           <h1 className="text-[16vw] md:text-[11vw] font-black uppercase leading-[0.82] tracking-tighter">
             {["Through", "The Lens"].map((line, i) => (
               <span key={line} className="block overflow-hidden">
@@ -208,10 +208,10 @@ export default function Photography() {
             transition={{ duration: 0.8, ease: EASE_OUT, delay: 0.6 }}
             className="mt-10 flex flex-col gap-6 md:flex-row md:items-end md:justify-between"
           >
-            <p className="max-w-xl text-lg md:text-xl leading-relaxed text-white/50">
+            <p className="max-w-xl text-lg md:text-xl leading-relaxed text-white/70">
               {t("Moments, places and stories: nature, wildlife, landscape and architecture, from Nigeria and beyond.")}
             </p>
-            <span className="font-mono text-xs uppercase tracking-[0.3em] text-white/40">
+            <span className="font-mono text-xs text-white/60">
               {loading ? "—" : `${String(photos.length).padStart(2, "0")} ${t("frames")}`}
             </span>
           </motion.div>
@@ -227,20 +227,20 @@ export default function Photography() {
                 role="tab"
                 aria-selected={filter === key}
                 onClick={() => setFilter(key)}
-                className={`relative rounded-none bg-transparent px-0 py-1 text-xs md:text-sm font-semibold uppercase tracking-[0.2em] transition-colors ${
-                  filter === key ? "text-white" : "text-white/40 hover:text-white/80"
+                className={`relative rounded-none bg-transparent px-0 py-1 text-xs md:text-sm font-semibold transition-colors ${
+                  filter === key ? "text-white" : "text-white/60 hover:text-white/80"
                 }`}
               >
                 {t(key === "all" ? "All" : titleCase(key))}
-                <sup className="ml-1 font-mono text-[9px] text-white/40">{count}</sup>
-                {filter === key && <motion.span layoutId="photo-filter" className="absolute -bottom-[17px] left-0 right-0 h-px bg-white" />}
+                <sup className="ml-1 font-mono text-sm text-white/60">{count}</sup>
+                {filter === key && <motion.span layoutId="photo-filter" className="absolute -bottom-1 left-0 right-0 h-px bg-white" />}
               </button>
             ))}
           </div>
         )}
 
         {/* ── Gallery ── */}
-        <section className="pb-28 md:pb-40">
+        <section className="pb-20 md:pb-28">
           {loading ? (
             <div className="columns-1 gap-4 sm:columns-2 lg:columns-3">
               {[320, 220, 400, 260, 340, 240].map((h, i) => (
@@ -249,8 +249,8 @@ export default function Photography() {
             </div>
           ) : visible.length === 0 ? (
             <div className="border-y border-white/10 py-24 text-center">
-              <p className="text-3xl md:text-5xl font-black uppercase tracking-tighter text-white/20">{t("Developing…")}</p>
-              <p className="mt-4 text-sm text-white/40">{t("New photographs are on the way.")}</p>
+              <p className="text-3xl md:text-5xl font-black uppercase tracking-tighter text-white/60">{t("Developing…")}</p>
+              <p className="mt-4 text-sm text-white/60">{t("New photographs are on the way.")}</p>
             </div>
           ) : (
             // Re-mount on filter change so the new set animates in
@@ -276,7 +276,7 @@ export default function Photography() {
                     />
                     <span className="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-black/80 via-black/10 to-transparent p-5 opacity-0 transition-opacity duration-500 group-hover:opacity-100">
                       <span className="text-lg font-black uppercase tracking-tighter text-white">{photo.title || t("Untitled")}</span>
-                      <span className="text-[10px] uppercase tracking-[0.25em] text-white/60">
+                      <span className="text-sm text-white/60">
                         {[photo.category && t(titleCase(photo.category)), photo.location].filter(Boolean).join(" · ")}
                       </span>
                     </span>
@@ -287,8 +287,8 @@ export default function Photography() {
         </section>
 
         {/* ── Equipment ── */}
-        <section className="pb-28 md:pb-40">
-          <SectionLabel index="02">Equipment</SectionLabel>
+        <section className="pb-20 md:pb-28">
+          <SectionLabel>Equipment</SectionLabel>
           <div className="grid gap-px overflow-hidden rounded-sm border border-white/10 bg-white/10 md:grid-cols-3">
             {equipment.map((group, i) => (
               <motion.div
@@ -299,7 +299,7 @@ export default function Photography() {
                 transition={{ duration: 0.8, delay: i * 0.1 }}
                 className="bg-black p-6 md:p-8"
               >
-                <p className="mb-6 text-[10px] uppercase tracking-[0.3em] text-white/40">{t(group.title)}</p>
+                <p className="mb-6 text-sm text-white/60">{t(group.title)}</p>
                 <ul className="space-y-3">
                   {group.items.map((item) => (
                     <li key={item} className="text-sm md:text-base font-semibold">

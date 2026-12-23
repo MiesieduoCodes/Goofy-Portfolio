@@ -84,7 +84,7 @@
   }
 
   ::selection {
-    background: #ffffff;
+    background: #d3a67e;
     color: #000000;
   }
 
@@ -116,7 +116,8 @@
   html,
   body {
     font-family: 'Satoshi', 'Onest', sans-serif;
-    overflow-x: hidden;
+    /* clip, not hidden: hidden turns <body> into a scroll box and breaks position: sticky */
+    overflow-x: clip;
   }
 
   h1,
@@ -147,7 +148,7 @@
      a bold heading or link inherits that weight instead of being forced light. */
   body {
     background: #000000;
-    color: #f5f5f5;
+    color: #f4efe8;
     font-weight: 300;
     @apply antialiased;
   }
@@ -232,7 +233,8 @@
 
   /* Container max width */
   .container-custom {
-    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+    /* Same side margins as the page content, so the logo lines up with it */
+    @apply w-full px-6 md:px-10;
   }
 
   /* Fade in animation */
@@ -289,6 +291,7 @@
   transform: translate(-50%, -50%);
   transition: width 0.25s ease, height 0.25s ease;
   z-index: 9999;
+  opacity: 0; /* shown on the first mouse move */
   mix-blend-mode: difference;
 }
 

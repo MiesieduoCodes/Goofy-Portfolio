@@ -41,8 +41,8 @@ export function HomeIntro() {
       return
     }
 
-    const controls = animate(count, 100, { duration: 2, ease: [0.65, 0, 0.35, 1] })
-    controls.then(() => setTimeout(reveal, 200))
+    const controls = animate(count, 100, { duration: 0.9, ease: [0.65, 0, 0.35, 1] })
+    controls.then(() => setTimeout(reveal, 100))
 
     window.addEventListener('keydown', reveal)
     window.addEventListener('wheel', reveal, { passive: true })
@@ -85,7 +85,7 @@ export function HomeIntro() {
             transition={{ duration: 0.5, ease: EASE }}
           >
             {/* Top row */}
-            <div className="flex items-start justify-between text-[10px] md:text-xs uppercase tracking-[0.3em] text-white/50">
+            <div className="flex items-start justify-between text-sm text-white/70">
               <span>{t('Portfolio')} ©{new Date().getFullYear()}</span>
               <span className="hidden sm:block">{t('Web · Mobile · Games')}</span>
             </div>
@@ -117,7 +117,7 @@ export function HomeIntro() {
                 <motion.div className="h-full origin-left bg-white" style={{ scaleX: barScale }} />
               </div>
               <div className="flex items-end justify-between">
-                <span className="text-[10px] md:text-xs uppercase tracking-[0.3em] text-white/50">
+                <span className="text-sm text-white/70">
                   {t('Loading — click to skip')}
                 </span>
                 <motion.span className="font-black tabular-nums leading-none text-6xl md:text-8xl">

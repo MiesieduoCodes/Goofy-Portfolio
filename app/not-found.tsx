@@ -37,7 +37,7 @@ export default function NotFound() {
     >
       <main className="px-6 md:px-10 pt-36 md:pt-44">
         <section className="pb-20 md:pb-28">
-          <SectionLabel index="404">Page not found</SectionLabel>
+          <SectionLabel>Page not found</SectionLabel>
           <h1 aria-label="404" className="flex text-[34vw] md:text-[26vw] font-black leading-[0.8] tracking-tighter select-none">
             {["4", "0", "4"].map((digit, i) => (
               <motion.span key={i} className="inline-block" style={i === 0 ? { x: x1 } : i === 1 ? { y: y2 } : { x: x3 }}>
@@ -58,13 +58,13 @@ export default function NotFound() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: EASE_OUT, delay: 0.5 }}
-            className="mt-10 max-w-md text-lg md:text-xl leading-relaxed text-white/50"
+            className="mt-10 max-w-md text-lg md:text-xl leading-relaxed text-white/70"
           >
             {t("This page vanished into the void. Let's get you somewhere real.")}
           </motion.p>
         </section>
 
-        <section className="pb-28 md:pb-40">
+        <section className="pb-20 md:pb-28">
           <ul>
             {links.map((link, i) => (
               <motion.li

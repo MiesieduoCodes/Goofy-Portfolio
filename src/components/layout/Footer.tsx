@@ -24,7 +24,7 @@ export function Footer() {
   const { t } = useLang();
   return (
     <footer className="
-      relative mt-40
+      relative mt-20 md:mt-28
       border-t border-white/10 
       bg-black/40 backdrop-blur-2xl
       overflow-hidden
@@ -52,7 +52,7 @@ export function Footer() {
               </span>
             </motion.div>
 
-            <p className="text-xs text-white/40 tracking-wide">
+            <p className="text-xs text-white/60 tracking-wide">
               © {new Date().getFullYear()} Miesieduo Veria — {t("All rights reserved.")}
             </p>
           </div>
@@ -64,9 +64,9 @@ export function Footer() {
                 key={link.name}
                 href={link.href}
                 className="
-                  relative text-sm text-white/50 hover:text-white 
+                  relative py-2 text-base text-white/70 hover:text-white 
                   transition-colors tracking-wide
-                  after:absolute after:left-0 after:-bottom-1 after:h-[1px] after:w-0 
+                  after:absolute after:left-0 after:bottom-1 after:h-[1px] after:w-0 
                   after:bg-white after:transition-all after:duration-300 
                   hover:after:w-full
                 "
@@ -90,7 +90,7 @@ export function Footer() {
                 className="
                   w-10 h-10 rounded-full flex items-center justify-center
                   bg-white/5 backdrop-blur-xl
-                  border border-white/10 text-white/40
+                  border border-white/10 text-white/60
                   hover:text-white hover:border-white/40
                   transition-all
                 "
@@ -111,8 +111,8 @@ export function Footer() {
         <div className="w-full h-px bg-white/5 mt-14" />
 
         {/* Bottom bar */}
-        <div className="pt-6 flex flex-col-reverse items-center gap-4 md:flex-row md:justify-between text-xs text-white/30 tracking-wider">
-          <span className="flex items-center gap-2 uppercase tracking-[0.25em]">
+        <div className="pt-6 flex flex-col-reverse items-center gap-4 md:flex-row md:justify-between text-xs text-white/60 tracking-wider">
+          <span className="flex items-center gap-2 ">
             <span className="relative flex h-2 w-2">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-white/60 opacity-75" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-white" />
@@ -122,7 +122,7 @@ export function Footer() {
           <span>{t("Built with passion, precision & minimalism.")}</span>
           <a
             href="#top"
-            className="group flex items-center gap-2 uppercase tracking-[0.25em] text-white/50 hover:text-white transition-colors"
+            className="group flex items-center gap-2 text-white/70 hover:text-white transition-colors"
           >
             {t("Back to top")}
             <span className="flex h-8 w-8 items-center justify-center rounded-full border border-white/20 transition-all duration-300 group-hover:-translate-y-1 group-hover:border-white">

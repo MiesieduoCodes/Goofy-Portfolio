@@ -20,6 +20,7 @@ import {
   type Project,
 } from "@/components/projects";
 import { db } from "@/lib/firebase";
+import { withOwnApps } from "@/lib/own-apps";
 import { useLang } from "@/lib/i18n";
 import { collection, onSnapshot, query } from "firebase/firestore";
 
@@ -35,8 +36,9 @@ export default function Work() {
   const { t, lang } = useLang();
   const [filter, setFilter] = useState<"all" | Category>("all");
   const [view, setView] = useState<"list" | "grid">("list");
-  const [projects, setProjects] = useState<Project[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [stored, setProjects] = useState<Project[]>([]);
+  const projects = useMemo(() => withOwnApps(stored), [stored]);
+  const [fetching, setLoading] = useState(true);
   const [selected, setSelected] = useState<Project | null>(null);
   const closePanel = useCallback(() => setSelected(null), []);
 
@@ -50,7 +52,12 @@ export default function Work() {
         (snap) => {
           sources[collectionName] = snap.docs.map((doc) => toProject(doc.id, doc.data(), categorize(doc.data())));
           loaded.add(collectionName);
-          setProjects([...sources.websites, ...sources.games, ...sources.photos].sort(byNewest));
+          setProjects([
+            // Client work first, then games, then photos; newest first within each
+            ...sources.websites.sort(byNewest),
+            ...sources.games.sort(byNewest),
+            ...sources.photos.sort(byNewest),
+          ]);
           if (loaded.size === 3) setLoading(false);
         },
         (error) => {
@@ -74,6 +81,7 @@ export default function Work() {
     return c;
   }, [projects]);
 
+  const loading = fetching && projects.length === 0;
   const visible = filter === "all" ? projects : projects.filter((p) => p.category === filter);
 
   return (
@@ -81,7 +89,7 @@ export default function Work() {
       <main className="px-6 md:px-10 pt-36 md:pt-44">
         {/* ── Header ── */}
         <section className="pb-16 md:pb-24">
-          <SectionLabel index="01">Selected work</SectionLabel>
+          <SectionLabel>Selected work</SectionLabel>
           <div className="flex items-start gap-4">
             <h1 className={`${lang === "ru" ? "text-[17vw] md:text-[14vw]" : "text-[22vw] md:text-[16vw]"} overflow-hidden font-black uppercase leading-[0.8] tracking-tighter`}>
               <motion.span
@@ -97,7 +105,7 @@ export default function Work() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.8 }}
-              className="mt-[2vw] font-mono text-lg md:text-3xl text-white/40"
+              className="mt-[2vw] font-mono text-lg md:text-3xl text-white/60"
             >
               ({String(counts.all).padStart(2, "0")})
             </motion.span>
@@ -106,7 +114,7 @@ export default function Work() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: EASE_OUT, delay: 0.5 }}
-            className="mt-8 max-w-xl text-lg text-white/50"
+            className="mt-8 max-w-xl text-lg text-white/70"
           >
             {t("Websites, mobile apps, games and photography.")}
           </motion.p>
@@ -122,14 +130,14 @@ export default function Work() {
                 role="tab"
                 aria-selected={filter === f.key}
                 onClick={() => setFilter(f.key)}
-                className={`relative rounded-none bg-transparent px-0 py-1 text-xs md:text-sm font-semibold uppercase tracking-[0.2em] transition-colors ${
-                  filter === f.key ? "text-white" : "text-white/40 hover:text-white/80"
+                className={`relative rounded-none bg-transparent px-0 py-1 text-base font-semibold transition-colors ${
+                  filter === f.key ? "text-white" : "text-white/60 hover:text-white/80"
                 }`}
               >
                 {t(f.label)}
-                <sup className="ml-1 font-mono text-[9px] text-white/40">{counts[f.key]}</sup>
+                <sup className="ml-1 text-xs text-white/60">{counts[f.key]}</sup>
                 {filter === f.key && (
-                  <motion.span layoutId="work-filter" className="absolute -bottom-[17px] left-0 right-0 h-px bg-white" />
+                  <motion.span layoutId="work-filter" className="absolute -bottom-1 left-0 right-0 h-px bg-white" />
                 )}
               </button>
             ))}
@@ -145,7 +153,7 @@ export default function Work() {
                   aria-pressed={view === v}
                   onClick={() => setView(v)}
                   className={`flex h-8 w-8 items-center justify-center rounded-full p-0 transition-colors ${
-                    view === v ? "bg-white text-black" : "bg-transparent text-white/50 hover:text-white"
+                    view === v ? "bg-white text-black" : "bg-transparent text-white/70 hover:text-white"
                   }`}
                 >
                   <Icon className="h-4 w-4" />
@@ -156,7 +164,7 @@ export default function Work() {
         </div>
 
         {/* ── Projects ── */}
-        <section className="pb-28 md:pb-40">
+        <section className="pb-20 md:pb-28">
           {loading ? (
             <ProjectListSkeleton />
           ) : visible.length === 0 ? (
@@ -183,18 +191,18 @@ export default function Work() {
                       sizes="(max-width: 768px) 100vw, 50vw"
                       className="object-cover grayscale transition-all duration-700 ease-out group-hover:scale-105 group-hover:grayscale-0"
                     />
-                    <span className="absolute left-4 top-4 rounded-full bg-black/60 px-3 py-1 text-[10px] uppercase tracking-[0.2em] text-white/80 backdrop-blur-md">
+                    <span className="absolute left-4 top-4 rounded-full bg-black/60 px-3 py-1 text-sm text-white/80 backdrop-blur-md">
                       {t(CATEGORY_LABEL[project.category])}
                     </span>
                   </div>
                   <div className="mt-5 flex items-start justify-between gap-4">
                     <div>
                       <h3 className="text-2xl md:text-3xl font-black uppercase tracking-tighter">{project.title}</h3>
-                      <p className="mt-1 text-xs uppercase tracking-[0.2em] text-white/40">
+                      <p className="mt-1 text-xs text-white/60">
                         {project.tags.slice(0, 3).join(" · ") || "—"}
                       </p>
                     </div>
-                    <span className="font-mono text-xs text-white/30">{String(i + 1).padStart(2, "0")}</span>
+                    <span className="font-mono text-xs text-white/60">{String(i + 1).padStart(2, "0")}</span>
                   </div>
                 </motion.button>
               ))}

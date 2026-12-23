@@ -292,7 +292,7 @@ function MenuWheel({ onClose, menuId }: { onClose: () => void; menuId: string })
       </motion.nav>
 
       {/* Counter + hint */}
-      <div className="pointer-events-none absolute bottom-8 left-8 right-8 flex items-end justify-between text-white/60 text-xs md:text-sm uppercase tracking-[0.3em]">
+      <div className="pointer-events-none absolute bottom-8 left-8 right-8 flex items-end justify-between text-white/60 text-xs md:text-sm ">
         <span aria-live="polite">
           {String(frontIndex + 1).padStart(2, "0")} / {String(COUNT).padStart(2, "0")}
         </span>
@@ -349,7 +349,7 @@ export function Navbar() {
             onClick={() => setIsOpen(true)}
             aria-expanded={isOpen}
             aria-controls={menuId}
-            className="whitespace-nowrap text-xs sm:text-sm md:text-base font-black uppercase tracking-[0.15em] sm:tracking-[0.3em] text-white bg-transparent border-none outline-none p-0 cursor-pointer focus-visible:underline"
+            className="whitespace-nowrap text-sm md:text-lg font-black text-white bg-transparent border-none outline-none px-0 py-2 cursor-pointer focus-visible:underline"
           >
             {t("Menu")} →
           </button>
