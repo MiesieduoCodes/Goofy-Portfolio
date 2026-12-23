@@ -21,14 +21,14 @@ const STATEMENT =
 const disciplines = [
   { title: "Code", icon: Code, text: "Websites and mobile apps with Next.js, React Native and TypeScript." },
   { title: "Games", icon: Gamepad2, text: "Gameplay systems and interactive worlds in Unity & C#." },
-  { title: "Photography", icon: Camera, text: "Nature and portrait work through a Sony Alpha lens." },
+  { title: "Photography", icon: Camera, text: "Nature, skies and streets." },
   { title: "Music", icon: Music, text: "Drumming and rhythm." },
 ];
 
 const skills = {
   development: ["React / Next.js", "C# / Unity", "Tailwind CSS"],
   creative: ["Adobe Creative Cloud", "Figma", "Davinci Resolve"],
-  gear: ["Sony Alpha Series", "Prime Lenses", "DW Drums & Zildjian"],
+  gear: ["DW Drums & Zildjian"],
   management: ["Project Leadership", "Public Speaking", "Technical Writing"],
 };
 

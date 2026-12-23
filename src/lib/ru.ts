@@ -279,6 +279,7 @@ export const ru: Record<string, string> = {
   Architecture: "Архитектура",
   Portrait: "Портрет",
   Street: "Улица",
+  Abstract: "Абстракция",
   Other: "Другое",
   Photograph: "Фотография",
   Untitled: "Без названия",
@@ -309,7 +310,7 @@ export const ru: Record<string, string> = {
   "Websites and mobile apps with Next.js, React Native and TypeScript.":
     "Сайты и мобильные приложения на Next.js, React Native и TypeScript.",
   "Gameplay systems and interactive worlds in Unity & C#.": "Игровые системы и интерактивные миры на Unity и C#.",
-  "Nature and portrait work through a Sony Alpha lens.": "Природа и портреты на камеру Sony Alpha.",
+  "Nature, skies and streets.": "Природа, небо и улицы.",
   "Drumming and rhythm.": "Барабаны и ритм.",
   development: "Разработка",
   creative: "Творчество",

@@ -7,6 +7,7 @@ import { Footer } from "@/components/layout/Footer";
 import { BigCta, SectionLabel } from "@/components/sections/BigCta";
 import { db } from "@/lib/firebase";
 import { useLang } from "@/lib/i18n";
+import { OWN_PHOTOS } from "@/lib/own-photos";
 import { collection, onSnapshot, orderBy, query } from "firebase/firestore";
 
 const EASE_OUT = [0.16, 1, 0.3, 1] as const;
@@ -14,6 +15,11 @@ const EASE_OUT = [0.16, 1, 0.3, 1] as const;
 interface Photo {
   id: string;
   title?: string;
+  titleRu?: string;
+  /** Smaller file for the grid */
+  thumb?: string;
+  width?: number;
+  height?: number;
   image?: string;
   category?: string;
   location?: string;
@@ -21,11 +27,7 @@ interface Photo {
   date?: string;
 }
 
-const equipment = [
-  { title: "Cameras", items: ["Sony Alpha A7R IV", "Sony Alpha A7 III", "Sony RX100 VII"] },
-  { title: "Lenses", items: ["Sony 24-70mm f/2.8 GM", "Sony 70-200mm f/2.8 GM", "Sony 85mm f/1.4 GM"] },
-  { title: "Accessories", items: ["DJI Ronin Gimbal", "Profoto Lighting", "Manfrotto Tripods"] },
-];
+const titleOf = (p: Photo, lang: string) => (lang === "ru" && p.titleRu) || p.title;
 
 const titleCase = (s: string) => s.replace(/\b\w/g, (c) => c.toUpperCase());
 
@@ -41,7 +43,7 @@ function Lightbox({
   onIndex: (i: number) => void;
   onClose: () => void;
 }) {
-  const { t } = useLang();
+  const { t, lang } = useLang();
   const photo = photos[index];
   const go = useCallback((dir: number) => onIndex((index + dir + photos.length) % photos.length), [index, onIndex, photos.length]);
 
@@ -64,7 +66,7 @@ function Lightbox({
     <motion.div
       role="dialog"
       aria-modal="true"
-      aria-label={photo.title || t("Photograph")}
+      aria-label={titleOf(photo, lang) || t("Photograph")}
       data-lenis-prevent
       className="fixed inset-0 z-[1050] flex flex-col bg-black/95 backdrop-blur-xl"
       initial={{ opacity: 0 }}
@@ -93,7 +95,7 @@ function Lightbox({
           <motion.img
             key={photo.id}
             src={photo.image}
-            alt={photo.title || t("Photograph")}
+            alt={titleOf(photo, lang) || t("Photograph")}
             initial={{ opacity: 0, scale: 0.97 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.97 }}
@@ -126,7 +128,7 @@ function Lightbox({
       {/* Caption */}
       <div className="flex flex-col gap-3 px-6 py-6 md:flex-row md:items-end md:justify-between md:px-10">
         <div>
-          <h2 className="text-2xl md:text-4xl font-black uppercase tracking-tighter">{photo.title || t("Untitled")}</h2>
+          <h2 className="text-2xl md:text-4xl font-black uppercase tracking-tighter">{titleOf(photo, lang) || t("Untitled")}</h2>
           {photo.description && <p className="mt-2 max-w-2xl text-sm text-white/70">{photo.description}</p>}
         </div>
         <div className="flex flex-wrap items-center gap-4 text-sm text-white/70">
@@ -148,9 +150,9 @@ function Lightbox({
 }
 
 export default function Photography() {
-  const { t } = useLang();
-  const [photos, setPhotos] = useState<Photo[]>([]);
-  const [loading, setLoading] = useState(true);
+  const { t, lang } = useLang();
+  const [stored, setPhotos] = useState<Photo[]>([]);
+  const photos = useMemo<Photo[]>(() => [...OWN_PHOTOS, ...stored], [stored]);
   const [filter, setFilter] = useState("all");
   const [open, setOpen] = useState<number | null>(null);
   const close = useCallback(() => setOpen(null), []);
@@ -160,11 +162,9 @@ export default function Photography() {
       query(collection(db, "photos"), orderBy("createdAt", "desc")),
       (snapshot) => {
         setPhotos(snapshot.docs.map((doc) => ({ id: doc.id, ...(doc.data() as Omit<Photo, "id">) })).filter((p) => p.image));
-        setLoading(false);
       },
       (error) => {
         console.error("Error fetching photos:", error);
-        setLoading(false);
       }
     );
     return () => unsubscribe();
@@ -212,7 +212,7 @@ export default function Photography() {
               {t("Moments, places and stories: nature, wildlife, landscape and architecture, from Nigeria and beyond.")}
             </p>
             <span className="font-mono text-xs text-white/60">
-              {loading ? "—" : `${String(photos.length).padStart(2, "0")} ${t("frames")}`}
+              {`${String(photos.length).padStart(2, "0")} ${t("frames")}`}
             </span>
           </motion.div>
         </section>
@@ -241,20 +241,14 @@ export default function Photography() {
 
         {/* ── Gallery ── */}
         <section className="pb-20 md:pb-28">
-          {loading ? (
-            <div className="columns-1 gap-4 sm:columns-2 lg:columns-3">
-              {[320, 220, 400, 260, 340, 240].map((h, i) => (
-                <div key={i} className="mb-4 animate-pulse break-inside-avoid rounded-sm bg-white/[0.04]" style={{ height: h }} />
-              ))}
-            </div>
-          ) : visible.length === 0 ? (
+          {visible.length === 0 ? (
             <div className="border-y border-white/10 py-24 text-center">
               <p className="text-3xl md:text-5xl font-black uppercase tracking-tighter text-white/60">{t("Developing…")}</p>
               <p className="mt-4 text-sm text-white/60">{t("New photographs are on the way.")}</p>
             </div>
           ) : (
             // Re-mount on filter change so the new set animates in
-            <div key={filter} className="columns-1 gap-4 sm:columns-2 lg:columns-3">
+            <div key={filter} className="columns-2 gap-3 md:gap-4 lg:columns-3">
                 {visible.map((photo, i) => (
                   <motion.button
                     key={photo.id}
@@ -263,19 +257,21 @@ export default function Photography() {
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.6, ease: EASE_OUT, delay: Math.min(i, 9) * 0.04 }}
                     onClick={() => setOpen(i)}
-                    className="group relative mb-4 block w-full break-inside-avoid overflow-hidden rounded-sm bg-white/[0.03] p-0 text-left"
+                    className="group relative mb-3 md:mb-4 block w-full break-inside-avoid overflow-hidden rounded-sm bg-white/[0.03] p-0 text-left"
                   >
                     {/* Natural aspect ratio, so a plain lazy <img> */}
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
-                      src={photo.image}
-                      alt={photo.title || t("Photograph")}
+                      src={photo.thumb || photo.image}
+                      width={photo.width}
+                      height={photo.height}
+                      alt={titleOf(photo, lang) || t("Photograph")}
                       loading="lazy"
                       decoding="async"
-                      className="block w-full transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                      className="block h-auto w-full transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                     />
                     <span className="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-black/80 via-black/10 to-transparent p-5 opacity-0 transition-opacity duration-500 group-hover:opacity-100">
-                      <span className="text-lg font-black uppercase tracking-tighter text-white">{photo.title || t("Untitled")}</span>
+                      <span className="text-lg font-black uppercase tracking-tighter text-white">{titleOf(photo, lang) || t("Untitled")}</span>
                       <span className="text-sm text-white/60">
                         {[photo.category && t(titleCase(photo.category)), photo.location].filter(Boolean).join(" · ")}
                       </span>
@@ -284,32 +280,6 @@ export default function Photography() {
                 ))}
             </div>
           )}
-        </section>
-
-        {/* ── Equipment ── */}
-        <section className="pb-20 md:pb-28">
-          <SectionLabel>Equipment</SectionLabel>
-          <div className="grid gap-px overflow-hidden rounded-sm border border-white/10 bg-white/10 md:grid-cols-3">
-            {equipment.map((group, i) => (
-              <motion.div
-                key={group.title}
-                initial={{ opacity: 0 }}
-                whileInView={{ opacity: 1 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.8, delay: i * 0.1 }}
-                className="bg-black p-6 md:p-8"
-              >
-                <p className="mb-6 text-sm text-white/60">{t(group.title)}</p>
-                <ul className="space-y-3">
-                  {group.items.map((item) => (
-                    <li key={item} className="text-sm md:text-base font-semibold">
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </motion.div>
-            ))}
-          </div>
         </section>
 
         <BigCta eyebrow="Licensing & commissions" title="Book a shoot" />
