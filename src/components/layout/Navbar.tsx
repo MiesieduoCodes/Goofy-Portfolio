@@ -4,6 +4,7 @@ import { useState, useEffect, useRef, useCallback } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { transitionTo } from "@/lib/intro";
+import { LangSwitch, useLang } from "@/lib/i18n";
 import {
   motion,
   AnimatePresence,
@@ -20,7 +21,7 @@ const routes = [
   { href: "/web", label: "Web" },
   { href: "/mobile", label: "Mobile" },
   { href: "/games", label: "Game Dev" },
-  { href: "/music", label: "Music" },
+  { href: "/music", label: "Drums" },
   { href: "/photography", label: "Photography" },
   { href: "/contact", label: "Contact" },
 ];
@@ -49,6 +50,7 @@ interface WheelItemProps {
 }
 
 const WheelItem = ({ route, index, rotation, radius, isFront, isActive, onSelect, linkRef }: WheelItemProps) => {
+  const { t } = useLang();
   const transform = useTransform(rotation, (r) => {
     const angle = wrapOffset(index - r) * STEP_DEG;
     return `translate(-50%, -50%) rotateX(${-angle}deg) translateZ(${radius}px)`;
@@ -79,7 +81,7 @@ const WheelItem = ({ route, index, rotation, radius, isFront, isActive, onSelect
         }`}
       >
         <span className="inline-block transition-transform duration-500 group-hover:-translate-x-2">
-          {route.label}
+          {t(route.label)}
         </span>
         {isActive && <span className="ml-4 align-middle text-base md:text-2xl tracking-normal">●</span>}
       </Link>
@@ -88,6 +90,7 @@ const WheelItem = ({ route, index, rotation, radius, isFront, isActive, onSelect
 };
 
 function MenuWheel({ onClose, menuId }: { onClose: () => void; menuId: string }) {
+  const { t } = useLang();
   const pathname = usePathname();
   const dialogRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -264,7 +267,7 @@ function MenuWheel({ onClose, menuId }: { onClose: () => void; menuId: string })
 
       {/* The wheel */}
       <motion.nav
-        aria-label="Pages"
+        aria-label={t("Pages")}
         initial={{ rotateY: -25, scale: 0.85 }}
         animate={{ rotateY: 0, scale: 1 }}
         exit={{ rotateY: 25, scale: 0.85 }}
@@ -289,17 +292,18 @@ function MenuWheel({ onClose, menuId }: { onClose: () => void; menuId: string })
       </motion.nav>
 
       {/* Counter + hint */}
-      <div className="pointer-events-none absolute bottom-8 left-8 right-8 flex items-end justify-between text-white/60 text-xs md:text-sm uppercase tracking-[0.3em]">
+      <div className="pointer-events-none absolute bottom-8 left-8 right-8 flex items-end justify-between text-white/60 text-xs md:text-sm ">
         <span aria-live="polite">
           {String(frontIndex + 1).padStart(2, "0")} / {String(COUNT).padStart(2, "0")}
         </span>
-        <span className="hidden sm:inline">Scroll · Drag · ↑ ↓</span>
+        <span className="hidden sm:inline">{t("Scroll · Drag · ↑ ↓")}</span>
       </div>
     </motion.div>
   );
 }
 
 export function Navbar() {
+  const { t } = useLang();
   const [isOpen, setIsOpen] = useState(false);
   const pathname = usePathname();
   const menuId = "site-menu";
@@ -334,19 +338,22 @@ export function Navbar() {
         className="fixed top-0 left-0 w-full z-[999] bg-black/30 backdrop-blur-md border-b border-white/10"
       >
         <div className="container-custom flex h-24 items-center justify-between relative">
-          <Link href="/" className="text-2xl md:text-3xl font-black tracking-tight hover:scale-[1.02] transition-transform">
+          <Link href="/" className="text-xl sm:text-2xl md:text-3xl font-black tracking-tight hover:scale-[1.02] transition-transform">
             MiesieduoVeria.
           </Link>
 
+          <div className="flex items-center gap-3 sm:gap-6">
+          <LangSwitch />
           <button
             type="button"
             onClick={() => setIsOpen(true)}
             aria-expanded={isOpen}
             aria-controls={menuId}
-            className="text-sm md:text-base font-black uppercase tracking-[0.3em] text-white bg-transparent border-none outline-none p-0 cursor-pointer focus-visible:underline"
+            className="whitespace-nowrap text-sm md:text-lg font-black text-white bg-transparent border-none outline-none px-0 py-2 cursor-pointer focus-visible:underline"
           >
-            Menu →
+            {t("Menu")} →
           </button>
+          </div>
         </div>
       </motion.header>
 

@@ -18,11 +18,14 @@ import {
   type Project,
 } from "@/components/projects";
 import { db } from "@/lib/firebase";
+import { isOwnProject } from "@/lib/own-projects";
+import { useLang } from "@/lib/i18n";
 import { collection, onSnapshot, query, where } from "firebase/firestore";
 
 const MAX_FEATURED = 5;
 
 function FeaturedCard({ project, index, large, onOpen }: { project: Project; index: number; large?: boolean; onOpen: () => void }) {
+  const { t } = useLang();
   const ref = useRef<HTMLButtonElement>(null);
   // Image drifts inside its frame as the card scrolls past
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
@@ -57,39 +60,34 @@ function FeaturedCard({ project, index, large, onOpen }: { project: Project; ind
           <h3 className={`font-black uppercase leading-none tracking-tighter ${large ? "text-4xl md:text-7xl" : "text-3xl md:text-4xl"}`}>
             {project.title}
           </h3>
-          <p className="mt-2 text-xs uppercase tracking-[0.2em] text-white/40">
-            {[CATEGORY_LABEL[project.category], yearOf(project), ...project.tags.slice(0, 2)].filter(Boolean).join(" · ")}
+          <p className="mt-2 text-xs text-white/60">
+            {[t(CATEGORY_LABEL[project.category]), yearOf(project), ...project.tags.slice(0, 2)].filter(Boolean).join(" · ")}
           </p>
         </div>
-        <span className="font-mono text-xs text-white/30">{String(index + 1).padStart(2, "0")}</span>
+        <span className="font-mono text-xs text-white/60">{String(index + 1).padStart(2, "0")}</span>
       </div>
     </motion.button>
   );
 }
 
 export function FeaturedWork() {
+  const { t } = useLang();
   const [projects, setProjects] = useState<Project[]>([]);
-  const [loading, setLoading] = useState(true);
   const [selected, setSelected] = useState<Project | null>(null);
   const closePanel = useCallback(() => setSelected(null), []);
 
   // Anything marked "Featured" in the admin
   useEffect(() => {
     const sources: Record<string, Project[]> = { websites: [], games: [], photos: [] };
-    const loaded = new Set<string>();
     const listen = (name: string, categorize: (data: any) => Category) =>
       onSnapshot(
         query(collection(db, name), where("featured", "==", true)),
         (snap) => {
           sources[name] = snap.docs.map((doc) => toProject(doc.id, doc.data(), categorize(doc.data())));
-          loaded.add(name);
-          setProjects([...sources.websites, ...sources.games, ...sources.photos].sort(byNewest).slice(0, MAX_FEATURED));
-          if (loaded.size === 3) setLoading(false);
+          setProjects([...sources.websites, ...sources.games, ...sources.photos].filter((p) => !isOwnProject(p)).sort(byNewest).slice(0, MAX_FEATURED));
         },
         (error) => {
           console.error(`Error fetching featured ${name}:`, error);
-          loaded.add(name);
-          if (loaded.size === 3) setLoading(false);
         }
       );
     const unsubs = [listen("websites", websiteCategory), listen("games", () => "games"), listen("photos", () => "photography")];
@@ -98,27 +96,22 @@ export function FeaturedWork() {
 
   const [first, ...rest] = projects;
 
+  // The apps above already carry the page, so this only shows when something else is featured
+  if (!first) return null;
+
   return (
-    <section className="bg-black px-6 pb-28 md:px-10 md:pb-40">
+    <section className="bg-black px-6 pb-28 md:px-10 md:pb-28">
       <div className="mb-4 flex flex-wrap items-end justify-between gap-6">
-        <SectionLabel index="03">Selected work</SectionLabel>
+        <SectionLabel>Selected work</SectionLabel>
         <Link
           href="/work"
-          className="group mb-10 flex items-center gap-2 text-xs uppercase tracking-[0.3em] text-white/50 transition-colors hover:text-white"
+          className="group mb-10 flex items-center gap-2 text-xs text-white/70 transition-colors hover:text-white"
         >
-          View all work
+          {t("View all work")}
           <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
         </Link>
       </div>
 
-      {loading ? (
-        <div className="aspect-[21/9] animate-pulse rounded-sm bg-white/[0.03]" />
-      ) : !first ? (
-        <div className="border-y border-white/10 py-24 text-center">
-          <p className="text-3xl md:text-5xl font-black uppercase tracking-tighter text-white/20">Featured work soon</p>
-          <p className="mt-4 text-sm text-white/40">Meanwhile, browse everything on the work page.</p>
-        </div>
-      ) : (
         <div className="space-y-16 md:space-y-24">
           <FeaturedCard project={first} index={0} large onOpen={() => setSelected(first)} />
           {rest.length > 0 && (
@@ -131,7 +124,6 @@ export function FeaturedWork() {
             </div>
           )}
         </div>
-      )}
 
       <AnimatePresence>{selected && <ProjectPanel project={selected} onClose={closePanel} />}</AnimatePresence>
     </section>

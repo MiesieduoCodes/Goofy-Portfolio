@@ -1,0 +1,346 @@
+// Russian text for the public site, keyed by the English it replaces.
+// Change an English string in a component and its key here has to change too;
+// i18n.test.ts lists anything that is missing.
+export const ru: Record<string, string> = {
+  // Headline and shared
+  "I build websites and mobile apps for small businesses. Based in Almaty, working worldwide.":
+    "Создаю сайты и мобильные приложения для малого бизнеса. Живу в Алматы, работаю с клиентами по всему миру.",
+  "Available for work": "Открыт для заказов",
+  "Get in touch": "Связаться",
+  Portfolio: "Портфолио",
+  "Web · Mobile · Games": "Сайты · Приложения · Игры",
+  "Loading — click to skip": "Загрузка. Нажмите, чтобы пропустить",
+  "Next phase": "Следующий шаг",
+  "Let's talk": "Давайте обсудим",
+  "Need a website or an app?": "Нужен сайт или приложение?",
+  Step: "Шаг",
+  Close: "Закрыть",
+
+  "I build websites and mobile apps for small businesses.": "Создаю сайты и мобильные приложения для малого бизнеса.",
+  "Based in Almaty, working worldwide.": "Живу в Алматы, работаю с клиентами по всему миру.",
+  "See my apps": "Мои приложения",
+  "My apps": "Мои приложения",
+  "Getting ready to launch": "Готовится к запуску",
+  "On its way to Google Play": "Готовится к выходу в Google Play",
+  "In daily use on Android and Windows": "Работает каждый день на Android и Windows",
+  "Running on my own phone": "Работает на моём телефоне",
+
+  // Navigation and footer
+  Menu: "Меню",
+  Pages: "Страницы",
+  Home: "Главная",
+  About: "Обо мне",
+  Work: "Работы",
+  Services: "Услуги",
+  Web: "Сайты",
+  Mobile: "Приложения",
+  "Game Dev": "Игры",
+  Music: "Музыка",
+  Photography: "Фото",
+  Contact: "Контакты",
+  "Scroll · Drag · ↑ ↓": "Листайте · Тяните · ↑ ↓",
+  "All rights reserved.": "Все права защищены.",
+  "Currently in": "Сейчас:",
+  "Built with passion, precision & minimalism.": "Сделано с любовью к деталям.",
+  "Back to top": "Наверх",
+
+  // World clock
+  "World clock": "Время в городах",
+  Kazakhstan: "Казахстан",
+  Nigeria: "Нигерия",
+  Almaty: "Алматы",
+  Lagos: "Лагос",
+  "I'm here": "Я здесь",
+  "Home country": "Родина",
+  You: "Вы",
+  "Local time": "местное время",
+  "Your city": "Ваш город",
+  Daytime: "День",
+  "Night-time": "Ночь",
+
+  // Home
+  "What I do": "Что я делаю",
+  "All services": "Все услуги",
+  Websites: "Сайты",
+  "Mobile Apps": "Мобильные приложения",
+  Games: "Игры",
+  Drums: "Барабаны",
+  "Business sites, landing pages and web apps that load fast and work well on phones.":
+    "Сайты для бизнеса, лендинги и веб-приложения, которые быстро загружаются и удобны на телефоне.",
+  "Android and cross-platform apps, from the first screen to a version people can install.":
+    "Приложения для Android и кроссплатформенные: от первого экрана до готовой к установке версии.",
+  "Gameplay and interactive 3D worlds in Unity and Unreal Engine.":
+    "Игровые механики и интерактивные 3D-миры на Unity и Unreal Engine.",
+  "Nature, portraits and places.": "Природа, портреты и места.",
+  Disciplines: "Направления",
+  "Selected work": "Избранные работы",
+  "View all work": "Все работы",
+
+  // Projects
+  Website: "Сайт",
+  "Mobile app": "Приложение",
+  Game: "Игра",
+  "No image": "Нет изображения",
+  "Close project": "Закрыть проект",
+  "View the app": "Открыть приложение",
+  "View the code": "Смотреть код",
+  "Visit live site": "Открыть сайт",
+  "Nothing here yet": "Пока пусто",
+  "New work in this category is on the way.": "Новые работы в этом разделе скоро появятся.",
+  "Websites, mobile apps, games and photography.": "Сайты, мобильные приложения, игры и фотография.",
+  "Filter projects": "Фильтр проектов",
+  All: "Все",
+  "list view": "Списком",
+  "grid view": "Сеткой",
+  "Have a project in mind?": "Есть идея проекта?",
+
+  // Services
+  "What I": "Что я",
+  Do: "делаю",
+  "What I offer": "Что я предлагаю",
+  Process: "Как идёт работа",
+  Development: "Разработка",
+  Design: "Дизайн",
+  Improvements: "Улучшения",
+  "Visual Arts": "Визуальное искусство",
+  "Fast, clear sites for small businesses.": "Быстрые и понятные сайты для малого бизнеса.",
+  "Business sites, landing pages and web apps. They load quickly, work well on phones and make it easy for customers to reach you.":
+    "Сайты для бизнеса, лендинги и веб-приложения. Они быстро загружаются, удобны на телефоне и помогают клиентам легко с вами связаться.",
+  "Android and cross-platform apps.": "Приложения для Android и кроссплатформенные.",
+  "Phone apps from the first screen to a version people can install, with a Windows version if you need one.":
+    "Приложения для телефона: от первого экрана до готовой к установке версии. При необходимости сделаю и версию для Windows.",
+  "Gameplay and interactive 3D.": "Игровые механики и интерактивное 3D.",
+  "Game mechanics, prototypes and interactive 3D worlds for desktop and the browser.":
+    "Игровые механики, прототипы и интерактивные 3D-миры для компьютера и браузера.",
+  "Interface Design": "Дизайн интерфейсов",
+  "Screens people understand straight away.": "Экраны, понятные с первого взгляда.",
+  "Layouts and clickable prototypes for sites and apps, so you can see how it works before it is built.":
+    "Макеты и кликабельные прототипы сайтов и приложений: вы увидите, как всё работает, ещё до разработки.",
+  "Design Systems": "Дизайн-системы",
+  Prototyping: "Прототипы",
+  Optimization: "Оптимизация",
+  "Making an existing site faster.": "Ускорение готового сайта.",
+  "I find what slows your site or app down, fix it and tidy the code so it is easier to update.":
+    "Нахожу, что замедляет сайт или приложение, исправляю это и привожу код в порядок, чтобы его было проще обновлять.",
+  Refactoring: "Рефакторинг",
+  Caching: "Кеширование",
+  "Photos for your site and brand.": "Фотографии для сайта и бренда.",
+  "Photography and colour grading, so your site doesn't have to rely on stock pictures.":
+    "Фотосъёмка и цветокоррекция, чтобы на вашем сайте были живые кадры, а не стоковые картинки.",
+  "Color Grading": "Цветокоррекция",
+  Discover: "Задача",
+  "Goals, audience and constraints — we agree on what success looks like.":
+    "Цели, аудитория и ограничения: договариваемся, какой результат нужен.",
+  "Direction, systems and prototypes you can click through before anything is built.":
+    "Стиль и кликабельные прототипы, которые можно попробовать до начала разработки.",
+  Build: "Создание",
+  "Performance-first engineering with regular check-ins and live previews.":
+    "Разработка с упором на скорость. Регулярно показываю, что уже готово.",
+  Launch: "Запуск",
+  "Testing, deployment and hand-off — plus support once it's out in the world.":
+    "Тестирование, публикация и передача проекта, а также поддержка после запуска.",
+  Principles: "Принципы",
+  Fast: "Быстро",
+  Clear: "Понятно",
+  "Phone-friendly": "Удобно на телефоне",
+  Honest: "Честно",
+  "Ready when you are": "Готов начать",
+  "Start a project": "Начать проект",
+
+  // Web, Mobile and Games pages
+  "Web development": "Разработка сайтов",
+  "that work": "для дела",
+  "Websites for small businesses that load fast, work well on phones and make it easy to contact you.":
+    "Сайты для малого бизнеса: быстро загружаются, удобны на телефоне и помогают клиентам легко с вами связаться.",
+  projects: "в портфолио",
+  "Selected projects": "Избранные проекты",
+  Capabilities: "Возможности",
+  Toolkit: "Инструменты",
+  Discovery: "Задача",
+  "Understanding requirements, goals and audience to create a solid foundation.":
+    "Разбираюсь в требованиях, целях и аудитории, чтобы заложить прочную основу.",
+  "Wireframes and prototypes to visualise the interface and experience.":
+    "Схемы и прототипы, которые показывают будущий интерфейс.",
+  "Clean, maintainable code built on modern best practices.": "Чистый код, который легко поддерживать.",
+  Deployment: "Запуск",
+  "Testing, optimising and launching — with ongoing support and maintenance.":
+    "Тестирование, оптимизация и публикация, а затем поддержка.",
+  "Sites incoming": "Сайты скоро появятся",
+  "New web projects are on the way.": "Новые веб-проекты уже в пути.",
+  "Ready to build something amazing?": "Готовы начать?",
+  "Start a site": "Нужен сайт?",
+  "Mobile development": "Мобильная разработка",
+  Apps: "под ключ",
+  "Android and cross-platform apps that are fast, clear and easy to use.":
+    "Приложения для Android и кроссплатформенные: быстрые, понятные и удобные.",
+  Android: "Android",
+  "Native Android apps built with Kotlin.": "Нативные приложения для Android на Kotlin.",
+  "Cross-Platform": "Для всех платформ",
+  "One app for Android and iPhone, built with React Native and Expo.":
+    "Одно приложение для Android и iPhone на React Native и Expo.",
+  Desktop: "Компьютер",
+  "Windows versions of the same app, so phone and computer stay together.":
+    "Версия того же приложения для Windows, чтобы телефон и компьютер работали вместе.",
+  "Progressive Web Apps": "Веб-приложения (PWA)",
+  "Web apps that feel native on mobile, with offline capabilities.":
+    "Веб-приложения, которые на телефоне ощущаются как обычные и работают без интернета.",
+  "Discovery & Strategy": "Задача и план",
+  "User needs, market research and defining the app's requirements and features.":
+    "Потребности пользователей, изучение рынка, требования и функции приложения.",
+  "UI/UX Design": "Дизайн",
+  "Intuitive interfaces, user flows and pixel-perfect designs for mobile screens.":
+    "Понятные интерфейсы, продуманные сценарии и точные макеты для мобильных экранов.",
+  "Robust, scalable apps with clean code and a focus on performance.":
+    "Надёжные приложения с чистым кодом и упором на скорость.",
+  "Launch & Support": "Запуск и поддержка",
+  "App store deployment and ongoing maintenance and updates.":
+    "Публикация в магазине приложений, поддержка и обновления.",
+  "Apps coming soon": "Скоро здесь будут приложения",
+  "Mobile projects will appear here as they ship.": "Мобильные проекты появятся здесь по мере выхода.",
+  "Got an app idea?": "Есть идея приложения?",
+  "Let's build it": "Давайте сделаем",
+  "Game development": "Разработка игр",
+  "Games and interactive 3D worlds, built in Unity, Unreal Engine and the browser.":
+    "Игры и интерактивные 3D-миры на Unity, Unreal Engine и в браузере.",
+  "& Worlds": "и миры",
+  "Interactive showcase": "Интерактивная демонстрация",
+  "Walk around the forest": "Прогулка по лесу",
+  "Press and hold to walk, or use the arrow keys": "Нажмите и удерживайте, чтобы идти, или используйте стрелки",
+  "Concept & Design": "Идея и дизайн",
+  "Engaging mechanics, compelling narratives and intuitive player experiences.":
+    "Увлекательные механики, интересная история и понятное управление.",
+  "Rapid prototypes to test core mechanics and find the fun early.":
+    "Быстрые прототипы, чтобы проверить механику и сразу понять, интересно ли играть.",
+  "Asset Creation": "Графика и звук",
+  "Models, animation, sound and music that bring the world to life.":
+    "Модели, анимация, звук и музыка, которые оживляют мир.",
+  "Features built and tested rigorously for a polished final product.":
+    "Создание и тщательная проверка всех функций до готовой игры.",
+  "Games loading": "Игры загружаются",
+  "New game projects are on the way.": "Новые игровые проекты уже в пути.",
+  "Ready to create your game?": "Готовы создать свою игру?",
+  "Press start": "Нажмите старт",
+
+  // Music
+  "Make a beat": "Создайте бит",
+  "Need a drummer?": "Нужен барабанщик?",
+  "Let's play": "Давайте сыграем",
+  "Groove box": "Драм-машина",
+  Play: "Играть",
+  Stop: "Стоп",
+  Playing: "Играет",
+  "Press play, then tap the pads": "Запустите и нажимайте на пэды",
+  Slower: "Медленнее",
+  Faster: "Быстрее",
+  "Reset pattern": "Сбросить ритм",
+  Kick: "Бочка",
+  Snare: "Малый",
+  "Hi-hat": "Хай-хэт",
+  Tom: "Том",
+
+  // Photography
+  Through: "Мой",
+  "The Lens": "взгляд",
+  "Moments, places and stories: nature, wildlife, landscape and architecture, from Nigeria and beyond.":
+    "Моменты, места и истории: природа, животные, пейзажи и архитектура Нигерии и других стран.",
+  frames: "кадров",
+  "Filter photos": "Фильтр фотографий",
+  Nature: "Природа",
+  Wildlife: "Животные",
+  Landscape: "Пейзаж",
+  Architecture: "Архитектура",
+  Portrait: "Портрет",
+  Street: "Улица",
+  Abstract: "Абстракция",
+  Other: "Другое",
+  Photograph: "Фотография",
+  Untitled: "Без названия",
+  "Previous photo": "Предыдущее фото",
+  "Next photo": "Следующее фото",
+  "Developing…": "Проявляется…",
+  "New photographs are on the way.": "Новые фотографии скоро появятся.",
+  "Licensing & commissions": "Лицензии и съёмка на заказ",
+  "Book a shoot": "Нужны фото?",
+
+  // About
+  From: "Откуда",
+  Currently: "Сейчас",
+  Focus: "Направления",
+  Status: "Статус",
+  Available: "Открыт для заказов",
+  Code: "Код",
+  "Websites and mobile apps with Next.js, React Native and TypeScript.":
+    "Сайты и мобильные приложения на Next.js, React Native и TypeScript.",
+  "Gameplay systems and interactive worlds in Unity & C#.": "Игровые системы и интерактивные миры на Unity и C#.",
+  "Nature, skies and streets.": "Природа, небо и улицы.",
+  "Drumming and rhythm.": "Барабаны и ритм.",
+  development: "Разработка",
+  creative: "Творчество",
+  management: "Организация",
+  Experience: "Опыт",
+  Present: "сейчас",
+  Now: "Сейчас",
+  "Through my lens": "Мои снимки",
+  "Full gallery": "Вся галерея",
+
+  // Contact
+  "Let's": "На",
+  Talk: "связи",
+  "Tell me what you need and I'll tell you how I can help.":
+    "Расскажите, что вам нужно, а я подскажу, чем могу помочь.",
+  "Copy email address": "Скопировать адрес почты",
+  Copied: "Скопировано",
+  "Send a message": "Напишите мне",
+  "What's it about?": "О чём речь?",
+  "Something else": "Другое",
+  "Your name": "Ваше имя",
+  Email: "Почта",
+  Subject: "Тема",
+  "Tell me about your project": "Расскажите о проекте",
+  "Sending…": "Отправляю…",
+  "Send message": "Отправить",
+  "Message sent": "Отправлено",
+  Thanks: "Спасибо",
+  "I usually reply within 24–48 hours.": "Обычно я отвечаю в течение 24–48 часов.",
+  "Send another": "Написать ещё",
+  Details: "Подробности",
+  Phone: "Телефон",
+  "Working remotely, worldwide": "Работаю удалённо по всему миру",
+  "Response time": "Время ответа",
+  "24–48 hours": "24–48 часов",
+  Elsewhere: "Соцсети",
+  "Name must be at least 2 characters": "Имя должно быть не короче 2 символов",
+  "Please enter a valid email address": "Введите правильный адрес почты",
+  "Subject must be at least 5 characters": "Тема должна быть не короче 5 символов",
+  "Message must be at least 10 characters": "Сообщение должно быть не короче 10 символов",
+  "Please check your form inputs": "Проверьте поля формы",
+  "Something went wrong. Please try again.": "Что-то пошло не так. Попробуйте ещё раз.",
+  "Couldn't reach the server. You can email me directly at": "Не удалось связаться с сервером. Напишите мне на почту:",
+
+  // 404
+  "Page not found": "Страница не найдена",
+  "This page vanished into the void. Let's get you somewhere real.":
+    "Этой страницы больше нет. Давайте найдём что-нибудь настоящее.",
+
+  // Messages sent back by the contact API
+  "Something went wrong. Please try again later.": "Что-то пошло не так. Попробуйте позже.",
+  "Failed to send email. Please try again later.": "Не удалось отправить письмо. Попробуйте позже.",
+
+  // Merged from the December redesign
+  "A privacy-first chat app for phone and desktop, with Windows notifications you can reply to directly.": "Мессенджер для телефона и компьютера, в котором на первом месте приватность. На уведомления в Windows можно отвечать сразу.",
+  "Your distracting apps stay locked until the camera sees you finish a workout.": "Отвлекающие приложения заблокированы, пока камера не увидит, что вы закончили тренировку.",
+  "A music app that teaches you languages through song lyrics. Based on the open-source player BitChord.": "Музыкальное приложение, которое учит языкам по текстам песен. Основано на открытом плеере BitChord.",
+  "I replaced the apps on my phone with my own: launcher, notes, clock, gallery, files and more.": "Я заменил приложения на своём телефоне собственными: лаунчер, заметки, часы, галерея, файлы и другие.",
+  "Before code,": "До кода",
+  "there was rhythm.": "был ритм.",
+  "I'm a drummer. Keeping time is the oldest skill I have, and it shows up everywhere else, from how I pace a game to when an animation should land.": "Я барабанщик. Чувство ритма — мой самый давний навык, и он проявляется во всём: от темпа игры до момента, когда должна закончиться анимация.",
+  "A drummer long before I was a developer. Try the drum machine.": "Барабанщиком я стал задолго до того, как начал программировать. Попробуйте драм-машину.",
+  "Play the game": "Играть",
+  "So far": "Мой путь",
+  "I'm Goofy, a developer from the build-it-yourself school. I make apps, games and websites, mostly the ones I wish existed.": "Я Гуфи, разработчик из тех, кто всё делает сам. Создаю приложения, игры и сайты, в основном такие, каких не хватает мне самому.",
+  "I've made websites for clients since 2022, games with Kanqi Studios, and a whole suite of Android apps that now runs my own phone. In 2026 I started studying aviation, so code happens in the evenings and at weekends.": "С 2022 года делаю сайты для клиентов, игры вместе с Kanqi Studios и целый набор приложений для Android, на котором теперь работает мой телефон. В 2026 году я начал изучать авиацию, поэтому программирую по вечерам и выходным.",
+  "Off the screen I teach English to children, play the drums and walk around with a camera.": "Вне экрана я преподаю английский детям, играю на барабанах и гуляю с камерой.",
+  "apps": "Приложения",
+  "web": "Сайты",
+  "games": "Игры",
+};

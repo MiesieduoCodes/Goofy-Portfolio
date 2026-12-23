@@ -7,8 +7,8 @@ export default function WebPage() {
   return (
     <DisciplinePage
       label="Web development"
-      titleLines={["Web", "Development"]}
-      intro="Responsive, accessible and performant web applications with modern technologies and best practices — from concept to deployment."
+      titleLines={["Websites", "that work"]}
+      intro="Websites for small businesses that load fast, work well on phones and make it easy to contact you."
       collectionName="websites"
       categorize={websiteCategory}
       category="web"

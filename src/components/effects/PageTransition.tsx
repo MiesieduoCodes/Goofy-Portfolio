@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { NAVIGATE_EVENT, markNavigated } from "@/lib/intro";
+import { useLang } from "@/lib/i18n";
 
 const COLUMNS = 6;
 const EASE = [0.76, 0, 0.24, 1] as const;
@@ -18,7 +19,7 @@ const LABELS: Record<string, string> = {
   "/web": "Web",
   "/mobile": "Mobile",
   "/games": "Game Dev",
-  "/music": "Music",
+  "/music": "Drums",
   "/photography": "Photography",
   "/contact": "Contact",
 };
@@ -29,6 +30,7 @@ const labelFor = (pathname: string) =>
 // Page change: six black columns drop down to cover the screen while the
 // destination's name rises in, then they keep falling to reveal the new page.
 export function PageTransition() {
+  const { t } = useLang();
   const router = useRouter();
   const pathname = usePathname();
   const reducedMotion = useReducedMotion();
@@ -57,10 +59,10 @@ export function PageTransition() {
       router.prefetch(dest);
       // Navigate once the columns have covered the screen (see onCoverComplete)
       pendingHref.current = dest;
-      setLabel(labelFor(url.pathname));
+      setLabel(t(labelFor(url.pathname)));
       go("cover");
     },
-    [go, reducedMotion, router]
+    [go, reducedMotion, router, t]
   );
 
   const onCoverComplete = useCallback(() => {
@@ -140,7 +142,7 @@ export function PageTransition() {
             animate={{ opacity: revealing ? 0 : 1, y: revealing ? 60 : 0 }}
             transition={{ duration: 0.4, ease: EASE }}
           >
-            <span className="mb-4 text-[10px] md:text-xs uppercase tracking-[0.3em] text-white/50">
+            <span className="mb-4 text-sm text-white/70">
               MiesieduoVeria.
             </span>
             <span className="flex overflow-hidden leading-[0.9]">

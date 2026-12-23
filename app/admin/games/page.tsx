@@ -27,6 +27,7 @@ export default function AdminGamesPage() {
   const [formData, setFormData] = useState({
     title: "",
     description: "",
+    descriptionRu: "",
     image: "",
     images: [] as string[],
     link: "",
@@ -79,7 +80,7 @@ export default function AdminGamesPage() {
         await setDoc(doc(collection(db, "games")), { ...data, createdAt: Date.now() })
         setSuccess("✅ Game added successfully!")
       }
-      setFormData({ title: "", description: "", image: "", images: [], link: "", tags: "", category: "games", featured: false })
+      setFormData({ title: "", description: "", descriptionRu: "", image: "", images: [], link: "", tags: "", category: "games", featured: false })
       setEditingId(null)
     } catch (err: any) {
       console.error("Error:", err)
@@ -115,6 +116,7 @@ export default function AdminGamesPage() {
     setFormData({
       title: game.title || "",
       description: game.description || "",
+      descriptionRu: game.descriptionRu || "",
       image: game.image || "",
       images: game.images || [],
       link: game.link || "",
@@ -205,6 +207,10 @@ export default function AdminGamesPage() {
                       <Textarea value={formData.description} onChange={(e) => setFormData(prev => ({ ...prev, description: e.target.value }))} rows={3} required />
                     </div>
                     <div>
+                      <Label>Description in Russian (optional)</Label>
+                      <Textarea lang="ru" value={formData.descriptionRu} onChange={(e) => setFormData(prev => ({ ...prev, descriptionRu: e.target.value }))} placeholder="English is used if empty" rows={3} />
+                    </div>
+                    <div>
                       <Label>Game URL or Demo</Label>
                       <Input type="url" value={formData.link} onChange={(e) => setFormData(prev => ({ ...prev, link: e.target.value }))} placeholder="https://example.com or #" />
                     </div>
@@ -264,7 +270,7 @@ export default function AdminGamesPage() {
                         {(uploading || uploadingScreenshots) ? `Uploading… ${uploadProgress}%` : (editingId ? "Update" : "Add")}
                       </Button>
                       {editingId && (
-                        <Button type="button" variant="outline" onClick={() => { setSuccess(null); setError(null); setEditingId(null); setFormData({ title: "", description: "", image: "", images: [], link: "", tags: "", category: "games", featured: false }); }}>
+                        <Button type="button" variant="outline" onClick={() => { setSuccess(null); setError(null); setEditingId(null); setFormData({ title: "", description: "", descriptionRu: "", image: "", images: [], link: "", tags: "", category: "games", featured: false }); }}>
                           Cancel
                         </Button>
                       )}

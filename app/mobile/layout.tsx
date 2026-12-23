@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 
 export const metadata: Metadata = {
   title: "Mobile Apps",
-  description: "Native and cross-platform mobile apps for iOS and Android.",
+  description: "Android and cross-platform mobile apps.",
 }
 
 export default function Layout({ children }: { children: React.ReactNode }) {

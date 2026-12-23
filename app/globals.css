@@ -84,7 +84,7 @@
   }
 
   ::selection {
-    background: #ffffff;
+    background: #d3a67e;
     color: #000000;
   }
 
@@ -115,8 +115,9 @@
 
   html,
   body {
-    font-family: 'Satoshi', sans-serif;
-    overflow-x: hidden;
+    font-family: 'Satoshi', 'Onest', sans-serif;
+    /* clip, not hidden: hidden turns <body> into a scroll box and breaks position: sticky */
+    overflow-x: clip;
   }
 
   h1,
@@ -125,15 +126,29 @@
   h4,
   h5,
   h6 {
-    font-family: 'Satoshi', sans-serif;
+    font-family: 'Satoshi', 'Onest', sans-serif;
     font-weight: 700;
+  }
+
+  /* Russian words run longer than English ones; let them break instead of overflowing */
+  html[lang='ru'] h2,
+  html[lang='ru'] h3 {
+    overflow-wrap: break-word;
+    hyphens: auto;
+  }
+
+  /* Giant titles sit in tight masks; give Й, Ё, Д and Ц room so they aren't cut off */
+  html[lang='ru'] h1.overflow-hidden,
+  html[lang='ru'] h1 .overflow-hidden {
+    padding-block: 0.16em;
+    margin-block: -0.16em;
   }
 
   /* Light body text by default. Set on body (not on p/span) so a span inside
      a bold heading or link inherits that weight instead of being forced light. */
   body {
     background: #000000;
-    color: #f5f5f5;
+    color: #f4efe8;
     font-weight: 300;
     @apply antialiased;
   }
@@ -218,7 +233,8 @@
 
   /* Container max width */
   .container-custom {
-    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+    /* Same side margins as the page content, so the logo lines up with it */
+    @apply w-full px-6 md:px-10;
   }
 
   /* Fade in animation */
@@ -275,6 +291,7 @@
   transform: translate(-50%, -50%);
   transition: width 0.25s ease, height 0.25s ease;
   z-index: 9999;
+  opacity: 0; /* shown on the first mouse move */
   mix-blend-mode: difference;
 }
 
@@ -306,7 +323,6 @@
 }
 
 .magnetic {
-  display: inline-block;
   position: relative;
   transition: transform 0.1s ease-out;
 }

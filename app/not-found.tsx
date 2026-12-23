@@ -5,6 +5,7 @@ import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { Footer } from "@/components/layout/Footer";
 import { SectionLabel } from "@/components/sections/BigCta";
+import { useLang } from "@/lib/i18n";
 
 const EASE_OUT = [0.16, 1, 0.3, 1] as const;
 
@@ -16,6 +17,7 @@ const links = [
 ];
 
 export default function NotFound() {
+  const { t } = useLang();
   // The digits drift apart slightly with the cursor
   const mx = useMotionValue(0);
   const my = useMotionValue(0);
@@ -35,7 +37,7 @@ export default function NotFound() {
     >
       <main className="px-6 md:px-10 pt-36 md:pt-44">
         <section className="pb-20 md:pb-28">
-          <SectionLabel index="404">Page not found</SectionLabel>
+          <SectionLabel>Page not found</SectionLabel>
           <h1 aria-label="404" className="flex text-[34vw] md:text-[26vw] font-black leading-[0.8] tracking-tighter select-none">
             {["4", "0", "4"].map((digit, i) => (
               <motion.span key={i} className="inline-block" style={i === 0 ? { x: x1 } : i === 1 ? { y: y2 } : { x: x3 }}>
@@ -56,13 +58,13 @@ export default function NotFound() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: EASE_OUT, delay: 0.5 }}
-            className="mt-10 max-w-md text-lg md:text-xl leading-relaxed text-white/50"
+            className="mt-10 max-w-md text-lg md:text-xl leading-relaxed text-white/70"
           >
-            This page vanished into the void. Let&apos;s get you somewhere real.
+            {t("This page vanished into the void. Let's get you somewhere real.")}
           </motion.p>
         </section>
 
-        <section className="pb-28 md:pb-40">
+        <section className="pb-20 md:pb-28">
           <ul>
             {links.map((link, i) => (
               <motion.li
@@ -79,7 +81,7 @@ export default function NotFound() {
                   />
                   <span className="relative flex items-center justify-between py-6 md:py-8 transition-colors duration-500 group-hover:text-black">
                     <span className="text-3xl md:text-6xl font-black uppercase tracking-tighter transition-transform duration-500 group-hover:translate-x-3">
-                      {link.label}
+                      {t(link.label)}
                     </span>
                     <ArrowUpRight className="h-6 w-6 md:h-8 md:w-8 transition-transform duration-500 group-hover:rotate-45" />
                   </span>

@@ -3,6 +3,7 @@
 import { useState, useEffect, useCallback, useRef } from 'react'
 import { AnimatePresence, animate, motion, useMotionValue, useTransform } from 'framer-motion'
 import { hasNavigated, signalIntroDone } from '@/lib/intro'
+import { useLang } from '@/lib/i18n'
 
 // Plays once per page load
 let played = false
@@ -15,6 +16,7 @@ const EASE = [0.76, 0, 0.24, 1] as const
 // Plays when the site is opened or refreshed on the home page; any click, key or scroll skips it.
 // With reduced motion the letters and columns don't move, they just appear and disappear.
 export function HomeIntro() {
+  const { t } = useLang()
   const [visible, setVisible] = useState(true)
   const [phase, setPhase] = useState<'loading' | 'reveal'>('loading')
   const count = useMotionValue(0)
@@ -39,8 +41,8 @@ export function HomeIntro() {
       return
     }
 
-    const controls = animate(count, 100, { duration: 2, ease: [0.65, 0, 0.35, 1] })
-    controls.then(() => setTimeout(reveal, 200))
+    const controls = animate(count, 100, { duration: 0.9, ease: [0.65, 0, 0.35, 1] })
+    controls.then(() => setTimeout(reveal, 100))
 
     window.addEventListener('keydown', reveal)
     window.addEventListener('wheel', reveal, { passive: true })
@@ -83,9 +85,9 @@ export function HomeIntro() {
             transition={{ duration: 0.5, ease: EASE }}
           >
             {/* Top row */}
-            <div className="flex items-start justify-between text-[10px] md:text-xs uppercase tracking-[0.3em] text-white/50">
-              <span>Portfolio ©{new Date().getFullYear()}</span>
-              <span className="hidden sm:block">Web · Games · Photography · Music</span>
+            <div className="flex items-start justify-between text-sm text-white/70">
+              <span>{t('Portfolio')} ©{new Date().getFullYear()}</span>
+              <span className="hidden sm:block">{t('Web · Mobile · Games')}</span>
             </div>
 
             {/* Name, revealed letter by letter from behind a mask */}
@@ -115,8 +117,8 @@ export function HomeIntro() {
                 <motion.div className="h-full origin-left bg-white" style={{ scaleX: barScale }} />
               </div>
               <div className="flex items-end justify-between">
-                <span className="text-[10px] md:text-xs uppercase tracking-[0.3em] text-white/50">
-                  Loading experience — click to skip
+                <span className="text-sm text-white/70">
+                  {t('Loading — click to skip')}
                 </span>
                 <motion.span className="font-black tabular-nums leading-none text-6xl md:text-8xl">
                   {counterText}

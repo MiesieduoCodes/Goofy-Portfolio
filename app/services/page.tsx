@@ -1,11 +1,12 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, animate, motion, useInView } from "framer-motion";
-import { Camera, Code, Gamepad2, Music, Palette, Plus, Zap } from "lucide-react";
+import { useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import { Camera, Code, Gamepad2, Palette, Plus, Smartphone, Zap } from "lucide-react";
 import { Footer } from "@/components/layout/Footer";
 import { BigCta, SectionLabel } from "@/components/sections/BigCta";
 import { Marquee } from "@/components/sections/Marquee";
+import { useLang } from "@/lib/i18n";
 
 const EASE_OUT = [0.16, 1, 0.3, 1] as const;
 
@@ -13,62 +14,58 @@ const services = [
   {
     id: "web-dev",
     icon: Code,
-    title: "Web Architecture",
+    title: "Websites",
     category: "Development",
-    description: "High-performance web applications built for the future.",
+    description: "Fast, clear sites for small businesses.",
     longDescription:
-      "I build lightning-fast, scalable web platforms using modern frameworks with performance and UX at the core. From custom headless CMS architectures to real-time interactive dashboards.",
-    tags: ["Next.js", "TypeScript", "Three.js", "WebRTC"],
+      "Business sites, landing pages and web apps. They load quickly, work well on phones and make it easy for customers to reach you.",
+    tags: ["Next.js", "TypeScript", "Tailwind CSS", "Firebase"],
+  },
+  {
+    id: "mobile-dev",
+    icon: Smartphone,
+    title: "Mobile Apps",
+    category: "Development",
+    description: "Android and cross-platform apps.",
+    longDescription:
+      "Phone apps from the first screen to a version people can install, with a Windows version if you need one.",
+    tags: ["React Native", "Expo", "Kotlin", "Electron"],
   },
   {
     id: "game-dev",
     icon: Gamepad2,
-    title: "Game Systems",
-    category: "Systems Design",
-    description: "Immersive gameplay systems and technical excellence.",
-    longDescription:
-      "From mechanics to optimization, I create engaging game systems built for performance and fun. Specializing in Unity C# and procedural generation systems.",
-    tags: ["Unity", "C#", "Shaders", "Multiplayer"],
-  },
-  {
-    id: "creative-media",
-    icon: Camera,
-    title: "Creative Media",
-    category: "Visual Arts",
-    description: "Visual storytelling through a cinematic lens.",
-    longDescription:
-      "Photography and cinematic video production that captures emotion and elevates your brand. Focused on high-end color grading and atmospheric composition.",
-    tags: ["Photography", "Color Grading", "Post-Prod", "Art Direction"],
-  },
-  {
-    id: "sound-design",
-    icon: Music,
-    title: "Sonic Design",
-    category: "Audio",
-    description: "Custom sound experiences that breathe life into digital worlds.",
-    longDescription:
-      "Sound design that enhances immersion — from UI sounds to full cinematic scores. I believe sound is 50% of the user experience.",
-    tags: ["Foley", "Scoring", "Mixing", "Synthesis"],
+    title: "Games",
+    category: "Development",
+    description: "Gameplay and interactive 3D.",
+    longDescription: "Game mechanics, prototypes and interactive 3D worlds for desktop and the browser.",
+    tags: ["Unity", "C#", "Unreal Engine 5", "Three.js"],
   },
   {
     id: "ui-ux",
     icon: Palette,
     title: "Interface Design",
     category: "Design",
-    description: "Clean user experiences built on rigorous design systems.",
-    longDescription:
-      "Designing intuitive, aesthetic interfaces that users actually enjoy using. I bridge the gap between pure art and functional engineering.",
-    tags: ["Figma", "Design Systems", "Prototyping", "UX Audit"],
+    description: "Screens people understand straight away.",
+    longDescription: "Layouts and clickable prototypes for sites and apps, so you can see how it works before it is built.",
+    tags: ["Figma", "Design Systems", "Prototyping"],
   },
   {
     id: "performance",
     icon: Zap,
     title: "Optimization",
-    category: "Consulting",
-    description: "Speed & efficiency at every layer of the stack.",
-    longDescription:
-      "Improving load times, performance, and scalability across your entire system. I audit and refactor codebases for maximum efficiency.",
-    tags: ["Core Web Vitals", "Refactoring", "DevOps", "Caching"],
+    category: "Improvements",
+    description: "Making an existing site faster.",
+    longDescription: "I find what slows your site or app down, fix it and tidy the code so it is easier to update.",
+    tags: ["Core Web Vitals", "Refactoring", "Caching"],
+  },
+  {
+    id: "creative-media",
+    icon: Camera,
+    title: "Photography",
+    category: "Visual Arts",
+    description: "Photos for your site and brand.",
+    longDescription: "Photography and colour grading, so your site doesn't have to rely on stock pictures.",
+    tags: ["Photography", "Color Grading"],
   },
 ];
 
@@ -78,31 +75,6 @@ const process = [
   { title: "Build", text: "Performance-first engineering with regular check-ins and live previews." },
   { title: "Launch", text: "Testing, deployment and hand-off — plus support once it's out in the world." },
 ];
-
-const stats = [
-  { value: 40, label: "High-performance assets" },
-  { value: 25, label: "Creative partnerships" },
-  { value: 5, label: "Years of experience" },
-  { value: 18, label: "Collaborators" },
-];
-
-function CountUp({ to }: { to: number }) {
-  const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-60px" });
-  const [value, setValue] = useState(0);
-
-  useEffect(() => {
-    if (!inView) return;
-    const controls = animate(0, to, { duration: 1.6, ease: [0.16, 1, 0.3, 1], onUpdate: (v) => setValue(Math.round(v)) });
-    return () => controls.stop();
-  }, [inView, to]);
-
-  return (
-    <span ref={ref} className="tabular-nums font-black">
-      {String(value).padStart(2, "0")}+
-    </span>
-  );
-}
 
 function ServiceRow({
   service,
@@ -115,6 +87,7 @@ function ServiceRow({
   open: boolean;
   onToggle: () => void;
 }) {
+  const { t } = useLang();
   const Icon = service.icon;
   return (
     <motion.li
@@ -130,11 +103,11 @@ function ServiceRow({
         aria-expanded={open}
         className="group grid w-full grid-cols-12 items-center gap-4 rounded-none bg-transparent px-0 py-6 md:py-10 text-left text-white"
       >
-        <span className="col-span-2 md:col-span-1 font-mono text-xs text-white/30">{String(index + 1).padStart(2, "0")}</span>
+        <span className="col-span-2 md:col-span-1 font-mono text-xs text-white/60">{String(index + 1).padStart(2, "0")}</span>
         <span className="col-span-8 md:col-span-6 text-3xl md:text-6xl font-black uppercase leading-none tracking-tighter transition-transform duration-500 group-hover:translate-x-3">
-          {service.title}
+          {t(service.title)}
         </span>
-        <span className="hidden md:block md:col-span-4 text-sm text-white/40">{service.description}</span>
+        <span className="hidden md:block md:col-span-4 text-sm text-white/60">{t(service.description)}</span>
         <span className="col-span-2 md:col-span-1 flex justify-end">
           <span
             className={`flex h-10 w-10 md:h-12 md:w-12 items-center justify-center rounded-full border transition-all duration-500 ${
@@ -157,12 +130,12 @@ function ServiceRow({
           >
             <div className="grid grid-cols-12 gap-4 pb-10 md:pb-14">
               <div className="col-span-12 md:col-span-6 md:col-start-2">
-                <p className="text-[10px] uppercase tracking-[0.3em] text-white/40">{service.category}</p>
-                <p className="mt-4 text-lg md:text-2xl leading-relaxed text-white/70">{service.longDescription}</p>
+                <p className="text-sm text-white/60">{t(service.category)}</p>
+                <p className="mt-4 text-lg md:text-2xl leading-relaxed text-white/70">{t(service.longDescription)}</p>
                 <div className="mt-6 flex flex-wrap gap-2">
                   {service.tags.map((tag) => (
-                    <span key={tag} className="rounded-full border border-white/15 px-4 py-1.5 text-[11px] uppercase tracking-[0.2em] text-white/60">
-                      {tag}
+                    <span key={tag} className="rounded-full border border-white/15 px-4 py-1.5 text-sm text-white/60">
+                      {t(tag)}
                     </span>
                   ))}
                 </div>
@@ -186,6 +159,7 @@ function ServiceRow({
 }
 
 export default function Services() {
+  const { t } = useLang();
   const [openId, setOpenId] = useState<string | null>(services[0].id);
 
   return (
@@ -195,19 +169,19 @@ export default function Services() {
           {/* ── Header ── */}
           <section className="pb-20 md:pb-28">
             <div className="flex flex-wrap items-center justify-between gap-4">
-              <SectionLabel index="01">Services</SectionLabel>
+              <SectionLabel>Services</SectionLabel>
               <motion.span
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: 0.8 }}
-                className="mb-10 flex items-center gap-2 rounded-full border border-white/15 px-4 py-2 text-[10px] uppercase tracking-[0.3em] text-white/50"
+                className="mb-10 flex items-center gap-2 rounded-full border border-white/15 px-4 py-2 text-sm text-white/70"
               >
                 <span className="h-1.5 w-1.5 rounded-full bg-white" />
-                Available for select projects
+                {t("Available for work")}
               </motion.span>
             </div>
             <h1 className="text-[17vw] md:text-[12vw] font-black uppercase leading-[0.82] tracking-tighter">
-              {["Digital", "Alchemy"].map((word, i) => (
+              {["What I", "Do"].map((word, i) => (
                 <span key={word} className="block overflow-hidden">
                   <motion.span
                     className={`inline-block font-black ${i === 1 ? "text-transparent [-webkit-text-stroke:1.5px_rgba(255,255,255,0.5)]" : ""}`}
@@ -215,7 +189,7 @@ export default function Services() {
                     animate={{ y: "0%" }}
                     transition={{ duration: 1, ease: EASE_OUT, delay: 0.2 + i * 0.12 }}
                   >
-                    {word}
+                    {t(word)}
                   </motion.span>
                 </span>
               ))}
@@ -224,16 +198,15 @@ export default function Services() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, ease: EASE_OUT, delay: 0.6 }}
-              className="mt-10 ml-auto max-w-xl text-lg md:text-xl leading-relaxed text-white/50"
+              className="mt-10 ml-auto max-w-xl text-lg md:text-xl leading-relaxed text-white/70"
             >
-              At the intersection of precision engineering and artistic rebellion. I don&apos;t just build systems; I create
-              digital environments that breathe.
+              {t("I build websites and mobile apps for small businesses. Based in Almaty, working worldwide.")}
             </motion.p>
           </section>
 
           {/* ── Services ── */}
-          <section className="pb-28 md:pb-40">
-            <SectionLabel index="02">What I offer</SectionLabel>
+          <section className="pb-20 md:pb-28">
+            <SectionLabel>What I offer</SectionLabel>
             <ul>
               {services.map((service, i) => (
                 <ServiceRow
@@ -248,8 +221,8 @@ export default function Services() {
           </section>
 
           {/* ── Process ── */}
-          <section className="pb-28 md:pb-40">
-            <SectionLabel index="03">Process</SectionLabel>
+          <section className="pb-20 md:pb-28">
+            <SectionLabel>Process</SectionLabel>
             <div className="grid gap-px overflow-hidden rounded-sm border border-white/10 bg-white/10 md:grid-cols-4">
               {process.map((step, i) => (
                 <motion.div
@@ -261,12 +234,12 @@ export default function Services() {
                   className="group relative bg-black p-6 md:p-8 min-h-[260px] flex flex-col justify-between overflow-hidden"
                 >
                   <span aria-hidden className="absolute inset-0 origin-bottom scale-y-0 bg-white transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] group-hover:scale-y-100" />
-                  <span className="relative font-mono text-xs text-white/40 transition-colors duration-500 group-hover:text-black/50">
-                    Step {String(i + 1).padStart(2, "0")}
+                  <span className="relative font-mono text-xs text-white/60 transition-colors duration-500 group-hover:text-black/50">
+                    {t("Step")} {String(i + 1).padStart(2, "0")}
                   </span>
                   <div className="relative transition-colors duration-500 group-hover:text-black">
-                    <h3 className="text-3xl md:text-4xl font-black uppercase tracking-tighter">{step.title}</h3>
-                    <p className="mt-3 text-sm leading-relaxed text-white/50 transition-colors duration-500 group-hover:text-black/70">{step.text}</p>
+                    <h3 className="text-3xl md:text-4xl font-black uppercase tracking-tighter">{t(step.title)}</h3>
+                    <p className="mt-3 text-sm leading-relaxed text-white/70 transition-colors duration-500 group-hover:text-black/70">{t(step.text)}</p>
                   </div>
                 </motion.div>
               ))}
@@ -274,21 +247,7 @@ export default function Services() {
           </section>
         </div>
 
-        {/* ── Stats ── */}
-        <section className="bg-white px-6 py-16 text-black md:px-10 md:py-24">
-          <div className="grid grid-cols-2 gap-10 md:grid-cols-4">
-            {stats.map((stat) => (
-              <div key={stat.label}>
-                <p className="text-6xl md:text-8xl leading-none tracking-tighter">
-                  <CountUp to={stat.value} />
-                </p>
-                <p className="mt-3 text-[10px] uppercase tracking-[0.3em] text-black/50">{stat.label}</p>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        <Marquee label="Principles" items={["Performance", "Aesthetics", "Rebellion", "Precision", "Motion"]} />
+        <Marquee label="Principles" items={["Fast", "Clear", "Phone-friendly", "Honest"]} />
 
         <div className="px-6 md:px-10 pt-28 md:pt-40">
           <BigCta eyebrow="Ready when you are" title="Start a project" />

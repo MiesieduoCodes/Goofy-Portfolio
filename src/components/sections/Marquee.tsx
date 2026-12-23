@@ -11,8 +11,9 @@ import {
   useTransform,
   useVelocity,
 } from "framer-motion";
+import { useLang } from "@/lib/i18n";
 
-const DEFAULT_ITEMS = ["Web", "Games", "Photography", "Music", "Mobile", "Motion"];
+const DEFAULT_ITEMS = ["Web", "Mobile", "Games", "Photography", "Drums"];
 
 // Wrap x into [min, max) so the strip loops seamlessly
 const wrap = (min: number, max: number, v: number) => {
@@ -56,7 +57,7 @@ function MarqueeRow({ items, baseVelocity, outlined }: { items: string[]; baseVe
                 >
                   {item}
                 </span>
-                <span className="text-2xl md:text-4xl text-white/40">✦</span>
+                <span className="text-2xl md:text-4xl text-white/60">✦</span>
               </span>
             ))}
           </div>
@@ -67,11 +68,13 @@ function MarqueeRow({ items, baseVelocity, outlined }: { items: string[]; baseVe
 }
 
 export function Marquee({ items = DEFAULT_ITEMS, label = "Disciplines" }: { items?: string[]; label?: string }) {
+  const { t } = useLang();
+  const words = items.map(t);
   return (
-    <section aria-label={label} className="relative overflow-hidden border-y border-white/10 bg-black py-10 md:py-14">
+    <section aria-label={t(label)} className="relative overflow-hidden border-y border-white/10 bg-black py-10 md:py-14">
       <div className="space-y-2 md:space-y-4 -rotate-1">
-        <MarqueeRow items={items} baseVelocity={-2} />
-        <MarqueeRow items={items} baseVelocity={2} outlined />
+        <MarqueeRow items={words} baseVelocity={-2} />
+        <MarqueeRow items={words} baseVelocity={2} outlined />
       </div>
       {/* Fade the edges */}
       <div className="pointer-events-none absolute inset-y-0 left-0 w-16 md:w-40 bg-gradient-to-r from-black to-transparent" />

@@ -13,6 +13,7 @@ export function initCursor() {
   const hex = document.querySelector("#cursor-hex-svg polygon") as SVGPolygonElement | null;
 
   const onMove = (e: MouseEvent) => {
+    cursor.style.opacity = "1";
     cursor.style.transform = `translate(calc(${e.clientX}px - 50%), calc(${e.clientY}px - 50%))`;
   };
 
