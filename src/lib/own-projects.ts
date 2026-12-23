@@ -114,6 +114,7 @@ export const STAGE_APPS: StageApp[] = [
     title: "Buzz",
     text: "A privacy-first chat app for phone and desktop, with Windows notifications you can reply to directly.",
     status: "Getting ready to launch",
+    screenshot: "/apps/screens/buzz.jpg",
     image: "/apps/buzz.jpg",
   },
   {
