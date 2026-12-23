@@ -20,6 +20,7 @@ import {
   type Project,
 } from "@/components/projects";
 import { db } from "@/lib/firebase";
+import { useLang } from "@/lib/i18n";
 import { collection, onSnapshot, query } from "firebase/firestore";
 
 const FILTERS: { key: "all" | Category; label: string }[] = [
@@ -31,6 +32,7 @@ const FILTERS: { key: "all" | Category; label: string }[] = [
 ];
 
 export default function Work() {
+  const { t, lang } = useLang();
   const [filter, setFilter] = useState<"all" | Category>("all");
   const [view, setView] = useState<"list" | "grid">("list");
   const [projects, setProjects] = useState<Project[]>([]);
@@ -81,14 +83,14 @@ export default function Work() {
         <section className="pb-16 md:pb-24">
           <SectionLabel index="01">Selected work</SectionLabel>
           <div className="flex items-start gap-4">
-            <h1 className="overflow-hidden text-[22vw] md:text-[16vw] font-black uppercase leading-[0.8] tracking-tighter">
+            <h1 className={`${lang === "ru" ? "text-[17vw] md:text-[14vw]" : "text-[22vw] md:text-[16vw]"} overflow-hidden font-black uppercase leading-[0.8] tracking-tighter`}>
               <motion.span
                 className="inline-block font-black"
                 initial={{ y: "100%" }}
                 animate={{ y: "0%" }}
                 transition={{ duration: 1, ease: EASE_OUT, delay: 0.2 }}
               >
-                Work
+                {t("Work")}
               </motion.span>
             </h1>
             <motion.span
@@ -106,13 +108,13 @@ export default function Work() {
             transition={{ duration: 0.8, ease: EASE_OUT, delay: 0.5 }}
             className="mt-8 max-w-xl text-lg text-white/50"
           >
-            Websites, games and photography — built with precision, performance and a touch of creativity.
+            {t("Websites, mobile apps, games and photography.")}
           </motion.p>
         </section>
 
         {/* ── Filters + view toggle ── */}
         <div className="sticky top-24 z-30 -mx-6 mb-6 flex flex-wrap items-center justify-between gap-4 border-y border-white/10 bg-black/80 px-6 py-4 backdrop-blur-xl md:-mx-10 md:px-10">
-          <div role="tablist" aria-label="Filter projects" className="flex flex-wrap gap-x-6 gap-y-2">
+          <div role="tablist" aria-label={t("Filter projects")} className="flex flex-wrap gap-x-6 gap-y-2">
             {FILTERS.filter((f) => f.key !== "mobile" || counts.mobile > 0).map((f) => (
               <button
                 key={f.key}
@@ -124,7 +126,7 @@ export default function Work() {
                   filter === f.key ? "text-white" : "text-white/40 hover:text-white/80"
                 }`}
               >
-                {f.label}
+                {t(f.label)}
                 <sup className="ml-1 font-mono text-[9px] text-white/40">{counts[f.key]}</sup>
                 {filter === f.key && (
                   <motion.span layoutId="work-filter" className="absolute -bottom-[17px] left-0 right-0 h-px bg-white" />
@@ -139,7 +141,7 @@ export default function Work() {
                 <button
                   key={v}
                   type="button"
-                  aria-label={`${v} view`}
+                  aria-label={t(`${v} view`)}
                   aria-pressed={view === v}
                   onClick={() => setView(v)}
                   className={`flex h-8 w-8 items-center justify-center rounded-full p-0 transition-colors ${
@@ -182,7 +184,7 @@ export default function Work() {
                       className="object-cover grayscale transition-all duration-700 ease-out group-hover:scale-105 group-hover:grayscale-0"
                     />
                     <span className="absolute left-4 top-4 rounded-full bg-black/60 px-3 py-1 text-[10px] uppercase tracking-[0.2em] text-white/80 backdrop-blur-md">
-                      {CATEGORY_LABEL[project.category]}
+                      {t(CATEGORY_LABEL[project.category])}
                     </span>
                   </div>
                   <div className="mt-5 flex items-start justify-between gap-4">

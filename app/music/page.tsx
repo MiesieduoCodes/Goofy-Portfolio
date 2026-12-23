@@ -1,10 +1,11 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Headphones, Mic, Music as MusicIcon } from "lucide-react";
+import { Mic, Music as MusicIcon } from "lucide-react";
 import { Footer } from "@/components/layout/Footer";
 import { BigCta, SectionLabel } from "@/components/sections/BigCta";
 import { DrumSequencer } from "@/components/drum-sequencer";
+import { useLang } from "@/lib/i18n";
 
 const EASE_OUT = [0.16, 1, 0.3, 1] as const;
 
@@ -38,12 +39,6 @@ const services = [
     title: "Session Drumming",
     description: "Professional drum recording for your tracks with various styles and techniques.",
     features: ["Live Recording", "Remote Sessions", "Multiple Genres", "High-Quality Audio"],
-  },
-  {
-    icon: Headphones,
-    title: "Music Production",
-    description: "Full production services from composition to final mixing and mastering.",
-    features: ["Beat Making", "Arrangement", "Mixing", "Mastering"],
   },
   {
     icon: MusicIcon,
@@ -83,6 +78,7 @@ function Equaliser() {
 }
 
 export default function Music() {
+  const { t } = useLang();
   return (
     <div className="min-h-screen bg-black text-white">
       <main className="px-6 md:px-10 pt-36 md:pt-44">
@@ -99,7 +95,7 @@ export default function Music() {
                     animate={{ y: "0%" }}
                     transition={{ duration: 1, ease: EASE_OUT, delay: 0.2 + i * 0.12 }}
                   >
-                    {line}
+                    {t(line)}
                   </motion.span>
                 </span>
               ))}
@@ -114,8 +110,7 @@ export default function Music() {
             transition={{ duration: 0.8, ease: EASE_OUT, delay: 0.6 }}
             className="mt-10 max-w-xl text-lg md:text-xl leading-relaxed text-white/50"
           >
-            Rhythm is the foundation of all great music. As a drummer and producer, I bring percussive expertise to every
-            project — compelling rhythmic landscapes for artists, games and media.
+            {t("I'm a drummer. Rhythm is where every song starts, so have a go on the groove box below.")}
           </motion.p>
         </section>
 
@@ -150,7 +145,7 @@ export default function Music() {
                   <h3 className="text-2xl md:text-5xl font-black uppercase leading-none tracking-tighter transition-transform duration-500 group-hover:translate-x-3">
                     {project.title}
                   </h3>
-                  <p className="mt-3 max-w-lg text-sm text-white/50">{project.description}</p>
+                  <p className="mt-3 max-w-lg text-sm text-white/50">{t(project.description)}</p>
                 </div>
                 <span className="col-span-6 col-start-3 md:col-start-auto md:col-span-3 text-xs uppercase tracking-[0.2em] text-white/40">
                   {project.genre} · {project.year}
@@ -164,7 +159,7 @@ export default function Music() {
         {/* ── Services ── */}
         <section className="pb-28 md:pb-40">
           <SectionLabel index="04">Services</SectionLabel>
-          <div className="grid gap-px overflow-hidden rounded-sm border border-white/10 bg-white/10 md:grid-cols-3">
+          <div className="grid gap-px overflow-hidden rounded-sm border border-white/10 bg-white/10 md:grid-cols-2">
             {services.map((service, i) => (
               <motion.div
                 key={service.title}
@@ -175,13 +170,13 @@ export default function Music() {
                 className="bg-black p-6 md:p-10"
               >
                 <service.icon className="h-7 w-7 text-white/80" strokeWidth={1.5} />
-                <h3 className="mt-10 text-3xl font-black uppercase tracking-tighter">{service.title}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-white/50">{service.description}</p>
+                <h3 className="mt-10 text-3xl font-black uppercase tracking-tighter">{t(service.title)}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-white/50">{t(service.description)}</p>
                 <ul className="mt-6 space-y-2">
                   {service.features.map((feature) => (
                     <li key={feature} className="flex items-center gap-3 text-xs uppercase tracking-[0.2em] text-white/60">
                       <span className="h-px w-4 bg-white/40" />
-                      {feature}
+                      {t(feature)}
                     </li>
                   ))}
                 </ul>
@@ -210,7 +205,7 @@ export default function Music() {
           </ul>
         </section>
 
-        <BigCta eyebrow="Need drums, production or sound?" title="Book a session" />
+        <BigCta eyebrow="Need a drummer?" title="Let's play" />
       </main>
       <Footer />
     </div>

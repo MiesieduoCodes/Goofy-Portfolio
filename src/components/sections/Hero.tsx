@@ -15,9 +15,10 @@ import {
 import { ArrowDownRight, ArrowRight } from "lucide-react";
 import { INTRO_DONE_EVENT, isIntroDone } from "@/lib/intro";
 import { LOCATIONS, PlaceTime } from "@/components/world-clock";
+import { useLang } from "@/lib/i18n";
 
 const NAME_LINES = ["Miesieduo", "Veria."];
-const ROLES = ["Web Experiences", "Interactive Games", "Visual Media", "Sound Design"];
+const ROLES = ["websites", "mobile apps", "games"];
 const EASE_OUT = [0.16, 1, 0.3, 1] as const;
 
 // True once the intro overlay starts revealing the page
@@ -41,6 +42,7 @@ function useIntroDone() {
 }
 
 function RollingRole() {
+  const { t } = useLang();
   const [index, setIndex] = useState(0);
   useEffect(() => {
     const id = setInterval(() => setIndex((i) => (i + 1) % ROLES.length), 2400);
@@ -56,9 +58,9 @@ function RollingRole() {
           animate={{ y: "0%", opacity: 1 }}
           exit={{ y: "-100%", opacity: 0 }}
           transition={{ duration: 0.45, ease: EASE_OUT }}
-          className="inline-block font-semibold text-white"
+          className="inline-block whitespace-nowrap font-semibold text-white"
         >
-          {ROLES[index]}
+          {t(ROLES[index])}
         </motion.span>
       </AnimatePresence>
     </span>
@@ -66,6 +68,7 @@ function RollingRole() {
 }
 
 export function Hero() {
+  const { t } = useLang();
   const sectionRef = useRef<HTMLElement>(null);
   const ready = useIntroDone();
 
@@ -126,17 +129,17 @@ export function Hero() {
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-white/70" />
               <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-white" />
             </span>
-            Available for work
+            {t("Available for work")}
           </span>
-          <span className="hidden sm:inline">Creative Developer ✦ Photographer ✦ Drummer</span>
+          <span className="hidden sm:inline">{t("Developer ✦ Photographer ✦ Drummer")}</span>
           <span>
-            {LOCATIONS.current.label} · <PlaceTime timeZone={LOCATIONS.current.timeZone} />
+            {t(LOCATIONS.current.label)} · <PlaceTime timeZone={LOCATIONS.current.timeZone} />
           </span>
         </motion.div>
 
         {/* Giant name */}
         <motion.h1 style={{ y: nameY, opacity: nameOpacity }} className="my-12 select-none">
-          <span className="sr-only">Miesieduo Veria — creative developer</span>
+          <span className="sr-only">Miesieduo Veria — {t("websites and mobile apps")}</span>
           {NAME_LINES.map((line, lineIndex) => (
             <span key={line} aria-hidden className="flex items-end overflow-hidden leading-[0.85]">
               <span className="flex text-[15vw] md:text-[11vw] font-black uppercase tracking-tighter">
@@ -185,11 +188,10 @@ export function Hero() {
         >
           <div className="md:col-span-5">
             <p className="text-xl md:text-3xl text-white/50 leading-tight">
-              I build <RollingRole />
+              {t("I build")} <RollingRole />
             </p>
             <p className="mt-4 max-w-md text-sm leading-relaxed text-white/50">
-              Multi-disciplinary creative from Nigeria — building scalable web apps, immersive games and visual
-              media at the intersection of code, lens and rhythm.
+              {t("I build websites and mobile apps for small businesses. Based in Almaty, working worldwide.")}
             </p>
           </div>
 
@@ -198,14 +200,14 @@ export function Hero() {
               href="/work"
               className="magnetic group flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-black transition-transform duration-200 ease-out"
             >
-              View work
+              {t("View work")}
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </Link>
             <Link
               href="/contact"
               className="magnetic rounded-full border border-white/25 px-6 py-3 text-sm font-semibold text-white transition-colors duration-300 hover:border-white hover:bg-white/10"
             >
-              Get in touch
+              {t("Get in touch")}
             </Link>
           </div>
 
@@ -213,7 +215,7 @@ export function Hero() {
             href="#what-i-do"
             className="hidden md:flex md:col-span-2 items-center justify-end gap-3 text-[10px] uppercase tracking-[0.3em] text-white/40 hover:text-white transition-colors"
           >
-            Scroll
+            {t("Scroll")}
             <span className="relative h-12 w-px overflow-hidden bg-white/15">
               <span className="absolute left-0 top-0 h-1/2 w-px animate-scroll-line bg-white" />
             </span>

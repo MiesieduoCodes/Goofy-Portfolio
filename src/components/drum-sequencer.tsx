@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Minus, Pause, Play, Plus, RotateCcw } from "lucide-react";
+import { useLang } from "@/lib/i18n";
 
 const STEPS = 16;
 
@@ -70,6 +71,7 @@ function playVoice(ctx: AudioContext, out: AudioNode, noise: AudioBuffer, voice:
 
 // 16-step drum machine. Click pads to program a beat; sound starts only when Play is pressed.
 export function DrumSequencer() {
+  const { t } = useLang();
   const [pattern, setPattern] = useState(DEFAULT_PATTERN);
   const [playing, setPlaying] = useState(false);
   const [bpm, setBpm] = useState(96);
@@ -139,20 +141,20 @@ export function DrumSequencer() {
           <button
             type="button"
             onClick={() => setPlaying((p) => !p)}
-            aria-label={playing ? "Stop" : "Play"}
+            aria-label={t(playing ? "Stop" : "Play")}
             className="flex h-14 w-14 items-center justify-center rounded-full bg-white p-0 text-black transition-transform hover:scale-105"
           >
             {playing ? <Pause className="h-5 w-5" /> : <Play className="ml-0.5 h-5 w-5" />}
           </button>
           <div>
-            <p className="text-[10px] uppercase tracking-[0.3em] text-white/40">Groove box</p>
-            <p className="text-sm font-semibold">{playing ? "Playing" : "Press play, then tap the pads"}</p>
+            <p className="text-[10px] uppercase tracking-[0.3em] text-white/40">{t("Groove box")}</p>
+            <p className="text-sm font-semibold">{t(playing ? "Playing" : "Press play, then tap the pads")}</p>
           </div>
         </div>
         <div className="flex items-center gap-2">
           <button
             type="button"
-            aria-label="Slower"
+            aria-label={t("Slower")}
             onClick={() => setBpm((b) => Math.max(60, b - 4))}
             className="flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-transparent p-0 text-white hover:border-white"
           >
@@ -161,7 +163,7 @@ export function DrumSequencer() {
           <span className="w-20 text-center font-mono text-sm tabular-nums">{bpm} BPM</span>
           <button
             type="button"
-            aria-label="Faster"
+            aria-label={t("Faster")}
             onClick={() => setBpm((b) => Math.min(180, b + 4))}
             className="flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-transparent p-0 text-white hover:border-white"
           >
@@ -169,7 +171,7 @@ export function DrumSequencer() {
           </button>
           <button
             type="button"
-            aria-label="Reset pattern"
+            aria-label={t("Reset pattern")}
             onClick={() => setPattern(DEFAULT_PATTERN)}
             className="ml-2 flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-transparent p-0 text-white hover:border-white"
           >
@@ -183,7 +185,7 @@ export function DrumSequencer() {
         <div className="min-w-[640px] space-y-2">
           {VOICES.map((voice, v) => (
             <div key={voice} className="flex items-center gap-2">
-              <span className="w-16 shrink-0 text-[10px] uppercase tracking-[0.2em] text-white/50">{voice}</span>
+              <span className="w-16 shrink-0 text-[10px] uppercase tracking-[0.2em] text-white/50">{t(voice)}</span>
               <div className="grid flex-1 gap-1.5" style={{ gridTemplateColumns: `repeat(${STEPS}, minmax(0, 1fr))` }}>
                 {pattern[v].map((on, s) => {
                   const isPlayhead = s === step;

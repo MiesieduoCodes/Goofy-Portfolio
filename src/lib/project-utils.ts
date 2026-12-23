@@ -7,6 +7,8 @@ export interface Project {
   id: string;
   title: string;
   description?: string;
+  /** Russian description; falls back to `description` when empty */
+  descriptionRu?: string;
   image?: string;
   images?: string[];
   link?: string;
@@ -29,6 +31,8 @@ export const normalizeTags = (tags: unknown): string[] =>
     : typeof tags === "string"
       ? tags.split(",").map((t) => t.trim()).filter(Boolean)
       : [];
+
+export const descriptionFor = (p: Project, lang: string) => (lang === "ru" && p.descriptionRu?.trim()) || p.description;
 
 export const yearOf = (p: Project) => (p.createdAt ? new Date(p.createdAt).getFullYear() : null);
 

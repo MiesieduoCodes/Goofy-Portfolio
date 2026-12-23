@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Github, Linkedin, Instagram, X, Zap, ArrowUp } from "lucide-react";
 import { motion } from "framer-motion";
 import { WorldClock, PlaceTime, LOCATIONS } from "@/components/world-clock";
+import { useLang } from "@/lib/i18n";
 
 const socialLinks = [
   { name: "GitHub", href: "https://github.com/miesieduocodes", icon: Github },
@@ -20,6 +21,7 @@ const footerLinks = [
 ];
 
 export function Footer() {
+  const { t } = useLang();
   return (
     <footer className="
       relative mt-40
@@ -51,7 +53,7 @@ export function Footer() {
             </motion.div>
 
             <p className="text-xs text-white/40 tracking-wide">
-              © {new Date().getFullYear()} Miesieduo Veria — All rights reserved.
+              © {new Date().getFullYear()} Miesieduo Veria — {t("All rights reserved.")}
             </p>
           </div>
 
@@ -69,7 +71,7 @@ export function Footer() {
                   hover:after:w-full
                 "
               >
-                {link.name}
+                {t(link.name)}
               </Link>
             ))}
           </div>
@@ -115,14 +117,14 @@ export function Footer() {
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-white/60 opacity-75" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-white" />
             </span>
-            Currently in {LOCATIONS.current.label} · <PlaceTime timeZone={LOCATIONS.current.timeZone} />
+            {t("Currently in")} {t(LOCATIONS.current.label)} · <PlaceTime timeZone={LOCATIONS.current.timeZone} />
           </span>
-          <span>Built with passion, precision & minimalism.</span>
+          <span>{t("Built with passion, precision & minimalism.")}</span>
           <a
             href="#top"
             className="group flex items-center gap-2 uppercase tracking-[0.25em] text-white/50 hover:text-white transition-colors"
           >
-            Back to top
+            {t("Back to top")}
             <span className="flex h-8 w-8 items-center justify-center rounded-full border border-white/20 transition-all duration-300 group-hover:-translate-y-1 group-hover:border-white">
               <ArrowUp className="h-3.5 w-3.5" />
             </span>

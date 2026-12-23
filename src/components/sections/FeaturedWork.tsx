@@ -18,11 +18,13 @@ import {
   type Project,
 } from "@/components/projects";
 import { db } from "@/lib/firebase";
+import { useLang } from "@/lib/i18n";
 import { collection, onSnapshot, query, where } from "firebase/firestore";
 
 const MAX_FEATURED = 5;
 
 function FeaturedCard({ project, index, large, onOpen }: { project: Project; index: number; large?: boolean; onOpen: () => void }) {
+  const { t } = useLang();
   const ref = useRef<HTMLButtonElement>(null);
   // Image drifts inside its frame as the card scrolls past
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
@@ -58,7 +60,7 @@ function FeaturedCard({ project, index, large, onOpen }: { project: Project; ind
             {project.title}
           </h3>
           <p className="mt-2 text-xs uppercase tracking-[0.2em] text-white/40">
-            {[CATEGORY_LABEL[project.category], yearOf(project), ...project.tags.slice(0, 2)].filter(Boolean).join(" · ")}
+            {[t(CATEGORY_LABEL[project.category]), yearOf(project), ...project.tags.slice(0, 2)].filter(Boolean).join(" · ")}
           </p>
         </div>
         <span className="font-mono text-xs text-white/30">{String(index + 1).padStart(2, "0")}</span>
@@ -68,6 +70,7 @@ function FeaturedCard({ project, index, large, onOpen }: { project: Project; ind
 }
 
 export function FeaturedWork() {
+  const { t } = useLang();
   const [projects, setProjects] = useState<Project[]>([]);
   const [loading, setLoading] = useState(true);
   const [selected, setSelected] = useState<Project | null>(null);
@@ -106,7 +109,7 @@ export function FeaturedWork() {
           href="/work"
           className="group mb-10 flex items-center gap-2 text-xs uppercase tracking-[0.3em] text-white/50 transition-colors hover:text-white"
         >
-          View all work
+          {t("View all work")}
           <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
         </Link>
       </div>
@@ -115,8 +118,8 @@ export function FeaturedWork() {
         <div className="aspect-[21/9] animate-pulse rounded-sm bg-white/[0.03]" />
       ) : !first ? (
         <div className="border-y border-white/10 py-24 text-center">
-          <p className="text-3xl md:text-5xl font-black uppercase tracking-tighter text-white/20">Featured work soon</p>
-          <p className="mt-4 text-sm text-white/40">Meanwhile, browse everything on the work page.</p>
+          <p className="text-3xl md:text-5xl font-black uppercase tracking-tighter text-white/20">{t("Featured work soon")}</p>
+          <p className="mt-4 text-sm text-white/40">{t("Meanwhile, browse everything on the work page.")}</p>
         </div>
       ) : (
         <div className="space-y-16 md:space-y-24">

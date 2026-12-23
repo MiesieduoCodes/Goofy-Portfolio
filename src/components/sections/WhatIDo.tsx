@@ -2,39 +2,47 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowUpRight, Camera, Code2, Gamepad2, Music } from "lucide-react";
+import { ArrowUpRight, Camera, Code2, Gamepad2, Music, Smartphone } from "lucide-react";
 import { SectionLabel } from "@/components/sections/BigCta";
+import { useLang } from "@/lib/i18n";
 
 const EASE_OUT = [0.16, 1, 0.3, 1] as const;
 
 const services = [
   {
     icon: Code2,
-    title: "Web Development",
-    description: "High-performance systems, realtime apps, immersive UI, and smooth DX-driven engineering.",
+    title: "Websites",
+    description: "Business sites, landing pages and web apps that load fast and work well on phones.",
     href: "/web",
   },
   {
+    icon: Smartphone,
+    title: "Mobile Apps",
+    description: "Android and cross-platform apps, from the first screen to a version people can install.",
+    href: "/mobile",
+  },
+  {
     icon: Gamepad2,
-    title: "Game Development",
-    description: "Physics-driven interactions, custom engines, procedural systems, and dynamic gameplay.",
+    title: "Games",
+    description: "Gameplay and interactive 3D worlds in Unity and Unreal Engine.",
     href: "/games",
   },
   {
     icon: Camera,
-    title: "Creative Media",
-    description: "Cinematic capture, storytelling, color theory, and visual identity for brands & artists.",
+    title: "Photography",
+    description: "Nature, portraits and places.",
     href: "/photography",
   },
   {
     icon: Music,
-    title: "Music Production",
-    description: "Percussive architecture, rhythmic textures, ambient scoring, and digital sound design.",
+    title: "Drums",
+    description: "Live and session drumming.",
     href: "/music",
   },
 ];
 
 export function WhatIDo() {
+  const { t } = useLang();
   return (
     <section id="what-i-do" className="bg-black px-6 py-28 md:px-10 md:py-40">
       <div className="mb-4 flex flex-wrap items-end justify-between gap-6">
@@ -43,7 +51,7 @@ export function WhatIDo() {
           href="/services"
           className="group mb-10 flex items-center gap-2 text-xs uppercase tracking-[0.3em] text-white/50 transition-colors hover:text-white"
         >
-          All services
+          {t("All services")}
           <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
         </Link>
       </div>
@@ -69,10 +77,10 @@ export function WhatIDo() {
                   0{i + 1}
                 </span>
                 <span className="col-span-10 md:col-span-6 text-3xl md:text-6xl font-black uppercase leading-none tracking-tighter transition-transform duration-500 md:group-hover:translate-x-3">
-                  {item.title}
+                  {t(item.title)}
                 </span>
                 <span className="col-span-10 col-start-3 md:col-start-auto md:col-span-4 text-sm text-white/50 transition-colors group-hover:text-black/70">
-                  {item.description}
+                  {t(item.description)}
                 </span>
                 <span className="hidden md:flex md:col-span-1 justify-end">
                   <item.icon className="h-7 w-7 transition-transform duration-500 group-hover:rotate-12" strokeWidth={1.5} />

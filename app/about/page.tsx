@@ -10,6 +10,7 @@ import PhotoCarousel from "@/components/photo-carousel";
 import { BigCta, SectionLabel } from "@/components/sections/BigCta";
 import { LOCATIONS, PlaceTime } from "@/components/world-clock";
 import { db } from "@/lib/firebase";
+import { useLang } from "@/lib/i18n";
 import { collection, onSnapshot, query } from "firebase/firestore";
 
 const EASE_OUT = [0.16, 1, 0.3, 1] as const;
@@ -18,10 +19,10 @@ const STATEMENT =
   "I design and build immersive digital experiences at the intersection of code, visuals and sound — systems that feel alive.";
 
 const disciplines = [
-  { title: "Code", icon: Code, text: "Scalable web apps with React, Next.js and TypeScript." },
+  { title: "Code", icon: Code, text: "Websites and mobile apps with Next.js, React Native and TypeScript." },
   { title: "Games", icon: Gamepad2, text: "Gameplay systems and interactive worlds in Unity & C#." },
   { title: "Photography", icon: Camera, text: "Nature and portrait work through a Sony Alpha lens." },
-  { title: "Music", icon: Music, text: "Drumming, rhythm and sound design." },
+  { title: "Music", icon: Music, text: "Drumming and rhythm." },
 ];
 
 const skills = {
@@ -50,8 +51,8 @@ const fallbackExperiences: Experience[] = [
   { id: "f3", role: "Fullstack Engineer", description: "React Architect", startYear: "2020" },
 ];
 
-const periodOf = (e: Experience) =>
-  e.period || [e.startYear, e.isPresent ? "Present" : e.endYear].filter(Boolean).join(" — ");
+const periodOf = (e: Experience, t: (text: string) => string) =>
+  e.period || [e.startYear, e.isPresent ? t("Present") : e.endYear].filter(Boolean).join(" — ");
 
 function RevealWord({ word, progress, range }: { word: string; progress: MotionValue<number>; range: [number, number] }) {
   const opacity = useTransform(progress, range, [0.12, 1]);
@@ -77,6 +78,7 @@ function ScrollRevealText({ text }: { text: string }) {
 }
 
 function ExperienceRow({ exp, index }: { exp: Experience; index: number }) {
+  const { t } = useLang();
   const [open, setOpen] = useState(false);
   const hasDetails = !!exp.details;
 
@@ -97,18 +99,18 @@ function ExperienceRow({ exp, index }: { exp: Experience; index: number }) {
         }`}
       >
         <span className="col-span-12 md:col-span-3 font-mono text-xs uppercase tracking-[0.2em] text-white/40">
-          {periodOf(exp)}
+          {periodOf(exp, t)}
           {exp.isPresent && (
             <span className="ml-3 inline-flex items-center gap-1.5 rounded-full border border-white/20 px-2 py-0.5 text-[9px] text-white/70">
-              <span className="h-1 w-1 rounded-full bg-white" /> Now
+              <span className="h-1 w-1 rounded-full bg-white" /> {t("Now")}
             </span>
           )}
         </span>
         <span className="col-span-10 md:col-span-5 text-2xl md:text-4xl font-black uppercase tracking-tighter transition-transform duration-500 group-hover:translate-x-2">
-          {exp.role}
+          {t(exp.role)}
         </span>
         <span className="col-span-12 md:col-span-3 order-last md:order-none text-sm text-white/50">
-          {[exp.company, exp.description].filter(Boolean).join(" · ")}
+          {[exp.company, exp.description && t(exp.description)].filter(Boolean).join(" · ")}
         </span>
         <span className="col-span-2 md:col-span-1 flex justify-end">
           {hasDetails && (
@@ -136,6 +138,7 @@ function ExperienceRow({ exp, index }: { exp: Experience; index: number }) {
 }
 
 export default function About() {
+  const { t } = useLang();
   const [experiences, setExperiences] = useState<Experience[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -169,8 +172,8 @@ export default function About() {
         {/* ── Statement ── */}
         <section className="pb-28 md:pb-40">
           <SectionLabel index="01">About</SectionLabel>
-          <h1 className="sr-only">About Miesieduo Veria</h1>
-          <ScrollRevealText text={STATEMENT} />
+          <h1 className="sr-only">{t("About")} — Miesieduo Veria</h1>
+          <ScrollRevealText text={t(STATEMENT)} />
         </section>
 
         {/* ── Portrait + bio ── */}
@@ -196,7 +199,7 @@ export default function About() {
                 </motion.div>
                 <div className="absolute inset-x-0 bottom-0 flex items-end justify-between bg-gradient-to-t from-black/70 to-transparent p-5 text-[10px] uppercase tracking-[0.3em] text-white/70">
                   <span>Miesieduo Veria</span>
-                  <span>Portrait — {new Date().getFullYear()}</span>
+                  <span>{t("Portrait")} — {new Date().getFullYear()}</span>
                 </div>
               </motion.div>
             </div>
@@ -211,32 +214,30 @@ export default function About() {
               className="space-y-6 text-lg md:text-2xl leading-relaxed text-white/70"
             >
               <p>
-                I&apos;m a multi-disciplinary creative from Nigeria. By day I engineer web apps and game systems; the
-                rest of the time I&apos;m behind a camera or a drum kit.
+                {t("I'm a developer from Nigeria, living in Almaty. I build websites, apps and games; the rest of the time I'm behind a camera or a drum kit.")}
               </p>
               <p>
-                I blend engineering with creativity — performance-driven code, motion and design — to craft systems
-                that <span className="font-semibold text-white">feel alive</span>.
+                {t("I care about the details: how fast it loads, how it moves and how easy it is to use.")}
               </p>
             </motion.div>
 
             {/* Quick facts */}
             <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-sm border border-white/10 bg-white/10">
               {[
-                { term: "Based in", value: LOCATIONS.home.label },
+                { term: "From", value: t(LOCATIONS.home.label) },
                 {
                   term: "Currently",
                   value: (
                     <>
-                      {LOCATIONS.current.label} · <PlaceTime timeZone={LOCATIONS.current.timeZone} />
+                      {t(LOCATIONS.current.label)} · <PlaceTime timeZone={LOCATIONS.current.timeZone} />
                     </>
                   ),
                 },
-                { term: "Focus", value: "Web · Games · Photo · Music" },
-                { term: "Status", value: `Available — ${new Date().getFullYear()}` },
+                { term: "Focus", value: t("Web · Mobile · Games") },
+                { term: "Status", value: `${t("Available")} — ${new Date().getFullYear()}` },
               ].map((fact) => (
                 <div key={fact.term} className="bg-black p-5 md:p-6">
-                  <dt className="mb-2 text-[10px] uppercase tracking-[0.3em] text-white/40">{fact.term}</dt>
+                  <dt className="mb-2 text-[10px] uppercase tracking-[0.3em] text-white/40">{t(fact.term)}</dt>
                   <dd className="text-sm md:text-base font-semibold">{fact.value}</dd>
                 </div>
               ))}
@@ -261,8 +262,8 @@ export default function About() {
                 <span aria-hidden className="absolute inset-0 origin-bottom scale-y-0 bg-white transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] group-hover:scale-y-100" />
                 <div className="relative grid grid-cols-12 items-center gap-4 py-6 md:py-10 transition-colors duration-500 group-hover:text-black">
                   <span className="col-span-2 md:col-span-1 font-mono text-xs text-white/40 group-hover:text-black/50">0{i + 1}</span>
-                  <span className="col-span-10 md:col-span-6 text-4xl md:text-7xl font-black uppercase tracking-tighter">{item.title}</span>
-                  <span className="col-span-10 col-start-3 md:col-start-auto md:col-span-4 text-sm text-white/50 group-hover:text-black/70">{item.text}</span>
+                  <span className="col-span-10 md:col-span-6 text-4xl md:text-7xl font-black uppercase tracking-tighter">{t(item.title)}</span>
+                  <span className="col-span-10 col-start-3 md:col-start-auto md:col-span-4 text-sm text-white/50 group-hover:text-black/70">{t(item.text)}</span>
                   <item.icon className="hidden md:block col-span-1 h-7 w-7 justify-self-end transition-transform duration-500 group-hover:rotate-12" />
                 </div>
               </motion.li>
@@ -283,11 +284,11 @@ export default function About() {
                 transition={{ duration: 0.8, delay: i * 0.1 }}
                 className="bg-black p-6 md:p-8"
               >
-                <p className="mb-6 text-[10px] uppercase tracking-[0.3em] text-white/40">{category}</p>
+                <p className="mb-6 text-[10px] uppercase tracking-[0.3em] text-white/40">{t(category)}</p>
                 <ul className="space-y-3">
                   {items.map((item) => (
                     <li key={item} className="text-sm md:text-base font-semibold">
-                      {item}
+                      {t(item)}
                     </li>
                   ))}
                 </ul>
@@ -331,7 +332,7 @@ export default function About() {
               href="/photography"
               className="group flex items-center gap-2 text-xs uppercase tracking-[0.3em] text-white/50 hover:text-white transition-colors"
             >
-              Full gallery
+              {t("Full gallery")}
               <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
             </Link>
           </div>

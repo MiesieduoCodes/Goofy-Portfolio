@@ -8,15 +8,15 @@ export default function MobilePage() {
     <DisciplinePage
       label="Mobile development"
       titleLines={["Mobile", "Apps"]}
-      intro="Native and cross-platform apps that feel at home on every screen — fast, intuitive and built to last."
+      intro="Android and cross-platform apps that are fast, clear and easy to use."
       collectionName="websites"
       categorize={websiteCategory}
       category="mobile"
       toolsCategory="mobile"
       capabilities={[
-        { title: "iOS Development", text: "Native iOS apps using Swift and SwiftUI, following Apple's latest design guidelines." },
-        { title: "Android Development", text: "Native Android apps using Kotlin and Jetpack Compose for modern UI." },
-        { title: "Cross-Platform", text: "React Native, Expo and Flutter apps that run seamlessly on both platforms." },
+        { title: "Android", text: "Native Android apps built with Kotlin." },
+        { title: "Cross-Platform", text: "One app for Android and iPhone, built with React Native and Expo." },
+        { title: "Desktop", text: "Windows versions of the same app, so phone and computer stay together." },
         { title: "Progressive Web Apps", text: "Web apps that feel native on mobile, with offline capabilities." },
       ]}
       process={[

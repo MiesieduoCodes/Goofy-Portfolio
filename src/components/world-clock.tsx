@@ -3,11 +3,12 @@
 import { useEffect, useState } from "react";
 import { Moon, Sun } from "lucide-react";
 import { describeDiff, pad, timeParts, utcOffsetMinutes } from "@/lib/time";
+import { useLang } from "@/lib/i18n";
 
 // Where I am right now, and home. Change `current` when travelling.
 export const LOCATIONS = {
   current: { label: "Kazakhstan", city: "Almaty", timeZone: "Asia/Almaty", tag: "I'm here" },
-  home: { label: "Nigeria", city: "Lagos", timeZone: "Africa/Lagos", tag: "Home" },
+  home: { label: "Nigeria", city: "Lagos", timeZone: "Africa/Lagos", tag: "Home country" },
 };
 
 interface ClockPlace {
@@ -45,6 +46,7 @@ function Dial({ h, m, s }: { h: number; m: number; s: number }) {
 }
 
 function ClockCard({ place, now, visitorOffset, highlight }: { place: ClockPlace; now: Date; visitorOffset: number; highlight?: boolean }) {
+  const { t, lang } = useLang();
   const { h, m, s } = timeParts(now, place.timeZone);
   const diff = utcOffsetMinutes(now, place.timeZone) - visitorOffset;
   const awake = h >= 8 && h < 23;
@@ -64,24 +66,25 @@ function ClockCard({ place, now, visitorOffset, highlight }: { place: ClockPlace
               <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-white" />
             </span>
           )}
-          {place.tag}
+          {t(place.tag)}
         </div>
         <div className="truncate text-sm font-semibold text-white">
-          {place.city}, {place.label}
+          {t(place.city)}, {t(place.label)}
         </div>
         <div className="flex items-center gap-2 text-xs text-white/50">
           <span className="font-mono tabular-nums text-white/80">
             {pad(h)}:{pad(m)}:{pad(s)}
           </span>
-          {awake ? <Sun className="h-3 w-3" aria-label="Daytime" /> : <Moon className="h-3 w-3" aria-label="Night-time" />}
+          {awake ? <Sun className="h-3 w-3" aria-label={t("Daytime")} /> : <Moon className="h-3 w-3" aria-label={t("Night-time")} />}
         </div>
-        {place.tag !== "You" && <div className="text-[11px] text-white/35">{describeDiff(diff)}</div>}
+        {place.tag !== "You" && <div className="text-[11px] text-white/35">{describeDiff(diff, lang)}</div>}
       </div>
     </div>
   );
 }
 
 export function WorldClock() {
+  const { t } = useLang();
   const [now, setNow] = useState<Date | null>(null);
   const [visitorZone, setVisitorZone] = useState<string>("UTC");
 
@@ -110,7 +113,7 @@ export function WorldClock() {
 
   return (
     <div>
-      <p className="mb-4 text-[10px] uppercase tracking-[0.3em] text-white/40">World clock</p>
+      <p className="mb-4 text-[10px] uppercase tracking-[0.3em] text-white/40">{t("World clock")}</p>
       <div className={`grid gap-3 sm:grid-cols-2 ${places.length === 3 ? "lg:grid-cols-3" : ""}`}>
         {places.map(({ place, highlight }) => (
           <ClockCard key={place.timeZone + place.tag} place={place} now={now} visitorOffset={visitorOffset} highlight={highlight} />

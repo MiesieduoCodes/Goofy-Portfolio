@@ -5,6 +5,7 @@ import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { Footer } from "@/components/layout/Footer";
 import { SectionLabel } from "@/components/sections/BigCta";
+import { useLang } from "@/lib/i18n";
 
 const EASE_OUT = [0.16, 1, 0.3, 1] as const;
 
@@ -16,6 +17,7 @@ const links = [
 ];
 
 export default function NotFound() {
+  const { t } = useLang();
   // The digits drift apart slightly with the cursor
   const mx = useMotionValue(0);
   const my = useMotionValue(0);
@@ -58,7 +60,7 @@ export default function NotFound() {
             transition={{ duration: 0.8, ease: EASE_OUT, delay: 0.5 }}
             className="mt-10 max-w-md text-lg md:text-xl leading-relaxed text-white/50"
           >
-            This page vanished into the void. Let&apos;s get you somewhere real.
+            {t("This page vanished into the void. Let's get you somewhere real.")}
           </motion.p>
         </section>
 
@@ -79,7 +81,7 @@ export default function NotFound() {
                   />
                   <span className="relative flex items-center justify-between py-6 md:py-8 transition-colors duration-500 group-hover:text-black">
                     <span className="text-3xl md:text-6xl font-black uppercase tracking-tighter transition-transform duration-500 group-hover:translate-x-3">
-                      {link.label}
+                      {t(link.label)}
                     </span>
                     <ArrowUpRight className="h-6 w-6 md:h-8 md:w-8 transition-transform duration-500 group-hover:rotate-45" />
                   </span>

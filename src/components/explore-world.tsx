@@ -1,8 +1,10 @@
 "use client"
 
 import { useEffect, useRef } from "react"
+import { useLang } from "@/lib/i18n"
 
 export default function ExploreWorld() {
+  const { t } = useLang()
   const mountRef = useRef<HTMLDivElement>(null)
   const keysRef = useRef<Record<string, boolean>>({})
 
@@ -180,7 +182,7 @@ export default function ExploreWorld() {
         className="w-full h-[450px] rounded-2xl overflow-hidden cursor-crosshair"
       />
       <p className="text-sm text-muted-foreground">
-        Use <kbd className="px-2 py-0.5 rounded bg-muted border border-border text-xs">WASD</kbd> or arrow keys to explore
+        {t("Use")} <kbd className="px-2 py-0.5 rounded bg-muted border border-border text-xs">WASD</kbd> {t("or arrow keys to explore")}
       </p>
     </div>
   )

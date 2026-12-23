@@ -115,7 +115,7 @@
 
   html,
   body {
-    font-family: 'Satoshi', sans-serif;
+    font-family: 'Satoshi', 'Onest', sans-serif;
     overflow-x: hidden;
   }
 
@@ -125,8 +125,22 @@
   h4,
   h5,
   h6 {
-    font-family: 'Satoshi', sans-serif;
+    font-family: 'Satoshi', 'Onest', sans-serif;
     font-weight: 700;
+  }
+
+  /* Russian words run longer than English ones; let them break instead of overflowing */
+  html[lang='ru'] h2,
+  html[lang='ru'] h3 {
+    overflow-wrap: break-word;
+    hyphens: auto;
+  }
+
+  /* Giant titles sit in tight masks; give Й, Ё, Д and Ц room so they aren't cut off */
+  html[lang='ru'] h1.overflow-hidden,
+  html[lang='ru'] h1 .overflow-hidden {
+    padding-block: 0.16em;
+    margin-block: -0.16em;
   }
 
   /* Light body text by default. Set on body (not on p/span) so a span inside
@@ -306,7 +320,6 @@
 }
 
 .magnetic {
-  display: inline-block;
   position: relative;
   transition: transform 0.1s ease-out;
 }

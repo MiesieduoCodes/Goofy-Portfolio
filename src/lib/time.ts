@@ -31,11 +31,13 @@ export function utcOffsetMinutes(date: Date, timeZone: string) {
   return Math.round((asUtc - wholeMinute) / 60000);
 }
 
-export function describeDiff(minutes: number) {
-  if (minutes === 0) return "Same time as you";
+export function describeDiff(minutes: number, lang: string = "en") {
+  const ru = lang === "ru";
+  if (minutes === 0) return ru ? "Время как у вас" : "Same time as you";
   const abs = Math.abs(minutes);
   const h = Math.floor(abs / 60);
   const m = abs % 60;
+  if (ru) return `${minutes > 0 ? "+" : "−"}${h} ч${m ? ` ${m} мин` : ""} к вашему времени`;
   const amount = m ? `${h}h ${m}m` : `${h}h`;
   return `${amount} ${minutes > 0 ? "ahead of" : "behind"} you`;
 }

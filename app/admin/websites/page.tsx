@@ -27,6 +27,7 @@ export default function AdminWebsitesPage() {
   const [formData, setFormData] = useState({
     title: "",
     description: "",
+    descriptionRu: "",
     image: "",
     images: [] as string[],
     link: "",
@@ -101,6 +102,7 @@ export default function AdminWebsitesPage() {
       setFormData({
         title: "",
         description: "",
+        descriptionRu: "",
         image: "",
         images: [],
         link: "",
@@ -146,6 +148,7 @@ export default function AdminWebsitesPage() {
     setFormData({
       title: website.title || "",
       description: website.description || "",
+      descriptionRu: website.descriptionRu || "",
       image: website.image || "",
       images: website.images || [],
       link: website.link || "",
@@ -261,6 +264,18 @@ export default function AdminWebsitesPage() {
                       </div>
 
                       <div>
+                        <Label htmlFor="descriptionRu">Description in Russian (optional)</Label>
+                        <Textarea
+                          id="descriptionRu"
+                          lang="ru"
+                          value={formData.descriptionRu}
+                          onChange={(e) => setFormData(prev => ({ ...prev, descriptionRu: e.target.value }))}
+                          placeholder="Shown when a visitor switches to RU; English is used if empty"
+                          rows={3}
+                        />
+                      </div>
+
+                      <div>
                         <Label htmlFor="category">Type</Label>
                         <select
                           id="category"
@@ -274,14 +289,13 @@ export default function AdminWebsitesPage() {
                       </div>
 
                       <div>
-                        <Label htmlFor="link">Live URL</Label>
+                        <Label htmlFor="link">Live URL (optional)</Label>
                         <Input
                           id="link"
                           type="url"
                           value={formData.link}
                           onChange={(e) => setFormData(prev => ({ ...prev, link: e.target.value }))}
                           placeholder="https://example.com"
-                          required
                         />
                       </div>
 
@@ -391,6 +405,7 @@ export default function AdminWebsitesPage() {
                               setFormData({
                                 title: "",
                                 description: "",
+                                descriptionRu: "",
                                 image: "",
                                 images: [],
                                 link: "",
@@ -439,6 +454,7 @@ export default function AdminWebsitesPage() {
                                     </Badge>
                                   ))}
                                 </div>
+                                {website.link && (
                                 <div className="flex items-center gap-2">
                                   <a
                                     href={website.link}
@@ -450,6 +466,7 @@ export default function AdminWebsitesPage() {
                                     {website.link}
                                   </a>
                                 </div>
+                                )}
                               </div>
                               <div className="flex gap-2">
                                 <Button

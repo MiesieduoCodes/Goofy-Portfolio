@@ -21,8 +21,8 @@ export default function GamesPage() {
   return (
     <DisciplinePage
       label="Game development"
-      titleLines={["Game", "Development"]}
-      intro="Immersive, interactive experiences built with modern technology — from mobile games to 3D worlds, bringing creative visions to life through code."
+      titleLines={["Games", "& Worlds"]}
+      intro="Games and interactive 3D worlds, built in Unity, Unreal Engine and the browser."
       collectionName="games"
       categorize={gamesCategory}
       category="games"

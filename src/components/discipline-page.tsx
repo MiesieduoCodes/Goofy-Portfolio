@@ -16,6 +16,7 @@ import {
   type Project,
 } from "@/components/projects";
 import { db } from "@/lib/firebase";
+import { useLang } from "@/lib/i18n";
 import { collection, onSnapshot, query } from "firebase/firestore";
 
 interface Step {
@@ -50,6 +51,7 @@ export interface DisciplinePageProps {
 
 // Shared layout for the Web, Mobile and Game Dev pages
 export function DisciplinePage(props: DisciplinePageProps) {
+  const { t, lang } = useLang();
   const { label, titleLines, intro, collectionName, categorize, category, toolsCategory, capabilities, process, extra, empty, cta } = props;
   const [projects, setProjects] = useState<Project[]>([]);
   const [tools, setTools] = useState<Tool[]>([]);
@@ -101,8 +103,8 @@ export function DisciplinePage(props: DisciplinePageProps) {
       <main className="px-6 md:px-10 pt-36 md:pt-44">
         {/* ── Header ── */}
         <section className="pb-20 md:pb-28">
-          <SectionLabel index="01">{label}</SectionLabel>
-          <h1 className="text-[16vw] md:text-[11vw] font-black uppercase leading-[0.82] tracking-tighter">
+          <SectionLabel index="01">{t(label)}</SectionLabel>
+          <h1 className={`${lang === "ru" ? "text-[12vw] md:text-[9vw]" : "text-[16vw] md:text-[11vw]"} font-black uppercase leading-[0.82] tracking-tighter`}>
             {titleLines.map((line, i) => (
               <span key={line} className="block overflow-hidden">
                 <motion.span
@@ -111,7 +113,7 @@ export function DisciplinePage(props: DisciplinePageProps) {
                   animate={{ y: "0%" }}
                   transition={{ duration: 1, ease: EASE_OUT, delay: 0.2 + i * 0.12 }}
                 >
-                  {line}
+                  {t(line)}
                 </motion.span>
               </span>
             ))}
@@ -122,9 +124,9 @@ export function DisciplinePage(props: DisciplinePageProps) {
             transition={{ duration: 0.8, ease: EASE_OUT, delay: 0.6 }}
             className="mt-10 flex flex-col gap-6 md:flex-row md:items-end md:justify-between"
           >
-            <p className="max-w-xl text-lg md:text-xl leading-relaxed text-white/50">{intro}</p>
+            <p className="max-w-xl text-lg md:text-xl leading-relaxed text-white/50">{t(intro)}</p>
             <span className="font-mono text-xs uppercase tracking-[0.3em] text-white/40">
-              {loading ? "—" : `${String(projects.length).padStart(2, "0")} projects`}
+              {loading ? "—" : `${String(projects.length).padStart(2, "0")} ${t("projects")}`}
             </span>
           </motion.div>
         </section>
@@ -158,8 +160,8 @@ export function DisciplinePage(props: DisciplinePageProps) {
                   className="bg-black p-6 md:p-10"
                 >
                   <span className="font-mono text-xs text-white/30">{String(i + 1).padStart(2, "0")}</span>
-                  <h3 className="mt-6 text-3xl md:text-4xl font-black uppercase tracking-tighter">{item.title}</h3>
-                  <p className="mt-3 max-w-md text-sm leading-relaxed text-white/50">{item.text}</p>
+                  <h3 className="mt-6 text-3xl md:text-4xl font-black uppercase tracking-tighter">{t(item.title)}</h3>
+                  <p className="mt-3 max-w-md text-sm leading-relaxed text-white/50">{t(item.text)}</p>
                 </motion.div>
               ))}
             </div>
@@ -209,11 +211,11 @@ export function DisciplinePage(props: DisciplinePageProps) {
               >
                 <span aria-hidden className="absolute inset-0 origin-bottom scale-y-0 bg-white transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] group-hover:scale-y-100" />
                 <span className="relative font-mono text-xs text-white/40 transition-colors duration-500 group-hover:text-black/50">
-                  Step {String(i + 1).padStart(2, "0")}
+                  {t("Step")} {String(i + 1).padStart(2, "0")}
                 </span>
                 <div className="relative transition-colors duration-500 group-hover:text-black">
-                  <h3 className="text-2xl md:text-3xl font-black uppercase tracking-tighter">{step.title}</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-white/50 transition-colors duration-500 group-hover:text-black/70">{step.text}</p>
+                  <h3 className="text-2xl md:text-3xl font-black uppercase tracking-tighter">{t(step.title)}</h3>
+                  <p className="mt-3 text-sm leading-relaxed text-white/50 transition-colors duration-500 group-hover:text-black/70">{t(step.text)}</p>
                 </div>
               </motion.div>
             ))}

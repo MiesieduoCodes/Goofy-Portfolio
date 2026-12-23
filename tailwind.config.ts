@@ -19,8 +19,8 @@ export default {
     },
     extend: {
       fontFamily: {
-        sans: ['"Satoshi"', 'system-ui', 'sans-serif'],
-        display: ['"Satoshi"', 'system-ui', 'sans-serif'],
+        sans: ['"Satoshi"', '"Onest"', 'system-ui', 'sans-serif'],
+        display: ['"Satoshi"', '"Onest"', 'system-ui', 'sans-serif'],
       },
       colors: {
         bg: "#000000",
