@@ -121,6 +121,7 @@ export const STAGE_APPS: StageApp[] = [
     title: "Budge",
     text: "Your distracting apps stay locked until the camera sees you finish a workout.",
     status: "On its way to Google Play",
+    screenshot: "/apps/screens/budge.jpg",
     image: "/apps/budge.jpg",
   },
   {
@@ -128,6 +129,7 @@ export const STAGE_APPS: StageApp[] = [
     title: "Lyrelo",
     text: "A music app that teaches you languages through song lyrics. Based on the open-source player BitChord.",
     status: "In daily use on Android and Windows",
+    screenshot: "/apps/screens/lyrelo.jpg",
     image: "/apps/lyrelo.jpg",
   },
   {
@@ -135,6 +137,7 @@ export const STAGE_APPS: StageApp[] = [
     title: "Mies",
     text: "I replaced the apps on my phone with my own: launcher, notes, clock, gallery, files and more.",
     status: "Running on my own phone",
+    screenshot: "/apps/screens/mies.jpg",
     image: "/apps/mies.jpg",
   },
 ];

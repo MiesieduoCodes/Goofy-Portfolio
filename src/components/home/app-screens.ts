@@ -204,14 +204,15 @@ export function drawScreen(canvas: HTMLCanvasElement, index: number, lang: Lang)
   if (c) SCREENS[index](c, lang === "ru");
 }
 
-// Fills the screen with a real screenshot, keeping its proportions
+// Fills the screen with a real screenshot at a sharper size. What doesn't fit is cut
+// from the top, which removes the status bar and its notifications.
 export function drawScreenshot(canvas: HTMLCanvasElement, img: HTMLImageElement) {
-  canvas.width = SCREEN_W;
-  canvas.height = SCREEN_H;
+  canvas.width = SCREEN_W * 1.5;
+  canvas.height = SCREEN_H * 1.5;
   const c = canvas.getContext("2d");
   if (!c) return;
-  const scale = Math.max(SCREEN_W / img.naturalWidth, SCREEN_H / img.naturalHeight);
+  const scale = Math.max(canvas.width / img.naturalWidth, canvas.height / img.naturalHeight);
   const [w, h] = [img.naturalWidth * scale, img.naturalHeight * scale];
   c.imageSmoothingQuality = "high";
-  c.drawImage(img, (SCREEN_W - w) / 2, (SCREEN_H - h) / 2, w, h);
+  c.drawImage(img, (canvas.width - w) / 2, canvas.height - h, w, h);
 }

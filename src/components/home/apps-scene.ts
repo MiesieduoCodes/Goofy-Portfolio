@@ -111,8 +111,11 @@ export function createAppsScene(canvas: HTMLCanvasElement, opts: { lang: Lang; s
   const paint = () => {
     phones.forEach(({ texture }, i) => {
       const shot = shots[i];
-      if (shot) drawScreenshot(texture.image as HTMLCanvasElement, shot);
-      else drawScreen(texture.image as HTMLCanvasElement, i, lang);
+      if (shot) {
+        // The canvas changes size, so the old texture has to go first
+        texture.dispose();
+        drawScreenshot(texture.image as HTMLCanvasElement, shot);
+      } else drawScreen(texture.image as HTMLCanvasElement, i, lang);
       texture.needsUpdate = true;
     });
     if (!running) frame();
