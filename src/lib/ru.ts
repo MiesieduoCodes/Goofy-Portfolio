@@ -72,7 +72,6 @@ export const ru: Record<string, string> = {
   "Gameplay and interactive 3D worlds in Unity and Unreal Engine.":
     "Игровые механики и интерактивные 3D-миры на Unity и Unreal Engine.",
   "Nature, portraits and places.": "Природа, портреты и места.",
-  "Live and session drumming.": "Живая и студийная игра на барабанах.",
   Disciplines: "Направления",
   "Selected work": "Избранные работы",
   "View all work": "Все работы",
@@ -83,7 +82,6 @@ export const ru: Record<string, string> = {
   Game: "Игра",
   "No image": "Нет изображения",
   "Close project": "Закрыть проект",
-  "Play / view": "Играть / смотреть",
   "View the app": "Открыть приложение",
   "View the code": "Смотреть код",
   "Visit live site": "Открыть сайт",
@@ -224,33 +222,7 @@ export const ru: Record<string, string> = {
   "Press start": "Нажмите старт",
 
   // Music
-  Rhythm: "Ритм",
-  "& Sound": "и звук",
-  "I'm a drummer. Rhythm is where every song starts, so have a go on the groove box below.":
-    "Я барабанщик. Любая песня начинается с ритма, так что попробуйте драм-машину ниже.",
   "Make a beat": "Создайте бит",
-  "Featured projects": "Избранные проекты",
-  "A fusion project blending traditional Nigerian rhythms with modern electronic production.":
-    "Сочетание традиционных нигерийских ритмов и современной электроники.",
-  "Contemporary drum patterns for urban music production featuring complex polyrhythms.":
-    "Современные ударные партии со сложной полиритмией.",
-  "Epic percussion compositions designed for film and game soundtracks.":
-    "Масштабные композиции для ударных в саундтреках к фильмам и играм.",
-  "Session Drumming": "Запись ударных",
-  "Professional drum recording for your tracks with various styles and techniques.":
-    "Запись ударных для ваших треков в разных стилях и техниках.",
-  "Live Recording": "Живая запись",
-  "Remote Sessions": "Удалённая запись",
-  "Multiple Genres": "Разные жанры",
-  "High-Quality Audio": "Качественный звук",
-  "Sound Design": "Звуковой дизайн",
-  "Custom sound effects and audio assets for games, films, and multimedia projects.":
-    "Звуковые эффекты для игр, фильмов и мультимедийных проектов.",
-  "Game Audio": "Звук для игр",
-  "Film Scoring": "Музыка для кино",
-  "Sound Effects": "Звуковые эффекты",
-  Foley: "Шумовое озвучивание",
-  "Studio gear": "Оборудование",
   "Need a drummer?": "Нужен барабанщик?",
   "Let's play": "Давайте сыграем",
   "Groove box": "Драм-машина",
@@ -287,20 +259,10 @@ export const ru: Record<string, string> = {
   "Next photo": "Следующее фото",
   "Developing…": "Проявляется…",
   "New photographs are on the way.": "Новые фотографии скоро появятся.",
-  Equipment: "Оборудование",
-  Cameras: "Камеры",
-  Lenses: "Объективы",
-  Accessories: "Аксессуары",
   "Licensing & commissions": "Лицензии и съёмка на заказ",
   "Book a shoot": "Нужны фото?",
 
   // About
-  "I design and build immersive digital experiences at the intersection of code, visuals and sound — systems that feel alive.":
-    "Я проектирую и создаю цифровые продукты на стыке кода, графики и звука — живые и увлекательные.",
-  "I'm a developer from Nigeria, living in Almaty. I build websites, apps and games; the rest of the time I'm behind a camera or a drum kit.":
-    "Я разработчик из Нигерии, живу в Алматы. Создаю сайты, приложения и игры, а в остальное время снимаю или играю на барабанах.",
-  "I care about the details: how fast it loads, how it moves and how easy it is to use.":
-    "Мне важны детали: как быстро всё загружается, как движется и насколько этим удобно пользоваться.",
   From: "Откуда",
   Currently: "Сейчас",
   Focus: "Направления",
@@ -314,21 +276,10 @@ export const ru: Record<string, string> = {
   "Drumming and rhythm.": "Барабаны и ритм.",
   development: "Разработка",
   creative: "Творчество",
-  gear: "Техника",
   management: "Организация",
-  "Prime Lenses": "Фикс-объективы",
-  "Project Leadership": "Ведение проектов",
-  "Public Speaking": "Публичные выступления",
-  "Technical Writing": "Техническая документация",
   Experience: "Опыт",
   Present: "сейчас",
   Now: "Сейчас",
-  "Game Developer": "Разработчик игр",
-  "Creative Director": "Креативный директор",
-  "Media Production": "Медиапродакшн",
-  "Fullstack Engineer": "Fullstack-разработчик",
-  "Unity & C# Systems": "Системы на Unity и C#",
-  "React Architect": "Архитектура на React",
   "Through my lens": "Мои снимки",
   "Full gallery": "Вся галерея",
 
@@ -364,12 +315,32 @@ export const ru: Record<string, string> = {
   "Message must be at least 10 characters": "Сообщение должно быть не короче 10 символов",
   "Please check your form inputs": "Проверьте поля формы",
   "Something went wrong. Please try again.": "Что-то пошло не так. Попробуйте ещё раз.",
-  "Something went wrong. Please try again later.": "Что-то пошло не так. Попробуйте позже.",
-  "Failed to send email. Please try again later.": "Не удалось отправить письмо. Попробуйте позже.",
   "Couldn't reach the server. You can email me directly at": "Не удалось связаться с сервером. Напишите мне на почту:",
 
   // 404
   "Page not found": "Страница не найдена",
   "This page vanished into the void. Let's get you somewhere real.":
     "Этой страницы больше нет. Давайте найдём что-нибудь настоящее.",
+
+  // Messages sent back by the contact API
+  "Something went wrong. Please try again later.": "Что-то пошло не так. Попробуйте позже.",
+  "Failed to send email. Please try again later.": "Не удалось отправить письмо. Попробуйте позже.",
+
+  // Merged from the December redesign
+  "A privacy-first chat app for phone and desktop, with Windows notifications you can reply to directly.": "Мессенджер для телефона и компьютера, в котором на первом месте приватность. На уведомления в Windows можно отвечать сразу.",
+  "Your distracting apps stay locked until the camera sees you finish a workout.": "Отвлекающие приложения заблокированы, пока камера не увидит, что вы закончили тренировку.",
+  "A music app that teaches you languages through song lyrics. Based on the open-source player BitChord.": "Музыкальное приложение, которое учит языкам по текстам песен. Основано на открытом плеере BitChord.",
+  "I replaced the apps on my phone with my own: launcher, notes, clock, gallery, files and more.": "Я заменил приложения на своём телефоне собственными: лаунчер, заметки, часы, галерея, файлы и другие.",
+  "Before code,": "До кода",
+  "there was rhythm.": "был ритм.",
+  "I'm a drummer. Keeping time is the oldest skill I have, and it shows up everywhere else, from how I pace a game to when an animation should land.": "Я барабанщик. Чувство ритма — мой самый давний навык, и он проявляется во всём: от темпа игры до момента, когда должна закончиться анимация.",
+  "A drummer long before I was a developer. Try the drum machine.": "Барабанщиком я стал задолго до того, как начал программировать. Попробуйте драм-машину.",
+  "Play the game": "Играть",
+  "So far": "Мой путь",
+  "I'm Goofy, a developer from the build-it-yourself school. I make apps, games and websites, mostly the ones I wish existed.": "Я Гуфи, разработчик из тех, кто всё делает сам. Создаю приложения, игры и сайты, в основном такие, каких не хватает мне самому.",
+  "I've made websites for clients since 2022, games with Kanqi Studios, and a whole suite of Android apps that now runs my own phone. In 2026 I started studying aviation, so code happens in the evenings and at weekends.": "С 2022 года делаю сайты для клиентов, игры вместе с Kanqi Studios и целый набор приложений для Android, на котором теперь работает мой телефон. В 2026 году я начал изучать авиацию, поэтому программирую по вечерам и выходным.",
+  "Off the screen I teach English to children, play the drums and walk around with a camera.": "Вне экрана я преподаю английский детям, играю на барабанах и гуляю с камерой.",
+  "apps": "Приложения",
+  "web": "Сайты",
+  "games": "Игры",
 };

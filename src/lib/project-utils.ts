@@ -9,6 +9,8 @@ export interface Project {
   description?: string;
   /** Russian description; falls back to `description` when empty */
   descriptionRu?: string;
+  highlights?: string[];
+  highlightsRu?: string[];
   image?: string;
   images?: string[];
   link?: string;

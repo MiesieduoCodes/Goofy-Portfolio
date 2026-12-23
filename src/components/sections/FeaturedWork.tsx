@@ -18,7 +18,7 @@ import {
   type Project,
 } from "@/components/projects";
 import { db } from "@/lib/firebase";
-import { isOwnApp } from "@/lib/own-apps";
+import { isOwnProject } from "@/lib/own-projects";
 import { useLang } from "@/lib/i18n";
 import { collection, onSnapshot, query, where } from "firebase/firestore";
 
@@ -84,7 +84,7 @@ export function FeaturedWork() {
         query(collection(db, name), where("featured", "==", true)),
         (snap) => {
           sources[name] = snap.docs.map((doc) => toProject(doc.id, doc.data(), categorize(doc.data())));
-          setProjects([...sources.websites, ...sources.games, ...sources.photos].filter((p) => !isOwnApp(p)).sort(byNewest).slice(0, MAX_FEATURED));
+          setProjects([...sources.websites, ...sources.games, ...sources.photos].filter((p) => !isOwnProject(p)).sort(byNewest).slice(0, MAX_FEATURED));
         },
         (error) => {
           console.error(`Error fetching featured ${name}:`, error);

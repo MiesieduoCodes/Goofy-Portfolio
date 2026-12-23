@@ -21,7 +21,7 @@ const routes = [
   { href: "/web", label: "Web" },
   { href: "/mobile", label: "Mobile" },
   { href: "/games", label: "Game Dev" },
-  { href: "/music", label: "Music" },
+  { href: "/music", label: "Drums" },
   { href: "/photography", label: "Photography" },
   { href: "/contact", label: "Contact" },
 ];

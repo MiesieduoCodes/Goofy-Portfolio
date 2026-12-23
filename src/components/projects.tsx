@@ -38,6 +38,7 @@ export function ProjectImage({ src, alt, sizes, className }: { src?: string; alt
 export function ProjectPanel({ project, onClose }: { project: Project; onClose: () => void }) {
   const { t, lang } = useLang();
   const description = descriptionFor(project, lang);
+  const highlights = (lang === "ru" && project.highlightsRu) || project.highlights;
   useEffect(() => {
     const html = document.documentElement;
     html.classList.add("menu-open");
@@ -102,6 +103,16 @@ export function ProjectPanel({ project, onClose }: { project: Project; onClose: 
             </motion.p>
           )}
 
+          {highlights && highlights.length > 0 && (
+            <ul className="mt-8 grid gap-x-10 border-t border-white/10 sm:grid-cols-2">
+              {highlights.map((item) => (
+                <li key={item} className="border-b border-white/10 py-3 text-base font-medium">
+                  {item}
+                </li>
+              ))}
+            </ul>
+          )}
+
           <div className="mt-8 flex flex-wrap items-center gap-3">
             {project.tags.map((tag) => (
               <span key={tag} className="rounded-full border border-white/15 px-4 py-1.5 text-sm text-white/60">
@@ -117,7 +128,7 @@ export function ProjectPanel({ project, onClose }: { project: Project; onClose: 
               rel="noopener noreferrer"
               className="group mt-10 inline-flex items-center gap-3 rounded-full bg-white px-7 py-3.5 text-sm font-semibold text-black"
             >
-              {t(project.category === "games" ? "Play / view" : project.link.includes("github.com") ? "View the code" : project.category === "mobile" ? "View the app" : "Visit live site")}
+              {t(project.link.includes("github.com") ? "View the code" : project.category === "games" ? "Play the game" : project.category === "mobile" ? "View the app" : "Visit live site")}
               <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
             </a>
           )}

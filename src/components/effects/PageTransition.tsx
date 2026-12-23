@@ -19,7 +19,7 @@ const LABELS: Record<string, string> = {
   "/web": "Web",
   "/mobile": "Mobile",
   "/games": "Game Dev",
-  "/music": "Music",
+  "/music": "Drums",
   "/photography": "Photography",
   "/contact": "Contact",
 };

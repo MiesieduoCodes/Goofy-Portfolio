@@ -1,58 +1,34 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { AnimatePresence, motion, useScroll, useTransform, type MotionValue } from "framer-motion";
-import { ArrowUpRight, Camera, Code, Gamepad2, Music, Plus } from "lucide-react";
+import { motion, useScroll, useTransform, type MotionValue } from "framer-motion";
+import { ArrowUpRight, Camera, Code, Gamepad2, Music } from "lucide-react";
 import { Footer } from "@/components/layout/Footer";
 import PhotoCarousel from "@/components/photo-carousel";
 import { BigCta, SectionLabel } from "@/components/sections/BigCta";
 import { LOCATIONS, PlaceTime } from "@/components/world-clock";
-import { db } from "@/lib/firebase";
+import { TIMELINE, TOOLS } from "@/lib/story";
 import { useLang } from "@/lib/i18n";
-import { collection, onSnapshot, query } from "firebase/firestore";
 
 const EASE_OUT = [0.16, 1, 0.3, 1] as const;
 
 const STATEMENT =
-  "I design and build immersive digital experiences at the intersection of code, visuals and sound — systems that feel alive.";
+  "I'm Goofy, a developer from the build-it-yourself school. I make apps, games and websites, mostly the ones I wish existed.";
 
 const disciplines = [
   { title: "Code", icon: Code, text: "Websites and mobile apps with Next.js, React Native and TypeScript." },
   { title: "Games", icon: Gamepad2, text: "Gameplay systems and interactive worlds in Unity & C#." },
   { title: "Photography", icon: Camera, text: "Nature, skies and streets." },
-  { title: "Music", icon: Music, text: "Drumming and rhythm." },
+  { title: "Drums", icon: Music, text: "Drumming and rhythm." },
 ];
 
 const skills = {
-  development: ["React / Next.js", "C# / Unity", "Tailwind CSS"],
-  creative: ["Adobe Creative Cloud", "Figma", "Davinci Resolve"],
-  gear: ["DW Drums & Zildjian"],
-  management: ["Project Leadership", "Public Speaking", "Technical Writing"],
+  apps: TOOLS.mobile,
+  web: TOOLS.web,
+  games: TOOLS.games,
 };
-
-interface Experience {
-  id: string;
-  role: string;
-  company?: string;
-  period?: string;
-  startYear?: string;
-  endYear?: string | null;
-  isPresent?: boolean;
-  description?: string;
-  details?: string;
-}
-
-// Shown until experiences are added in the admin panel
-const fallbackExperiences: Experience[] = [
-  { id: "f1", role: "Game Developer", description: "Unity & C# Systems", startYear: "2024", isPresent: true },
-  { id: "f2", role: "Creative Director", description: "Media Production", startYear: "2022" },
-  { id: "f3", role: "Fullstack Engineer", description: "React Architect", startYear: "2020" },
-];
-
-const periodOf = (e: Experience, t: (text: string) => string) =>
-  e.period || [e.startYear, e.isPresent ? t("Present") : e.endYear].filter(Boolean).join(" — ");
 
 function RevealWord({ word, progress, range }: { word: string; progress: MotionValue<number>; range: [number, number] }) {
   const opacity = useTransform(progress, range, [0.12, 1]);
@@ -77,94 +53,11 @@ function ScrollRevealText({ text }: { text: string }) {
   );
 }
 
-function ExperienceRow({ exp, index }: { exp: Experience; index: number }) {
-  const { t } = useLang();
-  const [open, setOpen] = useState(false);
-  const hasDetails = !!exp.details;
-
-  return (
-    <motion.li
-      initial={{ opacity: 0, y: 30 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-60px" }}
-      transition={{ duration: 0.7, ease: EASE_OUT, delay: index * 0.05 }}
-      className="border-t border-white/10 last:border-b"
-    >
-      <button
-        type="button"
-        onClick={() => hasDetails && setOpen((o) => !o)}
-        aria-expanded={hasDetails ? open : undefined}
-        className={`group grid w-full grid-cols-12 items-center gap-4 rounded-none bg-transparent px-0 py-6 md:py-8 text-left text-white transition-colors ${
-          hasDetails ? "cursor-pointer hover:bg-white/[0.03]" : "cursor-default"
-        }`}
-      >
-        <span className="col-span-12 md:col-span-3 font-mono text-xs text-white/60">
-          {periodOf(exp, t)}
-          {exp.isPresent && (
-            <span className="ml-3 inline-flex items-center gap-1.5 rounded-full border border-white/20 px-2 py-0.5 text-sm text-white/70">
-              <span className="h-1 w-1 rounded-full bg-white" /> {t("Now")}
-            </span>
-          )}
-        </span>
-        <span className="col-span-10 md:col-span-5 text-2xl md:text-4xl font-black uppercase tracking-tighter transition-transform duration-500 group-hover:translate-x-2">
-          {t(exp.role)}
-        </span>
-        <span className="col-span-12 md:col-span-3 order-last md:order-none text-sm text-white/70">
-          {[exp.company, exp.description && t(exp.description)].filter(Boolean).join(" · ")}
-        </span>
-        <span className="col-span-2 md:col-span-1 flex justify-end">
-          {hasDetails && (
-            <span className="flex h-9 w-9 items-center justify-center rounded-full border border-white/20 transition-all duration-300 group-hover:border-white">
-              <Plus className={`h-4 w-4 transition-transform duration-300 ${open ? "rotate-45" : ""}`} />
-            </span>
-          )}
-        </span>
-      </button>
-      <AnimatePresence initial={false}>
-        {open && (
-          <motion.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.4, ease: EASE_OUT }}
-            className="overflow-hidden"
-          >
-            <p className="max-w-2xl pb-8 text-sm leading-relaxed text-white/60 md:ml-[25%] whitespace-pre-line">{exp.details}</p>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </motion.li>
-  );
-}
-
 export default function About() {
-  const { t } = useLang();
-  const [experiences, setExperiences] = useState<Experience[]>([]);
-  const [loading, setLoading] = useState(true);
-
+  const { t, lang } = useLang();
   const portraitRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress: portraitProgress } = useScroll({ target: portraitRef, offset: ["start end", "end start"] });
   const portraitY = useTransform(portraitProgress, [0, 1], ["-8%", "8%"]);
-
-  useEffect(() => {
-    const unsubscribe = onSnapshot(
-      query(collection(db, "experiences")),
-      (snapshot) => {
-        const data = snapshot.docs.map((doc) => ({ id: doc.id, ...(doc.data() as Omit<Experience, "id">) }));
-        // Newest first
-        data.sort((a, b) => (parseInt(b.startYear || "") || 0) - (parseInt(a.startYear || "") || 0));
-        setExperiences(data);
-        setLoading(false);
-      },
-      (error) => {
-        console.error("Error fetching experiences:", error);
-        setLoading(false);
-      }
-    );
-    return () => unsubscribe();
-  }, []);
-
-  const timeline = experiences.length > 0 ? experiences : fallbackExperiences;
 
   return (
     <div className="min-h-screen bg-black text-white">
@@ -214,10 +107,10 @@ export default function About() {
               className="space-y-6 text-lg md:text-2xl leading-relaxed text-white/70"
             >
               <p>
-                {t("I'm a developer from Nigeria, living in Almaty. I build websites, apps and games; the rest of the time I'm behind a camera or a drum kit.")}
+                {t("I've made websites for clients since 2022, games with Kanqi Studios, and a whole suite of Android apps that now runs my own phone. In 2026 I started studying aviation, so code happens in the evenings and at weekends.")}
               </p>
               <p>
-                {t("I care about the details: how fast it loads, how it moves and how easy it is to use.")}
+                {t("Off the screen I teach English to children, play the drums and walk around with a camera.")}
               </p>
             </motion.div>
 
@@ -274,7 +167,7 @@ export default function About() {
         {/* ── Skills ── */}
         <section className="pb-20 md:pb-28">
           <SectionLabel>Toolkit</SectionLabel>
-          <div className="grid grid-cols-2 gap-px overflow-hidden rounded-sm border border-white/10 bg-white/10 md:grid-cols-4">
+          <div className="grid gap-px overflow-hidden rounded-sm border border-white/10 bg-white/10 md:grid-cols-3">
             {Object.entries(skills).map(([category, items], i) => (
               <motion.div
                 key={category}
@@ -299,20 +192,16 @@ export default function About() {
 
         {/* ── Experience ── */}
         <section className="pb-20 md:pb-28">
-          <SectionLabel>Experience</SectionLabel>
-          {loading ? (
-            <div className="space-y-px">
-              {[0, 1, 2].map((i) => (
-                <div key={i} className="h-24 animate-pulse border-t border-white/10 bg-white/[0.02]" />
-              ))}
-            </div>
-          ) : (
-            <ul>
-              {timeline.map((exp, i) => (
-                <ExperienceRow key={exp.id} exp={exp} index={i} />
-              ))}
-            </ul>
-          )}
+          <SectionLabel>So far</SectionLabel>
+          <ol>
+            {TIMELINE.map((item) => (
+              <li key={item.title} className="grid grid-cols-12 items-baseline gap-x-4 gap-y-1 border-t border-white/10 py-6 last:border-b md:py-8">
+                <span className="col-span-12 text-base tabular-nums text-umber-300 md:col-span-3">{(lang === "ru" && item.whenRu) || item.when}</span>
+                <span className="col-span-12 text-2xl font-black tracking-tight md:col-span-5 md:text-4xl">{lang === "ru" ? item.titleRu : item.title}</span>
+                <span className="col-span-12 text-base text-white/70 md:col-span-4">{lang === "ru" ? item.detailRu : item.detail}</span>
+              </li>
+            ))}
+          </ol>
         </section>
 
         {/* ── Through my lens ── */}

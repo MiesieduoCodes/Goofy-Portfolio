@@ -3,15 +3,14 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { motion, useMotionValueEvent, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { motion, useMotionValueEvent, useReducedMotion, useScroll, useTransform, type MotionValue } from "framer-motion";
 import { INTRO_DONE_EVENT, isIntroDone } from "@/lib/intro";
 import { useLang } from "@/lib/i18n";
-import { OWN_APPS } from "@/lib/own-apps";
-import { descriptionFor } from "@/lib/project-utils";
+import { STAGE_APPS, type StageApp } from "@/lib/own-projects";
 import type { AppsScene } from "./apps-scene";
 
 const EASE_OUT = [0.16, 1, 0.3, 1] as const;
-const STEPS = OWN_APPS.length;
+const STEPS = STAGE_APPS.length;
 // Scroll distance after the first screen, in screens. A little extra lets the last app rest.
 const SCREENS = STEPS + 0.35;
 
@@ -33,6 +32,22 @@ function useIntroDone() {
     };
   }, []);
   return done;
+}
+
+// An app's name and text. Its position and opacity come straight from the scroll,
+// so the words travel with the phones instead of switching.
+function AppPanel({ app, index, step, current, still }: { app: StageApp; index: number; step: MotionValue<number>; current: boolean; still: boolean }) {
+  const { t } = useLang();
+  const offset = useTransform(step, (s) => index + 1 - s);
+  const opacity = useTransform(offset, [-0.56, -0.22, 0.22, 0.56], [0, 1, 1, 0]);
+  const y = useTransform(offset, (d) => (still ? "0vh" : `${(d * 34).toFixed(2)}vh`));
+  return (
+    <motion.article aria-hidden={!current} style={{ opacity, y }} className="col-start-1 row-start-1">
+      <h2 className="text-[15vw] font-black leading-[0.9] tracking-[-0.035em] md:text-[10vw]">{app.title}</h2>
+      <p className="mt-4 max-w-[46ch] text-[0.95rem] leading-normal text-white/80 md:mt-7 md:text-xl md:leading-relaxed">{t(app.text)}</p>
+      <p className="mt-2 text-base text-umber-300 md:mt-5 md:text-lg">{t(app.status)}</p>
+    </motion.article>
+  );
 }
 
 // First screen and app showcase in one: the phones stay put while the page scrolls,
@@ -69,7 +84,7 @@ export function AppsStage() {
       .then(({ createAppsScene }) => {
         const canvas = canvasRef.current;
         if (cancelled || !canvas) return;
-        const scene = createAppsScene(canvas, { lang: langRef.current, still });
+        const scene = createAppsScene(canvas, { lang: langRef.current, still, screenshots: STAGE_APPS.map((app) => app.screenshot) });
         sceneRef.current = scene;
         scene.setStep(step.get());
         // Only draw while the section is on screen
@@ -98,7 +113,7 @@ export function AppsStage() {
   };
 
   const inApps = active >= 0;
-  const shown = OWN_APPS[Math.max(0, active)];
+  const shown = STAGE_APPS[Math.max(0, active)];
 
   return (
     <section
@@ -168,19 +183,11 @@ export function AppsStage() {
           </motion.div>
         </motion.div>
 
-        {/* One panel per app; only the current one is visible */}
-        <div className={`absolute inset-x-6 bottom-20 md:inset-x-10 md:bottom-auto md:top-1/2 md:w-[44vw] md:-translate-y-1/2 ${inApps ? "" : "pointer-events-none"}`}>
+        {/* One panel per app, stacked; each drifts through as the page scrolls */}
+        <div className={`absolute inset-x-6 bottom-20 md:inset-x-10 md:bottom-auto md:top-1/2 md:w-[37vw] md:-translate-y-1/2 ${inApps ? "" : "pointer-events-none"}`}>
           <div className="grid items-end md:items-center">
-            {OWN_APPS.map((app, i) => (
-              <article
-                key={app.id}
-                aria-hidden={active !== i}
-                className={`col-start-1 row-start-1 transition-opacity duration-300 ${active === i ? "opacity-100" : "invisible opacity-0"}`}
-              >
-                <h2 className="text-[15vw] font-black leading-[0.9] tracking-[-0.035em] md:text-[10vw]">{app.title}</h2>
-                <p className="mt-4 max-w-[46ch] text-[0.95rem] leading-normal text-white/80 md:leading-relaxed md:mt-7 md:text-xl">{descriptionFor(app, lang)}</p>
-                <p className="mt-2 text-base text-umber-300 md:mt-5 md:text-lg">{t(app.status)}</p>
-              </article>
+            {STAGE_APPS.map((app, i) => (
+              <AppPanel key={app.id} app={app} index={i} step={step} current={active === i} still={still} />
             ))}
           </div>
         </div>
@@ -190,7 +197,7 @@ export function AppsStage() {
           aria-label={t("My apps")}
           className={`absolute inset-x-6 bottom-5 flex gap-5 transition-opacity duration-300 md:inset-x-10 md:bottom-10 md:gap-8 ${inApps ? "" : "invisible opacity-0"}`}
         >
-          {OWN_APPS.map((app, i) => (
+          {STAGE_APPS.map((app, i) => (
             <button
               key={app.id}
               type="button"

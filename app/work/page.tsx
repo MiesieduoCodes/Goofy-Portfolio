@@ -20,7 +20,7 @@ import {
   type Project,
 } from "@/components/projects";
 import { db } from "@/lib/firebase";
-import { withOwnApps } from "@/lib/own-apps";
+import { withOwnProjects } from "@/lib/own-projects";
 import { useLang } from "@/lib/i18n";
 import { collection, onSnapshot, query } from "firebase/firestore";
 
@@ -37,7 +37,7 @@ export default function Work() {
   const [filter, setFilter] = useState<"all" | Category>("all");
   const [view, setView] = useState<"list" | "grid">("list");
   const [stored, setProjects] = useState<Project[]>([]);
-  const projects = useMemo(() => withOwnApps(stored), [stored]);
+  const projects = useMemo(() => withOwnProjects(stored), [stored]);
   const [fetching, setLoading] = useState(true);
   const [selected, setSelected] = useState<Project | null>(null);
   const closePanel = useCallback(() => setSelected(null), []);

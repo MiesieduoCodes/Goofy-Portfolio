@@ -181,12 +181,12 @@ export function DrumSequencer() {
       </div>
 
       {/* Grid */}
-      <div className="overflow-x-auto" data-lenis-prevent>
-        <div className="min-w-[640px] space-y-2">
+      <div>
+        <div className="space-y-4 md:space-y-2">
           {VOICES.map((voice, v) => (
             <div key={voice} className="flex items-center gap-2">
               <span className="w-16 shrink-0 text-sm text-white/70">{t(voice)}</span>
-              <div className="grid flex-1 gap-1.5" style={{ gridTemplateColumns: `repeat(${STEPS}, minmax(0, 1fr))` }}>
+              <div className="grid flex-1 grid-cols-8 gap-1.5 md:[grid-template-columns:repeat(16,minmax(0,1fr))]">
                 {pattern[v].map((on, s) => {
                   const isPlayhead = s === step;
                   return (
@@ -214,7 +214,7 @@ export function DrumSequencer() {
             </div>
           ))}
           {/* Beat markers */}
-          <div className="flex items-center gap-2 pt-1">
+          <div className="hidden items-center gap-2 pt-1 md:flex">
             <span className="w-16 shrink-0" />
             <div className="grid flex-1 gap-1.5" style={{ gridTemplateColumns: `repeat(${STEPS}, minmax(0, 1fr))` }}>
               {Array.from({ length: STEPS }).map((_, s) => (

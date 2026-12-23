@@ -36,7 +36,7 @@ const services = [
   {
     icon: Music,
     title: "Drums",
-    description: "Live and session drumming.",
+    description: "A drummer long before I was a developer. Try the drum machine.",
     href: "/music",
   },
 ];

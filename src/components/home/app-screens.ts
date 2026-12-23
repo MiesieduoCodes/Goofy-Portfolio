@@ -203,3 +203,15 @@ export function drawScreen(canvas: HTMLCanvasElement, index: number, lang: Lang)
   const c = canvas.getContext("2d");
   if (c) SCREENS[index](c, lang === "ru");
 }
+
+// Fills the screen with a real screenshot, keeping its proportions
+export function drawScreenshot(canvas: HTMLCanvasElement, img: HTMLImageElement) {
+  canvas.width = SCREEN_W;
+  canvas.height = SCREEN_H;
+  const c = canvas.getContext("2d");
+  if (!c) return;
+  const scale = Math.max(SCREEN_W / img.naturalWidth, SCREEN_H / img.naturalHeight);
+  const [w, h] = [img.naturalWidth * scale, img.naturalHeight * scale];
+  c.imageSmoothingQuality = "high";
+  c.drawImage(img, (SCREEN_W - w) / 2, (SCREEN_H - h) / 2, w, h);
+}

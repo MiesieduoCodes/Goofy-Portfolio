@@ -1,7 +1,7 @@
 import * as THREE from "three";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import type { Lang } from "@/lib/i18n";
-import { drawScreen } from "./app-screens";
+import { drawScreen, drawScreenshot } from "./app-screens";
 
 const COUNT = 4;
 const W = 1.5;
@@ -13,11 +13,9 @@ const BEVEL = 0.035;
 const lerp = THREE.MathUtils.lerp;
 const smooth = (v: number) => THREE.MathUtils.smoothstep(v, 0, 1);
 
-// Rest on each app for part of the scroll, and turn during the rest of it
-export const settle = (v: number) => {
-  const i = Math.floor(v);
-  return i + smooth((v - i - 0.22) / 0.56);
-};
+// The turntable follows the scroll the whole way: it slows a little as an app
+// faces the front but never stops, so there is no jump from one to the next.
+export const glide = (v: number) => v - (Math.sin(v * Math.PI * 2) / (Math.PI * 2)) * 0.4;
 
 function roundedRect(w: number, h: number, r: number) {
   const s = new THREE.Shape();
@@ -45,7 +43,7 @@ export interface AppsScene {
 
 // Four phones on a turntable. The scroll position turns it; at the top of the page it spins slowly.
 // Throws if WebGL is unavailable, so the caller can show pictures instead.
-export function createAppsScene(canvas: HTMLCanvasElement, opts: { lang: Lang; still: boolean }): AppsScene {
+export function createAppsScene(canvas: HTMLCanvasElement, opts: { lang: Lang; still: boolean; screenshots?: (string | undefined)[] }): AppsScene {
   const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: "high-performance" });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.75));
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -98,9 +96,23 @@ export function createAppsScene(canvas: HTMLCanvasElement, opts: { lang: Lang; s
 
   let lang = opts.lang;
   let disposed = false;
+  // Real screenshots replace the drawn screens as they load
+  const shots: (HTMLImageElement | undefined)[] = [];
+  opts.screenshots?.forEach((src, i) => {
+    if (!src) return;
+    const img = new Image();
+    img.onload = () => {
+      if (disposed) return;
+      shots[i] = img;
+      paint();
+    };
+    img.src = src;
+  });
   const paint = () => {
     phones.forEach(({ texture }, i) => {
-      drawScreen(texture.image as HTMLCanvasElement, i, lang);
+      const shot = shots[i];
+      if (shot) drawScreenshot(texture.image as HTMLCanvasElement, shot);
+      else drawScreen(texture.image as HTMLCanvasElement, i, lang);
       texture.needsUpdate = true;
     });
     if (!running) frame();
@@ -114,6 +126,8 @@ export function createAppsScene(canvas: HTMLCanvasElement, opts: { lang: Lang; s
   let raf = 0;
   let running = false;
   let last = 0;
+  let speed = 0;
+  let clock = 0;
 
   const resize = () => {
     const { clientWidth: w, clientHeight: h } = canvas;
@@ -129,7 +143,11 @@ export function createAppsScene(canvas: HTMLCanvasElement, opts: { lang: Lang; s
     const dt = Math.min((now - last) / 1000, 0.05);
     last = now;
     const ease = opts.still ? 1 : 1 - Math.exp(-dt * 7);
+    const before = step;
     step = lerp(step, target, ease);
+    // Scroll speed, smoothed; the phones lean into it
+    if (!opts.still && dt > 0) speed = lerp(speed, THREE.MathUtils.clamp((step - before) / dt, -3, 3), 1 - Math.exp(-dt * 5));
+    clock += opts.still ? 0 : dt;
     if (Math.abs(step - target) < 0.0005) step = target;
     pointer.x = lerp(pointer.x, pointer.tx, ease * 0.5);
     pointer.y = lerp(pointer.y, pointer.ty, ease * 0.5);
@@ -139,14 +157,16 @@ export function createAppsScene(canvas: HTMLCanvasElement, opts: { lang: Lang; s
     if (!opts.still && intoApps < 0.02) idle += dt * 0.22;
     // Shortest way round from wherever the idle spin stopped to the first app
     const spin = Math.atan2(Math.sin(idle), Math.cos(idle)) * (1 - intoApps);
-    const turn = settle(Math.max(0, step - 1));
+    const turn = glide(Math.max(0, step - 1));
 
     const portrait = camera.aspect < 0.9;
     const radius = lerp(1.35, 2.5, intoApps);
     phones.forEach(({ phone, screenMat }, i) => {
       const a = ((i - turn) / COUNT) * Math.PI * 2 + spin;
-      phone.position.set(Math.sin(a) * radius, 0, Math.cos(a) * radius - radius * intoApps);
-      phone.rotation.y = a;
+      // Each phone floats on its own beat
+      const float = Math.sin(clock * 0.9 + i * 1.7);
+      phone.position.set(Math.sin(a) * radius, float * 0.045, Math.cos(a) * radius - radius * intoApps);
+      phone.rotation.set(Math.sin(clock * 0.7 + i) * 0.025, a + Math.sin(clock * 0.55 + i * 2.1) * 0.05 * (opts.still ? 0 : 1) - speed * 0.09, 0);
       // Screens dim as they turn away
       const facing = Math.max(0, Math.cos(a));
       screenMat.color.setScalar(lerp(0.25, 1, facing));
@@ -162,7 +182,7 @@ export function createAppsScene(canvas: HTMLCanvasElement, opts: { lang: Lang; s
     }
     rig.rotation.x = lerp(0.16, 0.03, intoApps) + pointer.y * 0.06;
     rig.rotation.y = lerp(0, -0.24, portrait ? 0 : intoApps) + pointer.x * 0.12;
-    rig.rotation.z = lerp(-0.09, 0, intoApps);
+    rig.rotation.z = lerp(-0.09, 0, intoApps) - speed * 0.035;
     renderer.render(scene, camera);
   }
 

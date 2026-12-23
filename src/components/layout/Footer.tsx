@@ -58,13 +58,13 @@ export function Footer() {
           </div>
 
           {/* LINKS */}
-          <div className="flex items-center gap-8">
+          <div className="flex items-center gap-6 md:gap-8">
             {footerLinks.map((link) => (
               <Link
                 key={link.name}
                 href={link.href}
                 className="
-                  relative py-2 text-base text-white/70 hover:text-white 
+                  relative whitespace-nowrap py-2 text-base text-white/70 hover:text-white 
                   transition-colors tracking-wide
                   after:absolute after:left-0 after:bottom-1 after:h-[1px] after:w-0 
                   after:bg-white after:transition-all after:duration-300 

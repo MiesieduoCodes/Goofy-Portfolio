@@ -16,19 +16,14 @@ import {
   type Project,
 } from "@/components/projects";
 import { db } from "@/lib/firebase";
-import { withOwnApps } from "@/lib/own-apps";
+import { withOwnProjects } from "@/lib/own-projects";
+import { TOOLS } from "@/lib/story";
 import { useLang } from "@/lib/i18n";
 import { collection, onSnapshot, query } from "firebase/firestore";
 
 interface Step {
   title: string;
   text: string;
-}
-
-interface Tool {
-  id: string;
-  name: string;
-  level?: number;
 }
 
 export interface DisciplinePageProps {
@@ -40,7 +35,7 @@ export interface DisciplinePageProps {
   /** Which category each document belongs to; only `category` projects are shown */
   categorize: (data: any) => Category;
   category: Category;
-  /** `tools` collection category for the skills section */
+  /** Which list in lib/story to show as the toolkit */
   toolsCategory: string;
   capabilities?: Step[];
   process: Step[];
@@ -55,10 +50,10 @@ export function DisciplinePage(props: DisciplinePageProps) {
   const { t, lang } = useLang();
   const { label, titleLines, intro, collectionName, categorize, category, toolsCategory, capabilities, process, extra, empty, cta } = props;
   const [stored, setProjects] = useState<Project[]>([]);
-  const projects = category === "mobile" ? withOwnApps(stored) : stored;
-  const [tools, setTools] = useState<Tool[]>([]);
+  const projects = withOwnProjects(stored, category);
+  const tools = TOOLS[toolsCategory] ?? [];
   const [fetching, setLoading] = useState(true);
-  // The Mobile page has the built-in apps to show straight away
+  // Built-in projects show straight away, without waiting for the admin ones
   const loading = fetching && projects.length === 0;
   const [selected, setSelected] = useState<Project | null>(null);
   const closePanel = useCallback(() => setSelected(null), []);
@@ -80,24 +75,10 @@ export function DisciplinePage(props: DisciplinePageProps) {
         setLoading(false);
       }
     );
-    const unsubTools = onSnapshot(
-      query(collection(db, "tools")),
-      (snap) =>
-        setTools(
-          snap.docs
-            .map((doc) => ({ id: doc.id, ...(doc.data() as any) }))
-            .filter((t) => t.category === toolsCategory)
-            .sort((a, b) => (b.level || 0) - (a.level || 0))
-        ),
-      (error) => console.error("Error fetching tools:", error)
-    );
-    return () => {
-      unsubProjects();
-      unsubTools();
-    };
+    return unsubProjects;
     // categorize is a stable module-level function on every page
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [collectionName, category, toolsCategory]);
+  }, [collectionName, category]);
 
   return (
     <div className="min-h-screen bg-black text-white">
@@ -171,29 +152,13 @@ export function DisciplinePage(props: DisciplinePageProps) {
           </section>
         )}
 
-        {/* ── Toolkit (from the admin's Tools & Skills) ── */}
+        {/* ── Toolkit ── */}
         {tools.length > 0 && (
           <section className="pb-20 md:pb-28">
             <SectionLabel>Toolkit</SectionLabel>
-            <ul className="grid gap-x-16 md:grid-cols-2">
-              {tools.map((tool, i) => (
-                <li key={tool.id} className="border-b border-white/10 py-5">
-                  <div className="flex items-baseline justify-between">
-                    <span className="text-lg md:text-xl font-semibold">{tool.name}</span>
-                    {typeof tool.level === "number" && <span className="font-mono text-xs text-white/60">{tool.level}%</span>}
-                  </div>
-                  {typeof tool.level === "number" && (
-                    <div className="mt-3 h-px w-full bg-white/10">
-                      <motion.div
-                        className="h-full origin-left bg-white"
-                        initial={{ scaleX: 0 }}
-                        whileInView={{ scaleX: Math.min(100, Math.max(0, tool.level)) / 100 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 1.2, ease: EASE_OUT, delay: (i % 2) * 0.1 }}
-                      />
-                    </div>
-                  )}
-                </li>
+            <ul className="flex flex-wrap gap-x-8 gap-y-2 text-3xl font-black tracking-tight md:gap-x-12 md:text-5xl">
+              {tools.map((tool) => (
+                <li key={tool}>{tool}</li>
               ))}
             </ul>
           </section>

@@ -13,7 +13,7 @@ const EASE_OUT = [0.16, 1, 0.3, 1] as const;
 const EMAIL = "miesieduoveria@gmail.com";
 const PHONE = { display: "+234 906 046 2206", href: "tel:+2349060462206" };
 
-const TOPICS = ["Website", "Mobile app", "Game", "Photography", "Music", "Something else"];
+const TOPICS = ["Website", "Mobile app", "Game", "Photography", "Something else"];
 
 const socials = [
   { name: "GitHub", href: "https://github.com/MiesieduoCodes" },
